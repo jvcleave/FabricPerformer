@@ -1,18 +1,18 @@
-import CMData
 import Foundation
+import MocapData
 
 public enum MocapArchiveFormat
 {
     public static let version = RigMotionArchiveCodec.version
-    public static let maximumPeoplePerFrame = CMData.CoMotionArchiveFormat.maximumPeoplePerFrame
-    public static let maximumFrameCount = CMData.CoMotionArchiveFormat.maximumFrameCount
-    public static let maximumFrameRate = CMData.CoMotionArchiveFormat.maximumFrameRate
-    public static let maximumDimension = CMData.CoMotionArchiveFormat.maximumDimension
+    public static let maximumPeoplePerFrame = MocapData.MocapArchiveFormat.maximumPeoplePerFrame
+    public static let maximumFrameCount = MocapData.MocapArchiveFormat.maximumFrameCount
+    public static let maximumFrameRate = MocapData.MocapArchiveFormat.maximumFrameRate
+    public static let maximumDimension = MocapData.MocapArchiveFormat.maximumDimension
 }
 
-public typealias MocapArchiveMetadata = CMData.CoMotionArchiveMetadata
+public typealias MocapArchiveMetadata = MocapData.MocapArchiveMetadata
 
-extension CMData.CoMotionArchiveMetadata
+extension MocapData.MocapArchiveMetadata
 {
     public var sourceSize: SIMD2<Float>
     {

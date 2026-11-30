@@ -1,5 +1,5 @@
-import CMData
 import CryptoKit
+import MocapData
 import XCTest
 @testable import PerformerCore
 
@@ -173,7 +173,7 @@ final class MocapArchiveReaderTests: XCTestCase
 
     private func makeCompactArchiveData(peopleCount: Int, capacity: UInt32) throws -> Data
     {
-        let metadata = MocapArchiveMetadata(
+        let metadata = PerformerCore.MocapArchiveMetadata(
             videoSourceID: UUID(), encodedArtifactGeneration: UUID(), encodedWidth: 1920, encodedHeight: 1080,
             encodedFrameRate: 60, resizingMode: "scale", frameRateConversionMode: "source",
             modelCompatibilityVersion: 2, smplCompatibilityVersion: 1

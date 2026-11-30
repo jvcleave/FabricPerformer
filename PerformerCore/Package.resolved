@@ -1,11 +1,11 @@
 {
   "pins" : [
     {
-      "identity" : "cmcapturekit",
+      "identity" : "mocapdata",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/jvcleave/CMCaptureKit.git",
+      "location" : "https://github.com/jvcleave/MocapData.git",
       "state" : {
-        "revision" : "6de4c09ecbabb04bcded04e670a24d9edcaf76d9"
+        "revision" : "dc4577d7afdcfc1f800713882b08bf40f7707e42"
       }
     }
   ],

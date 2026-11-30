@@ -1,20 +1,20 @@
 {
-  "originHash" : "38950c5b077024e0e32573eabf1010881707e2be8da4b47272b6d3604d3a7b48",
+  "originHash" : "d1e6f330baa4fa11ee22347438115f7d66d982ffb56489906243a3176c2678da",
   "pins" : [
-    {
-      "identity" : "cmcapturekit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/jvcleave/CMCaptureKit.git",
-      "state" : {
-        "revision" : "6de4c09ecbabb04bcded04e670a24d9edcaf76d9"
-      }
-    },
     {
       "identity" : "messusdzimportkit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jvcleave/MessUSDZImportKIt.git",
       "state" : {
         "revision" : "db1a84a1b41a3e14f913656ad58a2ec694872091"
+      }
+    },
+    {
+      "identity" : "mocapdata",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jvcleave/MocapData.git",
+      "state" : {
+        "revision" : "dc4577d7afdcfc1f800713882b08bf40f7707e42"
       }
     },
     {

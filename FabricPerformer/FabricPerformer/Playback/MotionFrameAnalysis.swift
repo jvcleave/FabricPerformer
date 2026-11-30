@@ -1,5 +1,5 @@
-import CMData
 import Foundation
+import MocapData
 
 /// Retains only the small diagnostic fields of the frame sent by Motion Data.
 struct MotionFrameAnalysis

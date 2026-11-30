@@ -14,12 +14,12 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/jvcleave/CMCaptureKit.git", revision: "6de4c09ecbabb04bcded04e670a24d9edcaf76d9"),
+        .package(url: "https://github.com/jvcleave/MocapData.git", revision: "dc4577d7afdcfc1f800713882b08bf40f7707e42"),
     ],
     targets: [
         .target(
             name: "PerformerCore",
-            dependencies: [.product(name: "CMData", package: "CMCaptureKit")]
+            dependencies: [.product(name: "MocapData", package: "MocapData")]
         ),
         .testTarget(
             name: "PerformerCoreTests",

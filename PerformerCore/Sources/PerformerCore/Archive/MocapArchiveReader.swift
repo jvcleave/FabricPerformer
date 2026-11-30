@@ -1,5 +1,5 @@
-import CMData
 import Foundation
+import MocapData
 
 public enum MocapArchiveReaderError: LocalizedError, Equatable, Sendable
 {
@@ -56,7 +56,7 @@ public struct MocapArchiveReader: Sendable
     {
         let file = archiveURL.resolvingSymlinksInPath()
         let properties = try file.resourceValues(forKeys: [.fileSizeKey])
-        guard let size = properties.fileSize, size <= CMData.CoMotionArchiveFormat.maximumArchiveByteCount
+        guard let size = properties.fileSize, size <= MocapData.MocapArchiveFormat.maximumArchiveByteCount
         else { throw MocapArchiveReaderError.exceedsSizeLimit }
         let stem = archiveURL.deletingPathExtension().lastPathComponent
         let prefix: String
@@ -77,17 +77,17 @@ public struct MocapArchiveReader: Sendable
 
     private init(data: Data, companion: URL?, faceFile: URL?) throws
     {
-        guard data.count <= CMData.CoMotionArchiveFormat.maximumArchiveByteCount else
+        guard data.count <= MocapData.MocapArchiveFormat.maximumArchiveByteCount else
         {
             throw MocapArchiveReaderError.exceedsSizeLimit
         }
 
-        guard data.count >= 8 else { throw CoMotionArchiveCodecError.truncated }
+        guard data.count >= 8 else { throw MocapArchiveCodecError.truncated }
         let version = data.withUnsafeBytes { UInt32(littleEndian: $0.loadUnaligned(fromByteOffset: 4, as: UInt32.self)) }
         guard version == MocapArchiveFormat.version else { throw MocapArchiveReaderError.unsupportedVersion }
 
         let frames: RigFrames
-        // CMData validates the companion digest, frame counts, pose order and IDs.
+        // MocapData validates the companion digest, frame counts, pose order and IDs.
         // Decode tracked poses once. Standalone archives retain the mapped random-access reader.
         if let companion, let byteCount = try Self.companionSize(companion)
         {
@@ -137,7 +137,7 @@ public struct MocapArchiveReader: Sendable
 
     public func rigPeople(at frameIndex: Int) throws -> [MocapRigPerson]
     {
-        guard (0 ..< frameCount).contains(frameIndex) else { throw CoMotionArchiveCodecError.invalidFrame("Frame index outside capture.") }
+        guard (0 ..< frameCount).contains(frameIndex) else { throw MocapArchiveCodecError.invalidFrame("Frame index outside capture.") }
         guard case let .available(people) = try rigFrames.frame(frameIndex).status else { return [] }
         let face = faceTrack?.sample(frameIndex)
         return people.enumerated().map { index, person in

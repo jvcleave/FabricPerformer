@@ -176,7 +176,7 @@ final class MocapArchiveReaderTests: XCTestCase
         let metadata = PerformerCore.MocapArchiveMetadata(
             videoSourceID: UUID(), encodedArtifactGeneration: UUID(), encodedWidth: 1920, encodedHeight: 1080,
             encodedFrameRate: 60, resizingMode: "scale", frameRateConversionMode: "source",
-            modelCompatibilityVersion: 2, smplCompatibilityVersion: 1
+            modelCompatibilityVersion: 2
         )
         let rotation: [Float] = [0, -1, 0, 1, 0, 0, 0, 0, 1]
         let rotations = Array(repeating: rotation, count: 24).flatMap { $0 }

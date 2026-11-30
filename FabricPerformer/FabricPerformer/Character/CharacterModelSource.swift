@@ -13,12 +13,23 @@ final class CharacterModelSource: Sendable
     private static let sources = OSAllocatedUnfairLock(initialState: [URL: Entry]())
 
     let url: URL
-    private let importTask: Task<CharacterModelImport, any Error>
+    private let pendingImport = OSAllocatedUnfairLock(initialState: Optional<Task<CharacterModelImport, Error>>.none)
+
+    // A connected inspector can publish a reference on an inactive Switch branch.
+    // Start the import when the model or its inspector targets are actually requested.
+    private var importTask: Task<CharacterModelImport, Error>
+    {
+        pendingImport.withLock { task in
+            if let task { return task }
+            let started = Task.detached(priority: .userInitiated) { [url] in try await CharacterModelImport.load(url) }
+            task = started
+            return started
+        }
+    }
 
     private init(url: URL)
     {
         self.url = url
-        importTask = Task.detached(priority: .userInitiated) { try await CharacterModelImport.load(url) }
     }
 
     static func source(for url: URL) -> CharacterModelSource

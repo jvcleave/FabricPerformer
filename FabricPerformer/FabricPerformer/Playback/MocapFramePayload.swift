@@ -136,15 +136,10 @@ struct MocapFramePayload
         return (person, SIMD3(sample[1], sample[2], sample[3]))
     }
 
-    func people(forTrackID text: String) throws -> [MocapRigPerson]
+    func detectionIndex(forTrackID id: UInt64) throws -> Int?
     {
-        guard let id = UInt64(text) else { throw PerformerResourceError.invalidTrackID }
-        guard values["trackingVersion"] == [1] else
-        {
-            throw PerformerResourceError.missingTracks
-        }
-        guard let entry = values["track:\(id)"] else { return [] }
-        return [people[Int(entry[0])]]
+        guard values["trackingVersion"] == [1] else { throw PerformerResourceError.missingTracks }
+        return values["track:\(id)"].map { Int($0[0]) }
     }
 
     private static func scalar(_ name: String, in values: Values) -> Float?

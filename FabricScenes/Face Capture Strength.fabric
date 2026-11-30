@@ -684,88 +684,45 @@
         ],
         "ports": [
           {
-            "name": "inputCharacterA",
+            "name": "inputUnassignedTracks",
+            "payload": {
+              "type": "String",
+              "isParameterPort": true,
+              "isProxyPort": false,
+              "base": {
+                "name": "Unassigned Tracks",
+                "kind": "Inlet",
+                "id": "4B15FB8F-4DEC-5F54-B8A7-473A944FF033",
+                "published": false,
+                "parameter": {
+                  "type": "string",
+                  "base": {
+                    "id": "4B15FB8F-4DEC-5F54-B8A7-473A944FF033",
+                    "label": "Unassigned Tracks",
+                    "value": "Use Default Character",
+                    "defaultValue": "Ignore",
+                    "controlType": "dropdown",
+                    "options": [
+                      "Ignore",
+                      "Use Default Character"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "name": "inputDefaultCharacter",
             "payload": {
               "base": {
                 "id": "24A31955-4798-4396-AA51-8E642DB5BC1F",
                 "kind": "Inlet",
-                "name": "Character A",
-                "portDescription": "Character asset or inspector output for index 0",
+                "name": "Default Character",
                 "published": false
               },
               "isParameterPort": false,
               "isProxyPort": false,
               "type": "Virtual"
-            }
-          },
-          {
-            "name": "inputCharacterB",
-            "payload": {
-              "base": {
-                "id": "90EFCC47-94C8-4132-8C45-49BBF7C255DD",
-                "kind": "Inlet",
-                "name": "Character B",
-                "portDescription": "Character asset or inspector output for index 1",
-                "published": false
-              },
-              "isParameterPort": false,
-              "isProxyPort": false,
-              "type": "Virtual"
-            }
-          },
-          {
-            "name": "inputCharacterIndex",
-            "payload": {
-              "base": {
-                "id": "E944615B-F58A-4ECA-AED9-8135E8D1BA98",
-                "kind": "Inlet",
-                "name": "Character Index",
-                "parameter": {
-                  "base": {
-                    "controlType": "inputfield",
-                    "defaultValue": 0,
-                    "description": "Index of the model to draw",
-                    "id": "E944615B-F58A-4ECA-AED9-8135E8D1BA98",
-                    "label": "Character Index",
-                    "max": 1,
-                    "min": 0,
-                    "value": 0
-                  },
-                  "type": "int"
-                },
-                "portDescription": "Index of the model to draw",
-                "published": false
-              },
-              "isParameterPort": true,
-              "isProxyPort": false,
-              "type": "Int"
-            }
-          },
-          {
-            "name": "inputTrackID",
-            "payload": {
-              "base": {
-                "id": "788156CE-19C2-4BD3-BDE5-89DB5A8FE82C",
-                "kind": "Inlet",
-                "name": "Track ID",
-                "parameter": {
-                  "base": {
-                    "controlType": "inputfield",
-                    "defaultValue": "",
-                    "description": "Draw the selected CoMotion track. Leave empty to draw the group.",
-                    "id": "788156CE-19C2-4BD3-BDE5-89DB5A8FE82C",
-                    "label": "Track ID",
-                    "options": [],
-                    "value": ""
-                  },
-                  "type": "string"
-                },
-                "portDescription": "Draw the selected CoMotion track. Leave empty to draw the group.",
-                "published": false
-              },
-              "isParameterPort": true,
-              "isProxyPort": false,
-              "type": "String"
             }
           },
           {
@@ -1115,7 +1072,8 @@
           }
         ],
         "sourceCameraUSDZ": "Face%20Capture%20Assets/Right%20Wing%20Watch%20-%20Kenneth%20Copeland%20healed%20viewers%20of%20the%20coronavirus%20through%2002%20-%20Mocap%20Scene.usdz",
-        "userName": "Performer Stage"
+        "userName": "Performer Stage",
+        "performerCount": 0
       }
     },
     {

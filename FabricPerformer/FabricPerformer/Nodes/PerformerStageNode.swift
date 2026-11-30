@@ -1,3 +1,4 @@
+import PerformerCore
 import Fabric
 import Foundation
 import Metal
@@ -10,19 +11,22 @@ public final class PerformerStageNode: ObjectNode<Object>
 {
     public override class var name: String { "Performer Stage" }
     public override class var nodeType: Node.NodeType { .Object(objectType: .Mesh) }
-    public override class var nodeDescription: String { "Place and pose a selected USDZ character using shared mocap frames." }
+    public override class var nodeDescription: String { "Cast performers by track and frame the scene with one source camera." }
 
-    private struct CharacterSlot
+    private struct Assignment
     {
-        let url: URL
-        let overrides: CharacterOverrides
+        let character: NodePort<PortValue>
+        let track: ParameterPort<String>
     }
 
-    private struct PreparedModel
+    private struct Configuration
     {
-        let source: CharacterModelSource
-        let renderable: Result<CharacterModelRenderable, any Error>
+        var value = PerformerStageSettings()
+        var revision: UInt64 = 0
+        var assignments: [Assignment] = []
     }
+
+    private static let useDefault = "Use Default Character"
 
     private lazy var captureSpace = Object(context: context, label: "Performer Capture Space")
     private lazy var sceneObject: Object = {
@@ -32,15 +36,15 @@ public final class PerformerStageNode: ObjectNode<Object>
     }()
 
     // The editor publishes a selection. Only the graph evaluation thread loads and applies it.
-    private let cameraSettings = OSAllocatedUnfairLock(initialState: (value: PerformerStageSettings(), revision: UInt64(0)))
+    private let configuration = OSAllocatedUnfairLock(initialState: Configuration())
     private var attemptedCameraURL: URL?
     private var attemptedCameraRevision: UInt64?
     private var sourceCamera: StageSourceCamera?
 
     private var characterDirectory: URL?
-    private var characters: [CharacterSlot?] = []
-    private var preparedModels: [URL: PreparedModel] = [:]
-    private var activeModel: CharacterModelRenderable?
+    private var characters: [UUID: StageCharacter] = [:]
+    private var lastTracks: [String] = []
+    private var usedDefault = false
     private var motionFrame: MocapFramePayload?
     private var didReadMotionFrame = false
     private var lastSelection: MocapFrameSelection?
@@ -51,26 +55,64 @@ public final class PerformerStageNode: ObjectNode<Object>
     public required init(context: Context)
     {
         super.init(context: context)
+        configure(PerformerStageSettings())
+    }
+
+    init(context: Context, settings: PerformerStageSettings)
+    {
+        super.init(context: context)
+        configure(settings)
     }
 
     public required init(from decoder: Decoder) throws
     {
         let saved = try PerformerStageSettings(from: decoder)
-        cameraSettings.withLock { $0.value = saved }
         try super.init(from: decoder)
+        configure(saved)
     }
 
     public override var settings: (any NodeSettings)?
     {
-        cameraSettings.withLock { $0.value }.forSaving(relativeTo: graph?.fileReferenceBaseURL)
+        configuration.withLock { $0.value }.forSaving(relativeTo: graph?.fileReferenceBaseURL)
     }
 
     public override func apply(_ settings: any NodeSettings)
     {
         guard let saved = settings as? PerformerStageSettings else { return }
-        cameraSettings.withLock {
+        configure(saved)
+        super.apply(settings)
+    }
+
+    private func configure(_ settings: PerformerStageSettings)
+    {
+        var saved = settings
+        saved.performerCount = min(max(0, saved.performerCount), PerformerStageSettings.maximumPerformers)
+        var assignments = configuration.withLock { $0.assignments }
+        while assignments.count > saved.performerCount
+        {
+            let last = assignments.removeLast()
+            for port: Fabric.Port in [last.character, last.track]
+            {
+                graph?.disconnectAll(from: port)
+                removePort(port)
+            }
+        }
+        while assignments.count < saved.performerCount
+        {
+            let number = assignments.count + 1
+            let character = NodePort<PortValue>(name: "Character \(number)", kind: .Inlet, description: "Character for performer \(number)")
+            let track = ParameterPort(parameter: StringParameter("Track ID \(number)", "", .inputfield, "Decimal CoMotion track ID"))
+            addDynamicPort(character, name: "inputCharacter\(number)")
+            addDynamicPort(track, name: "inputTrackID\(number)")
+            assignments.append(Assignment(character: character, track: track))
+        }
+        let castPorts: [Fabric.Port] = assignments.flatMap { [$0.character, $0.track] }
+        let ids = Set(castPorts.map(\.id))
+        reorderPorts(castPorts + ports.filter { !ids.contains($0.id) })
+        configuration.withLock {
+            if $0.value.sourceCameraUSDZ != saved.sourceCameraUSDZ { $0.revision &+= 1 }
             $0.value = saved
-            $0.revision &+= 1
+            $0.assignments = assignments
         }
         markDirty()
     }
@@ -82,19 +124,26 @@ public final class PerformerStageNode: ObjectNode<Object>
     {
         performOnMainSync {
             let directory = graph?.fileReferenceBaseURL
-            let saved = cameraSettings.withLock { $0.value }
+            let saved = configuration.withLock { $0.value }
             return AnyView(PerformerStageSettingsView(
+                performerCount: saved.performerCount,
+                setPerformerCount: { [weak self] count in
+                    guard let self else { return }
+                    var saved = configuration.withLock { $0.value }
+                    saved.performerCount = count
+                    setSettings(saved)
+                },
                 cameraURL: saved.resolvedURL(relativeTo: directory),
                 storesAbsolutePath: saved.storeAbsoluteCameraPath == true,
                 selectCamera: { [weak self] url in
                     guard let self else { return }
-                    var saved = cameraSettings.withLock { $0.value }
+                    var saved = configuration.withLock { $0.value }
                     saved.sourceCameraUSDZ = url
                     setSettings(saved.forSaving(relativeTo: graph?.fileReferenceBaseURL))
                 },
                 setPathStorage: { [weak self] absolute in
                     guard let self else { return }
-                    var saved = cameraSettings.withLock { $0.value }
+                    var saved = configuration.withLock { $0.value }
                     saved.sourceCameraUSDZ = saved.resolvedURL(relativeTo: graph?.fileReferenceBaseURL)
                     saved.storeAbsoluteCameraPath = absolute
                     setSettings(saved.forSaving(relativeTo: graph?.fileReferenceBaseURL))
@@ -112,22 +161,13 @@ public final class PerformerStageNode: ObjectNode<Object>
         }
         return [
             (
-                "inputCharacterA",
-                NodePort<PortValue>(name: "Character A", kind: .Inlet, description: "Character asset or inspector output for index 0")
+                "inputUnassignedTracks",
+                ParameterPort(parameter: StringParameter("Unassigned Tracks", "Ignore", ["Ignore", useDefault], .dropdown,
+                                                         "Choose how to draw people without a track assignment"))
             ),
             (
-                "inputCharacterB",
-                NodePort<PortValue>(name: "Character B", kind: .Inlet, description: "Character asset or inspector output for index 1")
-            ),
-            (
-                "inputCharacterIndex",
-                ParameterPort(parameter: IntParameter("Character Index", 0, 0, 1, .inputfield, "Index of the model to draw"))
-            ),
-            (
-                "inputTrackID",
-                ParameterPort(parameter: StringParameter(
-                    "Track ID", "", .inputfield, "Draw the selected CoMotion track. Leave empty to draw the group."
-                ))
+                "inputDefaultCharacter",
+                NodePort<PortValue>(name: "Default Character", kind: .Inlet, description: "Character for unassigned tracks or a BVH take")
             ),
             (
                 "inputMocapFrame",
@@ -159,7 +199,7 @@ public final class PerformerStageNode: ObjectNode<Object>
                     name: "Camera Transform", kind: .Outlet, description: "World transform of the capture eye"
                 )
             ),
-        ] + MocapPlaybackPorts.selectionInputs() + objectPorts
+        ] + MocapPlaybackPorts.selectionInputs(maximumBodies: PerformerStageSettings.maximumPerformers) + objectPorts
     }
 
     public override func stopExecution(renderer: GraphRenderer) throws
@@ -170,8 +210,8 @@ public final class PerformerStageNode: ObjectNode<Object>
         captureSpace.removeAll()
         characterDirectory = nil
         characters.removeAll()
-        preparedModels.removeAll()
-        activeModel = nil
+        lastTracks.removeAll()
+        usedDefault = false
         motionFrame = nil
         didReadMotionFrame = false
         lastSelection = nil
@@ -203,14 +243,14 @@ public final class PerformerStageNode: ObjectNode<Object>
             )
         }
         _ = evaluate(object: sceneObject, atTime: executionInfo.timing.time)
-        let request = cameraSettings.withLock { $0 }
+        let request = configuration.withLock { $0 }
         let url = request.value.resolvedURL(relativeTo: graph?.fileReferenceBaseURL)
         var cameraError: Error?
         let cameraChanged = url != attemptedCameraURL || request.revision != attemptedCameraRevision
         if cameraChanged
         {
             let loaded = Result { try url.map(StageSourceCamera.init) }
-            guard cameraSettings.withLock({ $0.revision == request.revision }) else { return }
+            guard configuration.withLock({ $0.revision == request.revision }) else { return }
             attemptedCameraURL = url
             attemptedCameraRevision = request.revision
             switch loaded
@@ -223,8 +263,14 @@ public final class PerformerStageNode: ObjectNode<Object>
         }
         let lens: NodePort<[String: Float]> = port(named: "outputCameraLens")
         let cameraTransform: NodePort<simd_float4x4> = port(named: "outputCameraTransform")
-        let loadError = prepareModels()
-        selectModel()
+        let policy: ParameterPort<String> = port(named: "inputUnassignedTracks")
+        let useDefault = policy.value == Self.useDefault
+        let defaultPort: NodePort<PortValue> = port(named: "inputDefaultCharacter")
+        let assignments = request.assignments
+        let inputs = assignments.map(\.character) + (useDefault ? [defaultPort] : [])
+        let loadError = updateCharacters(inputs)
+        let defaultModel = characters[defaultPort.id]?.renderable
+        var castError: Error?
         defer { updateBoundingBox() }
         do
         {
@@ -238,55 +284,43 @@ public final class PerformerStageNode: ObjectNode<Object>
             }
             if captureSpace.localMatrix != placement { captureSpace.localMatrix = placement }
             cameraTransform.send(captureSpace.worldMatrix)
-            if let bvh, let activeModel
+            if let bvh, let defaultModel
             {
-                // Frame both compatible slots so swapping characters never moves the camera.
-                let selected = try activeModel.binding(bvh)
-                var travel = selected.travel
-                var tracked = selected.tracked
-                for prepared in preparedModels.values
-                {
-                    guard case let .success(model) = prepared.renderable, model !== activeModel,
-                          let binding = try? model.binding(bvh) else { continue }
-                    travel = mergeBounds(travel, binding.travel)
-                    tracked = mergeBounds(tracked, binding.tracked)
-                }
+                let binding = try defaultModel.binding(bvh)
                 let anchor = bvh.sample.anchor
+                var tracked = binding.tracked
                 tracked.min += anchor
                 tracked.max += anchor
-                lens.send(StageMotionFraming(travel: transformBounds(travel, captureSpace.worldMatrix),
+                lens.send(StageMotionFraming(travel: transformBounds(binding.travel, captureSpace.worldMatrix),
                                              tracked: transformBounds(tracked, captureSpace.worldMatrix)).values)
             }
             else
             {
                 lens.send(bvh == nil ? sourceCamera?.lens : nil)
             }
-            if let activeModel, let motionFrame
+            if let motionFrame
             {
                 let selection = MocapFrameSelection(node: self, frameIndex: motionFrame.frameIndex)
-                let trackPort: ParameterPort<String> = port(named: "inputTrackID")
-                if lastSelection != selection || trackPort.valueDidChange
+                let tracks = assignments.map { $0.track.value?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "" }
+                if lastSelection != selection || tracks != lastTracks || usedDefault != useDefault
                 {
-                    let trackID = trackPort.value?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-                    if let bvh, trackID.isEmpty { try activeModel.prepare(bvh) }
-                    else
-                    {
-                        let people = trackID.isEmpty ? motionFrame.people : try motionFrame.people(forTrackID: trackID)
-                        try activeModel.prepare(selection.select(people, confidence: \.confidence))
-                    }
+                    castError = try poseCast(frame: motionFrame, selection: selection, assignments: assignments,
+                                 tracks: tracks, defaultPort: defaultPort)
                     lastSelection = selection
+                    lastTracks = tracks
+                    usedDefault = useDefault
                 }
-                try activeModel.encode(commandBuffer: commandBuffer)
+                for character in characters.values { try character.renderable?.encode(commandBuffer: commandBuffer) }
             }
         }
         catch
         {
             lens.send(nil)
-            activeModel?.clear()
+            for character in characters.values { character.renderable?.clear() }
             lastSelection = nil
             throw FabricError(.execution(.failed), severity: .recoverable, message: error.localizedDescription, underlyingError: error)
         }
-        if let loadError = (motionFrame?.bvh == nil ? cameraError : nil) ?? loadError
+        if let loadError = (motionFrame?.bvh == nil ? cameraError : nil) ?? loadError ?? castError
         {
             throw FabricError(
                 .execution(.failed), severity: .recoverable, message: loadError.localizedDescription, underlyingError: loadError
@@ -294,68 +328,85 @@ public final class PerformerStageNode: ObjectNode<Object>
         }
     }
 
-    private func prepareModels() -> (any Error)?
+    private func updateCharacters(_ inputs: [NodePort<PortValue>]) -> Error?
     {
-        let characterA: NodePort<PortValue> = port(named: "inputCharacterA")
-        let characterB: NodePort<PortValue> = port(named: "inputCharacterB")
+        let ids = Set(inputs.map(\.id))
+        for id in characters.keys where !ids.contains(id)
+        {
+            characters.removeValue(forKey: id)?.detach(from: captureSpace)
+            lastSelection = nil
+        }
         let directory = graph?.fileReferenceBaseURL
-        guard characters.isEmpty || characterDirectory != directory || characterA.valueDidChange || characterB.valueDidChange
-        else { return nil }
-        characterDirectory = directory
-
-        var loadError: (any Error)?
-        characters = [characterA.value, characterB.value].map { value in
+        var firstError: Error?
+        for port in inputs
+        {
+            let existing = characters[port.id]
+            guard existing == nil || port.valueDidChange || directory != characterDirectory else { continue }
+            let character = existing ?? StageCharacter()
+            characters[port.id] = character
             do
             {
-                guard let reference = try CharacterReference(value: value) else { return nil }
-                return CharacterSlot(url: try reference.fileURL(relativeTo: directory), overrides: reference.overrides)
+                if try character.update(value: port.value, directory: directory, parent: captureSpace, context: context)
+                {
+                    lastSelection = nil
+                }
             }
             catch
             {
-                if loadError == nil { loadError = error }
-                return nil
+                if character.renderable != nil { character.detach(from: captureSpace) }
+                lastSelection = nil
+                if firstError == nil { firstError = error }
             }
         }
-        let requestedURLs = Set(characters.compactMap { $0?.url })
-        guard requestedURLs != Set(preparedModels.keys) else { return loadError }
-        for url in preparedModels.keys where !requestedURLs.contains(url)
-        {
-            if let prepared = preparedModels.removeValue(forKey: url), case let .success(model) = prepared.renderable
-            {
-                captureSpace.remove(model.object)
-            }
-        }
-
-        for case let character? in characters where preparedModels[character.url] == nil
-        {
-            let source = CharacterModelSource.source(for: character.url)
-            let prepared = Result { try CharacterModelRenderable(context: context, model: source.load()) }
-            preparedModels[character.url] = PreparedModel(source: source, renderable: prepared)
-            switch prepared
-            {
-                case .success(let model):
-                    model.object.visible = false
-                    captureSpace.add(model.object)
-                case .failure(let error):
-                    if loadError == nil { loadError = error }
-            }
-        }
-        return loadError
+        characterDirectory = directory
+        return firstError
     }
 
-    private func selectModel()
+    private func poseCast(frame: MocapFramePayload, selection: MocapFrameSelection, assignments: [Assignment],
+                          tracks: [String], defaultPort: NodePort<PortValue>) throws -> Error?
     {
-        let indexPort: ParameterPort<Int> = port(named: "inputCharacterIndex")
-        let index = indexPort.value ?? 0
-        let character = characters.indices.contains(index) ? characters[index] : nil
-        let model = character.flatMap { try? preparedModels[$0.url]?.renderable.get() }
-        if activeModel !== model
+        let defaultModel = characters[defaultPort.id]?.renderable
+        if let bvh = frame.bvh
         {
-            activeModel?.object.visible = false
-            activeModel = model
-            lastSelection = nil
+            for assignment in assignments { characters[assignment.character.id]?.renderable?.clear() }
+            try defaultModel?.prepare(bvh)
+            return nil
         }
-        if let character { model?.setOverrides(character.overrides) }
+
+        // The first configured assignment claims the detection. Untracked captures use the default.
+        var owners: [Int: UUID] = [:]
+        var assignmentError: Error?
+        for (assignment, text) in zip(assignments, tracks) where !text.isEmpty
+        {
+            do
+            {
+                guard let id = UInt64(text) else { throw PerformerResourceError.invalidTrackID }
+                if let index = try frame.detectionIndex(forTrackID: id), owners[index] == nil
+                {
+                    owners[index] = assignment.character.id
+                }
+            }
+            catch { if assignmentError == nil { assignmentError = error } }
+        }
+        struct Candidate
+        {
+            let owner: UUID
+            let person: MocapRigPerson
+            let assigned: Bool
+        }
+        let candidates = frame.people.enumerated().compactMap { index, person -> Candidate? in
+            let assigned = owners[index]
+            let owner = assigned ?? defaultPort.id
+            guard characters[owner]?.renderable != nil else { return nil }
+            return Candidate(owner: owner, person: person, assigned: assigned != nil)
+        }
+        let selected = selection.select(candidates, confidence: \.person.confidence, prioritized: { $0.assigned })
+        let groups = Dictionary(grouping: selected, by: \.owner)
+        for (id, character) in characters
+        {
+            try character.renderable?.prepare(groups[id]?.map(\.person) ?? [])
+        }
+        return assignmentError
     }
 
     private func updateMotionFrame() throws
@@ -371,14 +422,17 @@ public final class PerformerStageNode: ObjectNode<Object>
         }
         else
         {
-            activeModel?.clear()
+            for character in characters.values { character.renderable?.clear() }
         }
     }
 
     private func updateBoundingBox()
     {
         let draw: ParameterPort<Bool> = port(named: "inputDrawBoundingBox")
-        guard draw.value == true, sceneObject.visible, let bounds = activeModel?.captureBounds
+        guard draw.value == true, sceneObject.visible,
+              let bounds = characters.values.compactMap({ $0.renderable?.captureBounds }).reduce(nil as Bounds?, { union, next in
+                  union.map { mergeBounds($0, next) } ?? next
+              })
         else
         {
             boundingBox?.visible = false

@@ -698,17 +698,16 @@
     },
     {
       "value": {
-        "userName": "Otis Track",
+        "userName": "Duet Stage",
         "sourceCameraUSDZ": "Tracked%20Duet%20Assets/BLACKPINK%20-%20%27How%20You%20Like%20That%27%20DANCE%20PERFORMANCE%20VIDEO%2004%20-%20Mocap%20Scene.usdz",
         "ports": [
           {
-            "name": "inputCharacterA",
+            "name": "inputCharacter1",
             "payload": {
               "isParameterPort": false,
               "base": {
-                "name": "Character A",
+                "name": "Character 1",
                 "id": "24A31955-4798-4396-AA51-8E642DB5BC1F",
-                "portDescription": "Character asset or inspector output for index 0",
                 "kind": "Inlet",
                 "published": false
               },
@@ -717,57 +716,14 @@
             }
           },
           {
-            "name": "inputCharacterB",
-            "payload": {
-              "isProxyPort": false,
-              "base": {
-                "id": "90EFCC47-94C8-4132-8C45-49BBF7C255DD",
-                "name": "Character B",
-                "published": false,
-                "portDescription": "Character asset or inspector output for index 1",
-                "kind": "Inlet"
-              },
-              "type": "Virtual",
-              "isParameterPort": false
-            }
-          },
-          {
-            "name": "inputCharacterIndex",
-            "payload": {
-              "isProxyPort": false,
-              "type": "Int",
-              "isParameterPort": true,
-              "base": {
-                "portDescription": "Index of the model to draw",
-                "kind": "Inlet",
-                "parameter": {
-                  "base": {
-                    "defaultValue": 0,
-                    "description": "Index of the model to draw",
-                    "label": "Character Index",
-                    "value": 0,
-                    "max": 1,
-                    "controlType": "inputfield",
-                    "min": 0,
-                    "id": "E944615B-F58A-4ECA-AED9-8135E8D1BA98"
-                  },
-                  "type": "int"
-                },
-                "name": "Character Index",
-                "published": false,
-                "id": "E944615B-F58A-4ECA-AED9-8135E8D1BA98"
-              }
-            }
-          },
-          {
-            "name": "inputTrackID",
+            "name": "inputTrackID1",
             "payload": {
               "isParameterPort": true,
               "isProxyPort": false,
               "type": "String",
               "base": {
                 "kind": "Inlet",
-                "name": "Track ID",
+                "name": "Track ID 1",
                 "parameter": {
                   "type": "string",
                   "base": {
@@ -780,10 +736,92 @@
                     "id": "788156CE-19C2-4BD3-BDE5-89DB5A8FE82C"
                   }
                 },
-                "portDescription": "Draw the selected CoMotion track. Leave empty to draw the group.",
                 "published": true,
                 "publishedName": "Otis Track ID",
                 "id": "788156CE-19C2-4BD3-BDE5-89DB5A8FE82C"
+              }
+            }
+          },
+          {
+            "payload": {
+              "isParameterPort": false,
+              "type": "Virtual",
+              "isProxyPort": false,
+              "base": {
+                "kind": "Inlet",
+                "id": "72356AC5-A176-4C43-8042-68BC7736D6F0",
+                "published": false,
+                "name": "Character 2"
+              }
+            },
+            "name": "inputCharacter2"
+          },
+          {
+            "payload": {
+              "type": "String",
+              "isProxyPort": false,
+              "isParameterPort": true,
+              "base": {
+                "kind": "Inlet",
+                "publishedName": "Rebecca Track ID",
+                "published": true,
+                "name": "Track ID 2",
+                "id": "B16FACD9-4C3C-43C0-8F63-DA942FE99B0F",
+                "parameter": {
+                  "type": "string",
+                  "base": {
+                    "description": "Draw the selected CoMotion track. Leave empty to draw the group.",
+                    "defaultValue": "",
+                    "label": "Rebecca Track ID",
+                    "value": "19",
+                    "controlType": "inputfield",
+                    "options": [],
+                    "id": "B16FACD9-4C3C-43C0-8F63-DA942FE99B0F"
+                  }
+                }
+              }
+            },
+            "name": "inputTrackID2"
+          },
+          {
+            "name": "inputUnassignedTracks",
+            "payload": {
+              "type": "String",
+              "isParameterPort": true,
+              "isProxyPort": false,
+              "base": {
+                "name": "Unassigned Tracks",
+                "kind": "Inlet",
+                "id": "7158C4D1-5473-5FE3-822E-FB4876FAC3C6",
+                "published": false,
+                "parameter": {
+                  "type": "string",
+                  "base": {
+                    "id": "7158C4D1-5473-5FE3-822E-FB4876FAC3C6",
+                    "label": "Unassigned Tracks",
+                    "value": "Ignore",
+                    "defaultValue": "Ignore",
+                    "controlType": "dropdown",
+                    "options": [
+                      "Ignore",
+                      "Use Default Character"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "name": "inputDefaultCharacter",
+            "payload": {
+              "type": "Virtual",
+              "isParameterPort": false,
+              "isProxyPort": false,
+              "base": {
+                "name": "Default Character",
+                "kind": "Inlet",
+                "id": "7746A1B4-DD81-50A9-B90D-0ACA8763F781",
+                "published": false
               }
             }
           },
@@ -931,7 +969,7 @@
                     "defaultValue": 1,
                     "description": "Maximum number of highest-confidence bodies to output",
                     "label": "Maximum Bodies",
-                    "value": 1,
+                    "value": 2,
                     "max": 48,
                     "controlType": "inputfield",
                     "min": 1,
@@ -1135,9 +1173,10 @@
         ],
         "nodeOffset": [
           130,
-          -340
+          0
         ],
-        "id": "B11AEC10-C642-4DFE-9559-CB4A0326BE04"
+        "id": "B11AEC10-C642-4DFE-9559-CB4A0326BE04",
+        "performerCount": 2
       },
       "type": "com.jvclabs.FabricPerformer/PerformerStageNode"
     },
@@ -1729,451 +1768,6 @@
           340
         ]
       }
-    },
-    {
-      "value": {
-        "userName": "Rebecca Track",
-        "ports": [
-          {
-            "payload": {
-              "isParameterPort": false,
-              "type": "Virtual",
-              "isProxyPort": false,
-              "base": {
-                "kind": "Inlet",
-                "id": "72356AC5-A176-4C43-8042-68BC7736D6F0",
-                "portDescription": "Character asset or inspector output for index 0",
-                "published": false,
-                "name": "Character A"
-              }
-            },
-            "name": "inputCharacterA"
-          },
-          {
-            "payload": {
-              "isProxyPort": false,
-              "base": {
-                "published": false,
-                "name": "Character B",
-                "portDescription": "Character asset or inspector output for index 1",
-                "kind": "Inlet",
-                "id": "8939A9E3-B413-489D-A7FD-B47F951D66EF"
-              },
-              "type": "Virtual",
-              "isParameterPort": false
-            },
-            "name": "inputCharacterB"
-          },
-          {
-            "payload": {
-              "type": "Int",
-              "isProxyPort": false,
-              "base": {
-                "parameter": {
-                  "type": "int",
-                  "base": {
-                    "max": 1,
-                    "description": "Index of the model to draw",
-                    "defaultValue": 0,
-                    "label": "Character Index",
-                    "value": 0,
-                    "controlType": "inputfield",
-                    "min": 0,
-                    "id": "7904C384-D97B-4FA1-B4AA-71E4C5104A96"
-                  }
-                },
-                "id": "7904C384-D97B-4FA1-B4AA-71E4C5104A96",
-                "name": "Character Index",
-                "published": false,
-                "portDescription": "Index of the model to draw",
-                "kind": "Inlet"
-              },
-              "isParameterPort": true
-            },
-            "name": "inputCharacterIndex"
-          },
-          {
-            "payload": {
-              "type": "String",
-              "isProxyPort": false,
-              "isParameterPort": true,
-              "base": {
-                "portDescription": "Draw the selected CoMotion track. Leave empty to draw the group.",
-                "kind": "Inlet",
-                "publishedName": "Rebecca Track ID",
-                "published": true,
-                "name": "Track ID",
-                "id": "B16FACD9-4C3C-43C0-8F63-DA942FE99B0F",
-                "parameter": {
-                  "type": "string",
-                  "base": {
-                    "description": "Draw the selected CoMotion track. Leave empty to draw the group.",
-                    "defaultValue": "",
-                    "label": "Rebecca Track ID",
-                    "value": "19",
-                    "controlType": "inputfield",
-                    "options": [],
-                    "id": "B16FACD9-4C3C-43C0-8F63-DA942FE99B0F"
-                  }
-                }
-              }
-            },
-            "name": "inputTrackID"
-          },
-          {
-            "payload": {
-              "type": "Dictionary of Array of Float",
-              "isProxyPort": false,
-              "base": {
-                "id": "352805DA-07D7-4499-B6CE-8049D20FE163",
-                "kind": "Inlet",
-                "portDescription": "Detections and pose parameters from Motion Data",
-                "name": "Motion Frame",
-                "published": false
-              },
-              "isParameterPort": false
-            },
-            "name": "inputMocapFrame"
-          },
-          {
-            "payload": {
-              "isProxyPort": false,
-              "type": "Float",
-              "base": {
-                "published": false,
-                "portDescription": "Distance from the capture eye to the view pivot in scene units",
-                "kind": "Inlet",
-                "parameter": {
-                  "type": "float",
-                  "base": {
-                    "max": 1,
-                    "description": "Distance from the capture eye to the view pivot in scene units",
-                    "defaultValue": 0,
-                    "label": "Camera Distance",
-                    "value": 0,
-                    "controlType": "inputfield",
-                    "min": 0,
-                    "id": "611EBF68-DB26-430E-9815-E871B8888E95"
-                  }
-                },
-                "id": "611EBF68-DB26-430E-9815-E871B8888E95",
-                "name": "Camera Distance"
-              },
-              "isParameterPort": true
-            },
-            "name": "inputCameraDistance"
-          },
-          {
-            "payload": {
-              "isParameterPort": true,
-              "type": "Bool",
-              "base": {
-                "parameter": {
-                  "type": "bool",
-                  "base": {
-                    "description": "Draw the bounds of the visible posed character",
-                    "id": "9F9CF6A5-D838-4719-9D4D-3D272BEA53FA",
-                    "controlType": "toggle",
-                    "label": "Draw Bounding Box",
-                    "value": false,
-                    "defaultValue": false
-                  }
-                },
-                "name": "Draw Bounding Box",
-                "kind": "Inlet",
-                "id": "9F9CF6A5-D838-4719-9D4D-3D272BEA53FA",
-                "portDescription": "Draw the bounds of the visible posed character",
-                "published": false
-              },
-              "isProxyPort": false
-            },
-            "name": "inputDrawBoundingBox"
-          },
-          {
-            "payload": {
-              "type": "Dictionary of Float",
-              "isProxyPort": false,
-              "isParameterPort": false,
-              "base": {
-                "id": "F8658630-EAC0-459E-99EB-66F2E25A6B55",
-                "name": "Camera Lens",
-                "portDescription": "Authored CoMotion lens or full-clip and follow bounds for BVH framing",
-                "published": false,
-                "kind": "Outlet"
-              }
-            },
-            "name": "outputCameraLens"
-          },
-          {
-            "name": "outputCameraTransform",
-            "payload": {
-              "type": "Transform",
-              "isParameterPort": false,
-              "isProxyPort": false,
-              "base": {
-                "id": "66B030D0-1D50-4460-AF79-9A217A5D95DB",
-                "name": "Camera Transform",
-                "kind": "Outlet",
-                "published": false,
-                "portDescription": "World transform of the capture eye"
-              }
-            }
-          },
-          {
-            "name": "inputConfidence",
-            "payload": {
-              "isProxyPort": false,
-              "base": {
-                "published": false,
-                "name": "Confidence",
-                "kind": "Inlet",
-                "portDescription": "Minimum confidence required to output a detected body",
-                "id": "D8D1386C-97B1-44D2-B4DF-E2FF1CB7A1EE",
-                "parameter": {
-                  "base": {
-                    "max": 1,
-                    "description": "Minimum confidence required to output a detected body",
-                    "defaultValue": 0.2,
-                    "value": 0.18,
-                    "label": "Confidence",
-                    "controlType": "slider",
-                    "min": 0.05,
-                    "id": "D8D1386C-97B1-44D2-B4DF-E2FF1CB7A1EE"
-                  },
-                  "type": "float"
-                }
-              },
-              "type": "Float",
-              "isParameterPort": true
-            }
-          },
-          {
-            "name": "inputMaximumBodies",
-            "payload": {
-              "base": {
-                "kind": "Inlet",
-                "portDescription": "Maximum number of highest-confidence bodies to output",
-                "parameter": {
-                  "base": {
-                    "max": 48,
-                    "description": "Maximum number of highest-confidence bodies to output",
-                    "defaultValue": 1,
-                    "value": 1,
-                    "label": "Maximum Bodies",
-                    "controlType": "inputfield",
-                    "min": 1,
-                    "id": "FC578179-6CED-4FC9-9BB8-B483301A91C5"
-                  },
-                  "type": "int"
-                },
-                "id": "FC578179-6CED-4FC9-9BB8-B483301A91C5",
-                "name": "Maximum Bodies",
-                "published": false
-              },
-              "type": "Int",
-              "isParameterPort": true,
-              "isProxyPort": false
-            }
-          },
-          {
-            "name": "inputVisible",
-            "payload": {
-              "isProxyPort": false,
-              "type": "Bool",
-              "isParameterPort": true,
-              "base": {
-                "id": "9B57167C-0D37-4611-B228-5F7470E85469",
-                "kind": "Inlet",
-                "name": "Visible",
-                "published": false,
-                "parameter": {
-                  "base": {
-                    "id": "9B57167C-0D37-4611-B228-5F7470E85469",
-                    "description": "When enabled, the object is rendered in the scene",
-                    "defaultValue": true,
-                    "label": "Visible",
-                    "controlType": "button",
-                    "value": true
-                  },
-                  "type": "bool"
-                },
-                "portDescription": "When enabled, the object is rendered in the scene"
-              }
-            }
-          },
-          {
-            "name": "inputRenderOrder",
-            "payload": {
-              "isParameterPort": true,
-              "type": "Int",
-              "isProxyPort": false,
-              "base": {
-                "published": false,
-                "kind": "Inlet",
-                "id": "86B515D9-B974-473B-8FDF-A318A33DDD64",
-                "portDescription": "Draw order within the same render pass (lower = earlier)",
-                "parameter": {
-                  "type": "int",
-                  "base": {
-                    "max": 1,
-                    "description": "Draw order within the same render pass (lower = earlier)",
-                    "defaultValue": 0,
-                    "label": "Render Order",
-                    "value": 0,
-                    "controlType": "inputfield",
-                    "min": 0,
-                    "id": "86B515D9-B974-473B-8FDF-A318A33DDD64"
-                  }
-                },
-                "name": "Render Order"
-              }
-            }
-          },
-          {
-            "name": "inputPosition",
-            "payload": {
-              "isParameterPort": true,
-              "type": "Vector 3",
-              "isProxyPort": false,
-              "base": {
-                "portDescription": "Position in 3D space (X, Y, Z) in world units",
-                "parameter": {
-                  "base": {
-                    "max": [
-                      1,
-                      1,
-                      1
-                    ],
-                    "description": "Position in 3D space (X, Y, Z) in world units",
-                    "defaultValue": [
-                      0,
-                      0,
-                      0
-                    ],
-                    "value": [
-                      0,
-                      0,
-                      0
-                    ],
-                    "label": "Position",
-                    "controlType": "inputfield",
-                    "min": [
-                      0,
-                      0,
-                      0
-                    ],
-                    "id": "B2F38976-0840-4BD8-8EFE-76474EF68564"
-                  },
-                  "type": "float3"
-                },
-                "id": "B2F38976-0840-4BD8-8EFE-76474EF68564",
-                "name": "Position",
-                "kind": "Inlet",
-                "published": false
-              }
-            }
-          },
-          {
-            "name": "inputScale",
-            "payload": {
-              "base": {
-                "name": "Scale",
-                "kind": "Inlet",
-                "portDescription": "Scale factor along each axis (X, Y, Z)",
-                "published": false,
-                "parameter": {
-                  "type": "float3",
-                  "base": {
-                    "max": [
-                      1,
-                      1,
-                      1
-                    ],
-                    "description": "Scale factor along each axis (X, Y, Z)",
-                    "defaultValue": [
-                      1,
-                      1,
-                      1
-                    ],
-                    "value": [
-                      1,
-                      1,
-                      1
-                    ],
-                    "label": "Scale",
-                    "controlType": "inputfield",
-                    "min": [
-                      0,
-                      0,
-                      0
-                    ],
-                    "id": "97CF1715-35D4-4014-95A9-94FB568E537A"
-                  }
-                },
-                "id": "97CF1715-35D4-4014-95A9-94FB568E537A"
-              },
-              "isParameterPort": true,
-              "type": "Vector 3",
-              "isProxyPort": false
-            }
-          },
-          {
-            "name": "inputOrientation",
-            "payload": {
-              "base": {
-                "portDescription": "Orientation as quaternion (X, Y, Z, W)",
-                "id": "D7AA712C-DB6E-4413-9257-7A1C584EBB56",
-                "name": "Orientation",
-                "parameter": {
-                  "type": "float4",
-                  "base": {
-                    "max": [
-                      1,
-                      1,
-                      1,
-                      1
-                    ],
-                    "description": "Orientation as quaternion (X, Y, Z, W)",
-                    "defaultValue": [
-                      0,
-                      0,
-                      0,
-                      0
-                    ],
-                    "label": "Orientation",
-                    "value": [
-                      0,
-                      0,
-                      0,
-                      1
-                    ],
-                    "controlType": "inputfield",
-                    "min": [
-                      0,
-                      0,
-                      0,
-                      0
-                    ],
-                    "id": "D7AA712C-DB6E-4413-9257-7A1C584EBB56"
-                  }
-                },
-                "kind": "Inlet",
-                "published": false
-              },
-              "type": "Vector 4",
-              "isProxyPort": false,
-              "isParameterPort": true
-            }
-          }
-        ],
-        "id": "8A54EC58-63F4-4D61-BC12-BC5E4EB2924B",
-        "sourceCameraUSDZ": "Tracked%20Duet%20Assets/BLACKPINK%20-%20%27How%20You%20Like%20That%27%20DANCE%20PERFORMANCE%20VIDEO%2004%20-%20Mocap%20Scene.usdz",
-        "nodeOffset": [
-          130,
-          340
-        ]
-      },
-      "type": "com.jvclabs.FabricPerformer/PerformerStageNode"
     },
     {
       "value": {
@@ -3695,12 +3289,6 @@
       "outletPortID": "C3773210-D387-426D-B18E-5DEAA0ADD938",
       "inletPortID": "72356AC5-A176-4C43-8042-68BC7736D6F0",
       "id": "E2FFB547-0F3D-43D2-976F-5E3311C5E0F0"
-    },
-    {
-      "active": true,
-      "outletPortID": "82B6A271-A3DF-4893-8C70-9ED5F71601E0",
-      "inletPortID": "352805DA-07D7-4499-B6CE-8049D20FE163",
-      "id": "7CFF5E4D-DE30-4EBF-B7D3-28C370B26D0D"
     },
     {
       "active": true,

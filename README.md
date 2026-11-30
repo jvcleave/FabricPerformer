@@ -39,13 +39,13 @@ Performer accepts mapped MessCharacterCreator Human USDZs, including exports con
 
 ### Performer Stage
 
-Use **Performer Stage** to place a group, switch its character, or assign a model to a specific person.
+One **Performer Stage** places the cast in a shared capture space. Connect **Motion Data → Motion Frame** once and choose the source camera once for the whole stage.
 
-1. Connect **Performer → Character** to the stage’s **Character A**. Turn off **Visible** on the source Performer so only the stage draws that model.
-2. Connect **Motion Data → Motion Frame** to the stage’s **Motion Frame**. For a CoMotion group, raise **Maximum Bodies** from its default of 1 and adjust **Confidence** to choose which detections to draw.
-3. To switch models, connect a second Performer to **Character B**, with its standalone **Visible** off as well. **Character Index** selects A at `0` or B at `1`. Every selected person on that stage wears the active model.
+1. Connect a Performer's **Character** output to **Character 1** and enter the dancer's decimal **Track ID 1**. Turn off **Visible** on the source Performer so only the stage draws the model. Track IDs come from the recording's matching `tracks.bin`.
+2. In Stage **Settings**, choose **Add Performer** for another character and track ID. Each ID can be wired or published for live reassignment. A blank ID leaves that assignment unused. If two assignments specify the same ID, the first claims it.
+3. Leave **Unassigned Tracks** on **Ignore** for just the named cast. Choose **Use Default Character** and connect **Default Character** to dress the remaining people. For a recording without track IDs, or a BVH take, use the default character alone.
 
-To cast two dancers at once, use **two stages sharing the same Motion Data**. Give each stage its own character and enter the dancer’s decimal **Track ID**. Motion Data checks that the recording’s `tracks.bin` belongs to its `frames.bin`. A stage draws its assigned character whenever that track is present and passes **Confidence**. Leave **Track ID** blank for group playback. IDs belong to the recording.
+**Confidence** filters CoMotion detections. **Maximum Bodies** applies across the stage, giving assigned dancers priority over extras. To change a dancer’s model during playback, route character outputs through a Fabric **Switch** set to **Virtual**, then connect its output to the dancer's character inlet. Connect it to **Default Character** to switch the whole unassigned group.
 
 ### Performer Stage Camera
 
@@ -53,13 +53,13 @@ To cast two dancers at once, use **two stages sharing the same Motion Data**. Gi
 | --- | --- |
 | CoMotion capture framing | Connect **Performer Stage → Camera Transform** and **Motion Data → Source Size** to the matching inlets on **Performer Stage Camera**. |
 | Camera from a MessCharacterCreator MOCAP SCENE USDZ | In **Performer Stage → Settings → Choose Source Camera USDZ…**, select the scene exported for this recording. Connect the stage’s **Camera Transform** and **Camera Lens** to the camera. Fabric uses the exported placement, field of view, and clipping range. |
-| BVH take | Connect the stage’s **Camera Lens** to **Performer Stage Camera**. **Auto** or **Frame All** holds a fixed shot covering the whole path. **Follow Character** follows the pelvis. Both modes account for the models in A and B. |
+| BVH take | Connect the stage’s **Camera Lens** to **Performer Stage Camera**. **Auto** or **Frame All** holds a fixed shot covering the whole path. **Follow Character** follows the pelvis. Both modes use the active default character’s bounds. |
 
 ### Character Inspector
 
 Insert **Character Inspector** between a Performer’s **Character** output and a stage slot. With the graph running, **Performer → Settings → Add Character Inspector** wires it into a single direct stage connection. You can also add the inspector from **Utility** and wire it yourself.
 
-In the inspector’s **Settings**, select a mesh or material to expose a visibility inlet. **Group Nerves** exposes one toggle for the whole nervous system on models that contain it. Under **Material Regions**, expand a mesh and select a region such as **Face**. Connect a Fabric material to the resulting **Face Material** inlet to change just those triangles. Each stage slot can have its own inspector, even when both slots use the same USDZ.
+In the inspector’s **Settings**, select a mesh or material to expose a visibility inlet. **Group Nerves** exposes one toggle for the whole nervous system on models that contain it. Under **Material Regions**, expand a mesh and select a region such as **Face**. Connect a Fabric material to the resulting **Face Material** inlet to change just those triangles. Each assignment can have its own inspector, including assignments that share the same USDZ.
 
 ## Example scenes
 
@@ -83,7 +83,7 @@ Place the original `frames.bin`, `face-track.plist`, and `Right Wing Watch - Ken
 
 #### BLACKPINK Tracked Duet sample
 
-[BLACKPINK Tracked Duet](FabricScenes/BLACKPINK%20Tracked%20Duet.fabric) loops 16 seconds starting 72 seconds into the recording. Teal Otis follows track **9** and winged Rebecca follows track **19**, even when the dancers change order in the pose data. Pause and change **Rebecca Track ID** to **14** in **Published** to see the same model take another dancer’s pose.
+[BLACKPINK Tracked Duet](FabricScenes/BLACKPINK%20Tracked%20Duet.fabric) loops 16 seconds starting 72 seconds into the recording. On one stage, teal Otis follows track **9** and winged Rebecca follows track **19**, even when the dancers change order in the pose data. Pause and change **Rebecca Track ID** to **14** in **Published** to see the same model take another dancer’s pose.
 
 Place the matching `frames.bin` and `tracks.bin`, `Otis.usdz`, `Rebecca 01.usdz`, and the camera USDZ in `Tracked Duet Assets/`.
 

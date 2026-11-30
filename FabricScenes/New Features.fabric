@@ -2083,47 +2083,19 @@
       }
     },
     {
-      "type": "com.jvclabs.FabricPerformer/PerformerStageNode",
+      "type": "graphics.fabric.CoreNodes/SwitchNode",
       "value": {
+        "id": "17533566-8030-5ABA-BC6F-CE2EC4D30DF8",
+        "userName": "Character Switch",
         "nodeOffset": [
           340,
-          -230
+          -450
         ],
-        "sourceCameraUSDZ": "New%20Features%20Assets/BLACKPINK%20-%20%27How%20You%20Like%20That%27%20DANCE%20PERFORMANCE%20VIDEO%2004%20-%20Mocap%20Scene.usdz",
-        "id": "75EC937B-9D17-4C5B-B993-984648E8D33B",
+        "strategy": "Virtual",
+        "routeCount": 2,
         "ports": [
           {
-            "name": "inputCharacterA",
-            "payload": {
-              "type": "Virtual",
-              "isParameterPort": false,
-              "base": {
-                "kind": "Inlet",
-                "published": false,
-                "name": "Character A",
-                "portDescription": "Character asset or inspector output for index 0",
-                "id": "4ACAA9A8-F621-4CF0-B4A5-46C6445CB03D"
-              },
-              "isProxyPort": false
-            }
-          },
-          {
-            "name": "inputCharacterB",
-            "payload": {
-              "type": "Virtual",
-              "isParameterPort": false,
-              "base": {
-                "kind": "Inlet",
-                "published": false,
-                "name": "Character B",
-                "portDescription": "Character asset or inspector output for index 1",
-                "id": "DDC9A294-0E17-40FE-AB5E-F0DE51437C74"
-              },
-              "isProxyPort": false
-            }
-          },
-          {
-            "name": "inputCharacterIndex",
+            "name": "inputIndex",
             "payload": {
               "type": "Int",
               "isParameterPort": true,
@@ -2137,17 +2109,113 @@
                     "defaultValue": 0,
                     "max": 1,
                     "controlType": "inputfield",
-                    "label": "Character Index",
+                    "label": "Index",
                     "value": 0,
                     "id": "7B15678C-28A8-464E-AFF0-906B772EC459"
                   },
                   "type": "int"
                 },
-                "name": "Character Index",
-                "id": "7B15678C-28A8-464E-AFF0-906B772EC459",
-                "portDescription": "Index of the model to draw"
+                "name": "Index",
+                "id": "7B15678C-28A8-464E-AFF0-906B772EC459"
               },
               "isProxyPort": false
+            }
+          },
+          {
+            "name": "input0",
+            "payload": {
+              "type": "Virtual",
+              "isParameterPort": false,
+              "base": {
+                "kind": "Inlet",
+                "published": false,
+                "name": "Input 0",
+                "id": "4ACAA9A8-F621-4CF0-B4A5-46C6445CB03D"
+              },
+              "isProxyPort": false
+            }
+          },
+          {
+            "name": "input1",
+            "payload": {
+              "type": "Virtual",
+              "isParameterPort": false,
+              "base": {
+                "kind": "Inlet",
+                "published": false,
+                "name": "Input 1",
+                "id": "DDC9A294-0E17-40FE-AB5E-F0DE51437C74"
+              },
+              "isProxyPort": false
+            }
+          },
+          {
+            "name": "output",
+            "payload": {
+              "type": "Virtual",
+              "isParameterPort": false,
+              "isProxyPort": false,
+              "base": {
+                "name": "Output",
+                "kind": "Outlet",
+                "id": "2C49C306-BC30-5530-B3F2-AC2823F8448D",
+                "published": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "com.jvclabs.FabricPerformer/PerformerStageNode",
+      "value": {
+        "nodeOffset": [
+          340,
+          -230
+        ],
+        "sourceCameraUSDZ": "New%20Features%20Assets/BLACKPINK%20-%20%27How%20You%20Like%20That%27%20DANCE%20PERFORMANCE%20VIDEO%2004%20-%20Mocap%20Scene.usdz",
+        "id": "75EC937B-9D17-4C5B-B993-984648E8D33B",
+        "ports": [
+          {
+            "name": "inputUnassignedTracks",
+            "payload": {
+              "type": "String",
+              "isParameterPort": true,
+              "isProxyPort": false,
+              "base": {
+                "name": "Unassigned Tracks",
+                "kind": "Inlet",
+                "id": "BBC23AE5-92B7-5DC9-BC8D-6A26442F2C60",
+                "published": false,
+                "parameter": {
+                  "type": "string",
+                  "base": {
+                    "id": "BBC23AE5-92B7-5DC9-BC8D-6A26442F2C60",
+                    "label": "Unassigned Tracks",
+                    "value": "Use Default Character",
+                    "defaultValue": "Ignore",
+                    "controlType": "dropdown",
+                    "options": [
+                      "Ignore",
+                      "Use Default Character"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "name": "inputDefaultCharacter",
+            "payload": {
+              "type": "Virtual",
+              "isParameterPort": false,
+              "isProxyPort": false,
+              "base": {
+                "name": "Default Character",
+                "kind": "Inlet",
+                "id": "AF7CAF58-5204-5919-8280-337B27810859",
+                "published": false
+              }
             }
           },
           {
@@ -2496,7 +2564,8 @@
               "isProxyPort": false
             }
           }
-        ]
+        ],
+        "performerCount": 0
       }
     },
     {
@@ -3689,6 +3758,12 @@
       "outletPortID": "87437C28-6A07-41CA-BB66-1CF467F2FB92",
       "active": true,
       "inletPortID": "DDC9A294-0E17-40FE-AB5E-F0DE51437C74"
+    },
+    {
+      "id": "F4985DBD-73F1-5585-AC3A-89CF03D6BE43",
+      "active": true,
+      "outletPortID": "2C49C306-BC30-5530-B3F2-AC2823F8448D",
+      "inletPortID": "AF7CAF58-5204-5919-8280-337B27810859"
     }
   ],
   "notes": [],

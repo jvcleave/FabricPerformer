@@ -617,59 +617,43 @@
         "id": "2607C93B-F9F5-404B-94B0-A60D84E99A20",
         "ports": [
           {
-            "name": "inputCharacterA",
+            "name": "inputUnassignedTracks",
             "payload": {
-              "isParameterPort": false,
-              "isProxyPort": false,
-              "type": "Virtual",
-              "base": {
-                "portDescription": "Character asset or inspector output for index 0",
-                "name": "Character A",
-                "kind": "Inlet",
-                "id": "230E7EC9-9D7A-48E9-B35B-7E03E8D23148",
-                "published": false
-              }
-            }
-          },
-          {
-            "name": "inputCharacterB",
-            "payload": {
-              "isParameterPort": false,
-              "isProxyPort": false,
-              "type": "Virtual",
-              "base": {
-                "portDescription": "Character asset or inspector output for index 1",
-                "name": "Character B",
-                "kind": "Inlet",
-                "id": "FA52AE96-5EF5-4FDB-8ACA-1359CEE8F05D",
-                "published": false
-              }
-            }
-          },
-          {
-            "name": "inputCharacterIndex",
-            "payload": {
+              "type": "String",
               "isParameterPort": true,
               "isProxyPort": false,
-              "type": "Int",
               "base": {
-                "parameter": {
-                  "type": "int",
-                  "base": {
-                    "max": 1,
-                    "description": "Index of the model to draw",
-                    "defaultValue": 0,
-                    "controlType": "inputfield",
-                    "min": 0,
-                    "id": "65AF1A39-B2D1-4FC9-B23F-B1241454FC48",
-                    "value": 0,
-                    "label": "Character Index"
-                  }
-                },
-                "name": "Character Index",
+                "name": "Unassigned Tracks",
                 "kind": "Inlet",
-                "id": "65AF1A39-B2D1-4FC9-B23F-B1241454FC48",
-                "portDescription": "Index of the model to draw",
+                "id": "E8C9B6CE-A9A0-5853-8810-3BF9DF8F6E4E",
+                "published": false,
+                "parameter": {
+                  "type": "string",
+                  "base": {
+                    "id": "E8C9B6CE-A9A0-5853-8810-3BF9DF8F6E4E",
+                    "label": "Unassigned Tracks",
+                    "value": "Use Default Character",
+                    "defaultValue": "Ignore",
+                    "controlType": "dropdown",
+                    "options": [
+                      "Ignore",
+                      "Use Default Character"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "name": "inputDefaultCharacter",
+            "payload": {
+              "isParameterPort": false,
+              "isProxyPort": false,
+              "type": "Virtual",
+              "base": {
+                "name": "Default Character",
+                "kind": "Inlet",
+                "id": "230E7EC9-9D7A-48E9-B35B-7E03E8D23148",
                 "published": false
               }
             }
@@ -1004,7 +988,8 @@
               }
             }
           }
-        ]
+        ],
+        "performerCount": 0
       },
       "type": "com.jvclabs.FabricPerformer/PerformerStageNode"
     },

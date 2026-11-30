@@ -45,11 +45,14 @@ struct MocapFrameSelection: Equatable
         return sample(time, inputLoop.value ?? true)
     }
 
-    func select<Person>(_ people: [Person], confidence: KeyPath<Person, Float>) -> [Person]
+    func select<Person>(_ people: [Person], confidence: KeyPath<Person, Float>, prioritized: (Person) -> Bool = { _ in false }) -> [Person]
     {
         people.enumerated()
             .filter { $0.element[keyPath: confidence] > confidenceThreshold }
             .sorted { first, second in
+                let firstPriority = prioritized(first.element)
+                let secondPriority = prioritized(second.element)
+                if firstPriority != secondPriority { return firstPriority }
                 if first.element[keyPath: confidence] == second.element[keyPath: confidence] { return first.offset < second.offset }
                 return first.element[keyPath: confidence] > second.element[keyPath: confidence]
             }

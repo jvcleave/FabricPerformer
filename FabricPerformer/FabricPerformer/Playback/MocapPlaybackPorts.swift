@@ -10,7 +10,7 @@ enum MocapPlaybackPorts
         timingInputs() + selectionInputs()
     }
 
-    static func selectionInputs() -> [(name: String, port: Fabric.Port)]
+    static func selectionInputs(maximumBodies: Int = 1) -> [(name: String, port: Fabric.Port)]
     {
         [
             (
@@ -31,7 +31,7 @@ enum MocapPlaybackPorts
                 ParameterPort(
                     parameter: IntParameter(
                         "Maximum Bodies",
-                        1,
+                        maximumBodies,
                         1,
                         MocapArchiveFormat.maximumPeoplePerFrame,
                         .inputfield,

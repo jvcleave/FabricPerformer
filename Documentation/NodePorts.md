@@ -66,15 +66,15 @@ When a compact frame has a matched recorded face, `faceSample` contains the zero
 
 | Port | Direction | Fabric type | Default or requirement | Description |
 | --- | --- | --- | --- | --- |
-| `Character A` | Input | `Virtual` | Connect a Character output for index `0` | Accepts a USDZ file reference from an asset or a character with inspector overrides. |
-| `Character B` | Input | `Virtual` | Connect a Character output for index `1` | Optional second character slot with the same accepted values as `Character A`. |
-| `Character Index` | Input | `Int` | `0` (range `0...1`) | Selects `Character A` at `0` or `Character B` at `1`. |
-| `Track ID` | Input | `String` | Empty for the group | Selects one persistent CoMotion track by its decimal ID. |
-| `Motion Frame` | Input | `Dictionary of Array of Float` | Connect Motion Data | Supplies the detections and poses for the selected character. |
+| `Character N` | Input | `Virtual` | One assignment initially | USDZ reference or inspector output for performer N. Add another pair in Stage Settings. |
+| `Track ID N` | Input | `String` | Empty | Decimal CoMotion track ID for performer N. Blank leaves the assignment unused. |
+| `Unassigned Tracks` | Input | `String` | `Ignore` | Choose `Ignore` or `Use Default Character` for detections outside the named cast. |
+| `Default Character` | Input | `Virtual` | Optional | Model for remaining tracks, untracked captures and BVH when `Use Default Character` is selected. |
+| `Motion Frame` | Input | `Dictionary of Array of Float` | Connect Motion Data | Supplies the detections and poses for the cast. |
 | `Camera Distance` | Input | `Float` | `0` (nonnegative) | Sets the distance from the capture eye to the view pivot in scene units. |
 | `Draw Bounding Box` | Input | `Bool` | `false` | Draws the posed bounds of the visible character meshes. |
 | `Confidence` | Input | `Float` | `0.2` (range `0.05...1`) | Filters detections from the incoming frame by confidence. |
-| `Maximum Bodies` | Input | `Int` | `1` (range `1...48`) | Limits the character instances to the highest-confidence detections. |
+| `Maximum Bodies` | Input | `Int` | `48` (range `1...48`) | Stage-wide cap. Assigned tracks take priority, then confidence ranks people within each group. |
 | `Visible` | Input | `Bool` | `true` | Shows or hides the view in the scene. |
 | `Render Order` | Input | `Int` | `0` | Inherited Fabric input, reserved on this node. |
 | `Position` | Input | `Vector 3` | `(0, 0, 0)` | Places the view pivot in world units. |

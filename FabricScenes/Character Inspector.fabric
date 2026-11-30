@@ -41,6 +41,12 @@
       "id": "CD6DE0BF-A873-48CA-B892-FAE490FA3378",
       "inletPortID": "41E22C2C-CEC1-4F26-921A-272129E5BA47",
       "outletPortID": "98CEA64F-29B0-4694-B415-52A66E643F42"
+    },
+    {
+      "id": "2A162466-1C5D-5345-9B5C-6221A9D05287",
+      "active": true,
+      "outletPortID": "EB537DCA-2AC7-53EF-8B70-777B91041050",
+      "inletPortID": "0E27054C-CF5A-5005-99F4-2AF5DDF8F1A2"
     }
   ],
   "id": "7F4ECCC9-9923-4619-8E99-CE57E305608D",
@@ -843,51 +849,24 @@
       }
     },
     {
-      "type": "com.jvclabs.FabricPerformer/PerformerStageNode",
+      "type": "graphics.fabric.CoreNodes/SwitchNode",
       "value": {
-        "id": "38CD2C6B-406F-4EEE-9FC9-3B971BDE1B19",
+        "id": "0DD645BC-CC9C-537E-A265-1DF0D845C29A",
+        "userName": "Character Switch",
         "nodeOffset": [
           121,
-          -185
+          -405
         ],
+        "strategy": "Virtual",
+        "routeCount": 2,
         "ports": [
           {
-            "name": "inputCharacterA",
-            "payload": {
-              "base": {
-                "id": "DBB9D44C-8C28-4954-AB2A-EF8E06F6F594",
-                "kind": "Inlet",
-                "name": "Character A",
-                "portDescription": "Character asset or inspector output for index 0",
-                "published": false
-              },
-              "isParameterPort": false,
-              "isProxyPort": false,
-              "type": "Virtual"
-            }
-          },
-          {
-            "name": "inputCharacterB",
-            "payload": {
-              "base": {
-                "id": "1DA90F59-CB2A-47AF-908C-639AE75A600C",
-                "kind": "Inlet",
-                "name": "Character B",
-                "portDescription": "Character asset or inspector output for index 1",
-                "published": false
-              },
-              "isParameterPort": false,
-              "isProxyPort": false,
-              "type": "Virtual"
-            }
-          },
-          {
-            "name": "inputCharacterIndex",
+            "name": "inputIndex",
             "payload": {
               "base": {
                 "id": "5642F749-6F7E-4FDC-9038-FA6A2890CBAB",
                 "kind": "Inlet",
-                "name": "Character Index",
+                "name": "Index",
                 "parameter": {
                   "base": {
                     "controlType": "inputfield",
@@ -901,13 +880,108 @@
                   },
                   "type": "int"
                 },
-                "portDescription": "Index of the model to draw",
                 "published": true,
                 "publishedName": "Character Index"
               },
               "isParameterPort": true,
               "isProxyPort": false,
               "type": "Int"
+            }
+          },
+          {
+            "name": "input0",
+            "payload": {
+              "base": {
+                "id": "DBB9D44C-8C28-4954-AB2A-EF8E06F6F594",
+                "kind": "Inlet",
+                "name": "Input 0",
+                "published": false
+              },
+              "isParameterPort": false,
+              "isProxyPort": false,
+              "type": "Virtual"
+            }
+          },
+          {
+            "name": "input1",
+            "payload": {
+              "base": {
+                "id": "1DA90F59-CB2A-47AF-908C-639AE75A600C",
+                "kind": "Inlet",
+                "name": "Input 1",
+                "published": false
+              },
+              "isParameterPort": false,
+              "isProxyPort": false,
+              "type": "Virtual"
+            }
+          },
+          {
+            "name": "output",
+            "payload": {
+              "type": "Virtual",
+              "isParameterPort": false,
+              "isProxyPort": false,
+              "base": {
+                "name": "Output",
+                "kind": "Outlet",
+                "id": "EB537DCA-2AC7-53EF-8B70-777B91041050",
+                "published": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "com.jvclabs.FabricPerformer/PerformerStageNode",
+      "value": {
+        "id": "38CD2C6B-406F-4EEE-9FC9-3B971BDE1B19",
+        "nodeOffset": [
+          121,
+          -185
+        ],
+        "ports": [
+          {
+            "name": "inputUnassignedTracks",
+            "payload": {
+              "type": "String",
+              "isParameterPort": true,
+              "isProxyPort": false,
+              "base": {
+                "name": "Unassigned Tracks",
+                "kind": "Inlet",
+                "id": "B384A54E-3AA7-5C7D-80A2-C317798E6540",
+                "published": false,
+                "parameter": {
+                  "type": "string",
+                  "base": {
+                    "id": "B384A54E-3AA7-5C7D-80A2-C317798E6540",
+                    "label": "Unassigned Tracks",
+                    "value": "Use Default Character",
+                    "defaultValue": "Ignore",
+                    "controlType": "dropdown",
+                    "options": [
+                      "Ignore",
+                      "Use Default Character"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "name": "inputDefaultCharacter",
+            "payload": {
+              "type": "Virtual",
+              "isParameterPort": false,
+              "isProxyPort": false,
+              "base": {
+                "name": "Default Character",
+                "kind": "Inlet",
+                "id": "0E27054C-CF5A-5005-99F4-2AF5DDF8F1A2",
+                "published": false
+              }
             }
           },
           {
@@ -1240,7 +1314,8 @@
               "type": "Vector 4"
             }
           }
-        ]
+        ],
+        "performerCount": 0
       }
     },
     {

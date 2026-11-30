@@ -505,61 +505,45 @@
       "value": {
         "ports": [
           {
-            "name": "inputCharacterA",
+            "name": "inputUnassignedTracks",
+            "payload": {
+              "type": "String",
+              "isParameterPort": true,
+              "isProxyPort": false,
+              "base": {
+                "name": "Unassigned Tracks",
+                "kind": "Inlet",
+                "id": "6E384048-C4E9-5D73-BD19-A6C3061DBD4B",
+                "published": false,
+                "parameter": {
+                  "type": "string",
+                  "base": {
+                    "id": "6E384048-C4E9-5D73-BD19-A6C3061DBD4B",
+                    "label": "Unassigned Tracks",
+                    "value": "Use Default Character",
+                    "defaultValue": "Ignore",
+                    "controlType": "dropdown",
+                    "options": [
+                      "Ignore",
+                      "Use Default Character"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "name": "inputDefaultCharacter",
             "payload": {
               "isProxyPort": false,
               "type": "Virtual",
               "isParameterPort": false,
               "base": {
-                "portDescription": "Character asset or inspector output for index 0",
                 "id": "8230F9D9-8CFE-46C6-93E7-D2942D38988B",
                 "kind": "Inlet",
                 "published": false,
-                "name": "Character A"
+                "name": "Default Character"
               }
-            }
-          },
-          {
-            "name": "inputCharacterB",
-            "payload": {
-              "type": "Virtual",
-              "isProxyPort": false,
-              "base": {
-                "published": false,
-                "id": "474CE04A-11F5-4FCC-8654-5F58ADF90FC8",
-                "name": "Character B",
-                "kind": "Inlet",
-                "portDescription": "Character asset or inspector output for index 1"
-              },
-              "isParameterPort": false
-            }
-          },
-          {
-            "name": "inputCharacterIndex",
-            "payload": {
-              "type": "Int",
-              "base": {
-                "kind": "Inlet",
-                "id": "ECDAAFB1-4CA3-4D02-90B8-13653A3BCE3B",
-                "published": false,
-                "parameter": {
-                  "base": {
-                    "description": "Index of the model to draw",
-                    "defaultValue": 0,
-                    "id": "ECDAAFB1-4CA3-4D02-90B8-13653A3BCE3B",
-                    "min": 0,
-                    "label": "Character Index",
-                    "max": 1,
-                    "controlType": "inputfield",
-                    "value": 0
-                  },
-                  "type": "int"
-                },
-                "name": "Character Index",
-                "portDescription": "Index of the model to draw"
-              },
-              "isParameterPort": true,
-              "isProxyPort": false
             }
           },
           {
@@ -897,7 +881,8 @@
           470,
           -50
         ],
-        "id": "39B2F9AA-69C6-4A0A-B3B1-6C4667C174EA"
+        "id": "39B2F9AA-69C6-4A0A-B3B1-6C4667C174EA",
+        "performerCount": 0
       },
       "type": "com.jvclabs.FabricPerformer/PerformerStageNode"
     },

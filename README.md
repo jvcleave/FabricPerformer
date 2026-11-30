@@ -84,6 +84,17 @@ Keep a scene and its asset folders together when moving them. With **Store Absol
 
 For installation, see [Build and install](#build-and-install). For inlet types, defaults, ranges, and output values, see the [node port reference](#node-port-reference).
 
+## Node summary
+
+| Node | Purpose |
+| --- | --- |
+| [Motion Data](#motion-data) | Reads a CoMotion recording or Creator BVH take and shares the current motion frame with other nodes. |
+| [Face Controls](#face-controls) | Adjusts recorded jaw opening and blinks before the motion reaches a performer. |
+| [Performer](#performer) | Animates a mapped USDZ model from motion capture and makes the model available to an inspector or stage. |
+| [Performer Inspector](#performer-inspector) | Controls mesh visibility and assigns materials to selected regions of a performer’s model. |
+| [Performer Stage](#performer-stage) | Poses performers in a shared capture space and assigns models to individual recorded tracks. |
+| [Performer Stage Camera](#performer-stage-camera) | Recreates the capture view or frames a BVH take with a fixed or following shot. |
+
 ## Use your own recording
 
 ### Motion Data

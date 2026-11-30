@@ -14,12 +14,14 @@ For installation, see [Build and install](#build-and-install). For inlet types, 
 
 ### Motion Data
 
-Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recording**, and select your export. One **Motion Frame** outlet can drive several Performers or stages in sync.
+Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recording**, and select a CoMotion pose file or a Creator BVH take. Choose the character USDZ separately in **Performer → Settings → Choose Character Model**. The files can have different names and live in different folders. One **Motion Frame** outlet can drive several Performers or stages in sync.
 
 | Motion source | What you can do in Fabric |
 | --- | --- |
 | MessCharacterCreator Motion Clip Session (`.bvh`) | Animate one mapped Human with the take’s joint motion and root travel. The target keeps its own bone lengths. |
-| Compact CoMotion v3 (`.messcapture`, a folder containing `frames.bin`, or the pose `.bin` file) | Play a group recording. Compact archives have capacity for 8 or 48 people per frame. A matching `tracks.bin` beside `frames.bin` lets you follow individuals by ID. |
+| Compact CoMotion v3 pose file (`.bin`, any filename) | Play a group recording. Compact archives have capacity for 8 or 48 people per frame. An optional matching track file lets you follow individuals by ID. |
+
+For example, name a recording `rehearsal-mocap.bin`. If it has tracking or face data, put `rehearsal-tracks.bin` or `rehearsal-face-track.plist` beside it. A recording named `rehearsal.bin` uses the same companion names. For a direct Creator export named `frames.bin` or `mocap.bin`, use `tracks.bin` and `face-track.plist`. The pose file alone is enough for body playback.
 
 Recordings, characters, and source cameras load in the background during live playback. Each performer joins at the current graph time when its assets are ready. Image and movie exports wait for the assets used by the requested frame.
 
@@ -31,7 +33,7 @@ For a tracked recording, enable **Log Track Changes** to see when a track appear
 
 ### Face Controls
 
-For a capture recorded with **Capture Face** enabled in MessCharacterCreator, keep `face-track.plist` beside its original `frames.bin`. Motion Data reads the recorded jaw opening and independent left and right blinks. Connect **Motion Frame** directly to **Performer** or **Performer Stage** for playback at recorded strength, or insert **Face Controls** from **Utility** to adjust it.
+For a capture recorded with **Capture Face** enabled in MessCharacterCreator, keep the matching face file beside the pose recording. Motion Data reads the recorded jaw opening and independent left and right blinks. Connect **Motion Frame** directly to **Performer** or **Performer Stage** for playback at recorded strength, or insert **Face Controls** from **Utility** to adjust it.
 
 **Jaw Strength** scales mouth opening. **Blink Strength** scales each eyelid's own measurement, preserving winks. Both start at **1×** and accept **0×–3×**. At **0×** that channel returns to the model's resting expression. The result stops at the fully authored expression. Both inlets can be published or driven by other Fabric nodes, including while paused.
 
@@ -51,7 +53,7 @@ One **Performer Stage** places the cast in a shared capture space. Connect **Mot
 2. Open **Performer Stage → Settings → Cast**. Beside the character, choose **Pick from Preview** and click the dancer’s pose. The picker shows the whole recorded cast, including people the Stage currently ignores. Scrub the preview to a moment where the dancer is easy to recognize. The graph keeps its playback time. Choose **Add Performer** to cast another character.
 3. Leave **Unassigned Tracks** on **Ignore** for just the named cast. Choose **Use Default Character** and connect **Default Character** to dress the remaining people. For a recording without track IDs, or a BVH take, use the default character alone.
 
-The picker follows persistent tracks from the recording’s matching `tracks.bin`. It stores the choice in the existing **Track ID** inlet, which you can still publish or drive from the graph. **Visible performers** lists overlapping poses. **Clear Assignment** releases a dancer for another character. The preview has its own timeline when **Motion Data** feeds the Stage directly or through **Face Controls**. Other tracked frame sources follow the graph’s current frame. A recording without persistent tracks can use **Default Character**.
+The picker follows persistent tracks from the recording’s matching track file. It stores the choice in the existing **Track ID** inlet, which you can still publish or drive from the graph. **Visible performers** lists overlapping poses. **Clear Assignment** releases a dancer for another character. The preview has its own timeline when **Motion Data** feeds the Stage directly or through **Face Controls**. Other tracked frame sources follow the graph’s current frame. A recording without persistent tracks can use **Default Character**.
 
 **Confidence** filters CoMotion detections. **Maximum Bodies** applies across the stage, giving assigned dancers priority over extras. To change a dancer’s model during playback, route character outputs through a Fabric **Switch** set to **Virtual**, then connect its output to the dancer's character inlet. Connect it to **Default Character** to switch the whole unassigned group.
 
@@ -83,7 +85,7 @@ Reads a recording and sends the selected frame to any connected Performer or Per
 | `Motion Frame` | Output | `Dictionary of Array of Float` | — | Carries a CoMotion detection frame or a Creator BVH joint pose and its motion metadata. |
 | `Source Size` | Output | `Vector 2` | — | CoMotion source width and height. Empty for BVH. |
 
-For a compact recording with a matching `tracks.bin`, the **Motion Frame** dictionary includes `trackingVersion` with value `[1]`. Each `track:<decimal ID>` key maps to a two-element array containing the zero-based pose index in this frame and a detection-match flag (0 or 1). The key preserves the full 64-bit track ID.
+For a compact recording with a matching track file, the **Motion Frame** dictionary includes `trackingVersion` with value `[1]`. Each `track:<decimal ID>` key maps to a two-element array containing the zero-based pose index in this frame and a detection-match flag (0 or 1). The key preserves the full 64-bit track ID.
 
 When a compact frame has a matched recorded face, `faceSample` contains the zero-based pose index, jaw opening, left blink, and right blink. The three weights range from 0 to 1. A frame without a paired face omits the field.
 
@@ -206,13 +208,13 @@ The following graphs are included in [FabricScenes](FabricScenes). Place the nam
 
 [Face Capture Strength](FabricScenes/Face%20Capture%20Strength.fabric) loops seconds **6–11** of the supplied face capture on Default Human. In **Published**, try **Jaw Strength** at **1.5** and **Blink Strength** at **1**, or pause and move one slider. The stage uses the camera from the matching Mocap Scene USDZ.
 
-Place the original `frames.bin`, `face-track.plist`, and `Right Wing Watch - Kenneth Copeland healed viewers of the coronavirus through 02 - Mocap Scene.usdz` in `Face Capture Assets/` beside the graph. To try your own recording, choose it on Motion Data and select its matching source camera in Performer Stage Settings.
+Place the pose and face exports as `copeland-mocap.bin` and `copeland-face-track.plist` alongside `Right Wing Watch - Kenneth Copeland healed viewers of the coronavirus through 02 - Mocap Scene.usdz` in `Face Capture Assets/` beside the graph. To try your own recording, choose it on Motion Data and select its matching source camera in Performer Stage Settings.
 
 #### BLACKPINK Tracked Duet sample
 
 [BLACKPINK Tracked Duet](FabricScenes/BLACKPINK%20Tracked%20Duet.fabric) loops 16 seconds starting 72 seconds into the recording. On one stage, teal Otis follows track **9** and winged Rebecca follows track **19**, even when the dancers change order in the pose data. Pause and change **Rebecca Track ID** to **14** in **Published** to see the same model take another dancer’s pose.
 
-Place the matching `frames.bin` and `tracks.bin`, `Rebecca 01.usdz`, and the camera USDZ in `Tracked Duet Assets/`.
+Place `blackpink-how-you-like-that-mocap.bin`, `blackpink-how-you-like-that-tracks.bin`, `Rebecca 01.usdz`, and the camera USDZ in `Tracked Duet Assets/`.
 
 #### Otis BVH Playback sample
 
@@ -220,7 +222,7 @@ Place the matching `frames.bin` and `tracks.bin`, `Rebecca 01.usdz`, and the cam
 
 #### New Features sample
 
-[New Features](FabricScenes/New%20Features.fabric) switches the whole group between Estella and Estella2 every 600 rendered frames. Change **Frames per Character** to adjust that interval or **Face Color** to recolor Estella’s faces. Place `frames.bin`, `Estella.usdz`, and the camera USDZ in `New Features Assets/`.
+[New Features](FabricScenes/New%20Features.fabric) switches the whole group between Estella and Estella2 every 600 rendered frames. Change **Frames per Character** to adjust that interval or **Face Color** to recolor Estella’s faces. Place `blackpink-how-you-like-that-mocap.bin`, `Estella.usdz`, and the camera USDZ in `New Features Assets/`.
 
 ### Asset paths
 

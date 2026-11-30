@@ -33,20 +33,36 @@ final class MocapArchiveReaderTests: XCTestCase
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let poses = try makeCompactArchiveData(peopleCount: 2, capacity: 48)
-        let file = directory.appending(path: "frames.bin")
+        let file = directory.appending(path: "Duet Take 1-mocap.bin")
         try poses.write(to: file)
         XCTAssertNil(try MocapArchiveReader(archiveURL: file, includeTracks: true).tracks)
 
         let tracks = try RigMotionTracks(captureID: UUID(), frames: [
             [.init(id: UInt64.max, matchedDetection: false), .init(id: 9, matchedDetection: true)], [],
         ], poses: RigMotionArchiveCodec.decode(poses).archive)
-        let sidecar = directory.appending(path: RigMotionTracks.fileName)
+        let sidecar = directory.appending(path: "Duet Take 1-tracks.bin")
         var encoded = try tracks.encode(poseData: poses)
         try encoded.write(to: sidecar)
-        let reader = try MocapArchiveReader(directoryURL: directory, includeTracks: true)
+        let reader = try MocapArchiveReader(archiveURL: file, includeTracks: true)
         XCTAssertEqual(reader.tracks, tracks)
         XCTAssertTrue(try reader.rigPeople(at: 1).isEmpty)
         XCTAssertEqual(try reader.rigPeople(at: 0).last?.translation.x, 2)
+
+        for name in ["Other Take-mocap.bin", "Dance.BIN", "mocap.bin", "frames.bin"]
+        {
+            let other = directory.appending(path: name)
+            try poses.write(to: other)
+            XCTAssertNil(try MocapArchiveReader(archiveURL: other, includeTracks: true).tracks)
+        }
+        try encoded.write(to: directory.appending(path: "tracks.bin"))
+        for name in ["frames.bin", "mocap.bin"]
+        {
+            XCTAssertEqual(try MocapArchiveReader(archiveURL: directory.appending(path: name), includeTracks: true).tracks, tracks)
+        }
+        let dance = directory.appending(path: "Dance.BIN")
+        XCTAssertNil(try MocapArchiveReader(archiveURL: dance, includeTracks: true).tracks)
+        try encoded.write(to: directory.appending(path: "Dance-tracks.bin"))
+        XCTAssertEqual(try MocapArchiveReader(archiveURL: dance, includeTracks: true).tracks, tracks)
 
         encoded[24] ^= 1
         try encoded.write(to: sidecar)
@@ -60,9 +76,10 @@ final class MocapArchiveReaderTests: XCTestCase
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let poses = try makeCompactArchiveData(peopleCount: 2, capacity: 8)
-        try poses.write(to: directory.appending(path: "frames.bin"))
+        let file = directory.appending(path: "Expression-mocap.bin")
+        try poses.write(to: file)
         let metadata = try MocapArchiveReader(data: poses).metadata
-        let companion = directory.appending(path: "face-track.plist")
+        let companion = directory.appending(path: "Expression-face-track.plist")
         let good: [String: Any] = [
             "version": 1, "captureID": metadata.videoSourceID.uuidString, "generation": metadata.encodedArtifactGeneration.uuidString,
             "archiveDigest": Data(SHA256.hash(data: poses)), "samples": Data([15, 204, 0, 102, 2, 0, 0, 0, 0, 0]),
@@ -71,10 +88,13 @@ final class MocapArchiveReaderTests: XCTestCase
         func load(_ fields: [String: Any]) throws -> MocapArchiveReader
         {
             try PropertyListSerialization.data(fromPropertyList: fields, format: .binary, options: 0).write(to: companion)
-            return try MocapArchiveReader(directoryURL: directory, includeFace: true)
+            return try MocapArchiveReader(archiveURL: file, includeFace: true)
         }
 
         let archive = try load(good)
+        let other = directory.appending(path: "Another Expression-mocap.bin")
+        try poses.write(to: other)
+        XCTAssertNil(try MocapArchiveReader(archiveURL: other, includeFace: true).rigPeople(at: 0)[1].faceWeights)
         let people = try archive.rigPeople(at: 0)
         XCTAssertNil(people[0].faceWeights)
         XCTAssertEqual(people[1].faceWeights, SIMD3<Float>(0.8, 0, 0.4))
@@ -140,7 +160,7 @@ final class MocapArchiveReaderTests: XCTestCase
         let repository = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
-        let file = repository.appending(path: "FabricScenes/Coup Aerobic/frames.bin")
+        let file = repository.appending(path: "FabricScenes/Coup Aerobic/coup-aerobic-mocap.bin")
         let archive = try MocapArchiveReader(archiveURL: file)
         XCTAssertEqual(archive.frameCount, 730)
         XCTAssertEqual(archive.failedFrameCount, 0)

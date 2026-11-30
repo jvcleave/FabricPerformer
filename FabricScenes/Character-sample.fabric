@@ -25,7 +25,7 @@
           -295.74609375,
           -137.66796875
         ],
-        "motionArchiveURL" : "Coup%20Aerobic\/frames.bin",
+        "motionArchiveURL" : "Coup%20Aerobic\/coup-aerobic-mocap.bin",
         "ports" : [
           {
             "name" : "inputTime",

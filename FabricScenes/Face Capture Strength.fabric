@@ -61,7 +61,7 @@
       "type": "com.jvclabs.FabricPerformer/MocapDataNode",
       "value": {
         "id": "788E1332-C476-4D93-828A-7F7C752DEC8D",
-        "motionArchiveURL": "Face%20Capture%20Assets/frames.bin",
+        "motionArchiveURL": "Face%20Capture%20Assets/copeland-mocap.bin",
         "nodeOffset": [
           -250,
           0

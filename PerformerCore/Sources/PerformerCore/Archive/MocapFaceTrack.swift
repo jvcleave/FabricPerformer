@@ -22,7 +22,7 @@ struct MocapFaceTrack: Decodable, Sendable
         peopleCount: (Int) throws -> Int
     ) throws
     {
-        let invalid = MocapArchiveReaderError.invalidHeader("face-track.plist does not match this recording.")
+        let invalid = MocapArchiveReaderError.invalidHeader("\(file.lastPathComponent) does not match this recording.")
         guard size <= count * 5 + 4096 else { throw invalid }
         self = try PropertyListDecoder().decode(Self.self, from: Data(contentsOf: file))
         guard version == 1, captureID == metadata.videoSourceID, generation == metadata.encodedArtifactGeneration,

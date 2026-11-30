@@ -14,11 +14,11 @@ enum PerformerResourceError: LocalizedError
         switch self
         {
             case .invalidMotionArchiveURL:
-                return "Choose a compact v3 capture or a folder containing frames.bin."
+                return "Choose a compact CoMotion v3 recording (.bin)."
             case .invalidTrackID:
                 return "Track ID must be an unsigned decimal number."
             case .missingTracks:
-                return "Track ID requires a CoMotion recording with its matching tracks.bin."
+                return "Track ID requires a CoMotion recording with its matching track file."
             case .invalidMotionFrame:
                 return "The Motion Frame input does not contain a valid motion frame."
         }
@@ -70,14 +70,9 @@ enum PerformerResources
     static func motionArchive(_ url: URL, includeTracks: Bool = false, includeFace: Bool = false) throws -> MocapArchiveReader
     {
         guard url.isFileURL else { throw PerformerResourceError.invalidMotionArchiveURL }
-        let fileURL = url.resolvingSymlinksInPath()
-        let properties = try fileURL.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey])
-        if properties.isDirectory == true
-        {
-            return try MocapArchiveReader(directoryURL: fileURL, includeTracks: includeTracks, includeFace: includeFace)
-        }
+        let properties = try url.resolvingSymlinksInPath().resourceValues(forKeys: [.isRegularFileKey])
         guard properties.isRegularFile == true, url.pathExtension.lowercased() == "bin"
         else { throw PerformerResourceError.invalidMotionArchiveURL }
-        return try MocapArchiveReader(archiveURL: fileURL, includeTracks: includeTracks, includeFace: includeFace)
+        return try MocapArchiveReader(archiveURL: url, includeTracks: includeTracks, includeFace: includeFace)
     }
 }

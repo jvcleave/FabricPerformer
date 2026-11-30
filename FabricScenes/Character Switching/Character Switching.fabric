@@ -237,7 +237,7 @@
       "type": "com.jvclabs.FabricPerformer/MocapDataNode",
       "value": {
         "id": "1D8DBCE0-87A3-40A2-9958-B248C2BA6F15",
-        "motionArchiveURL": "../Coup%20Aerobic/frames.bin",
+        "motionArchiveURL": "../Coup%20Aerobic/coup-aerobic-mocap.bin",
         "nodeOffset": [
           -145,
           -55

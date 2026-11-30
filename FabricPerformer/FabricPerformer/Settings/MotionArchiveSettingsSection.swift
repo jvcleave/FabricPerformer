@@ -13,16 +13,16 @@ struct MotionArchiveSettingsSection: View
 
     var body: some View
     {
-        Section(acceptsBVH ? "Motion Recording" : "Motion Archive")
+        Section("Motion Recording")
         {
             if let archiveURL { Text(archiveURL.lastPathComponent) }
-            Button(acceptsBVH ? "Choose Motion Recording" : "Choose Motion Archive", systemImage: "folder")
+            Button("Choose Motion Recording", systemImage: "doc")
             {
                 isChoosingArchive = true
             }
             if archiveURL != nil
             {
-                Button(acceptsBVH ? "Clear Motion Recording" : "Clear Motion Archive", systemImage: "xmark.circle")
+                Button("Clear Motion Recording", systemImage: "xmark.circle")
                 {
                     archiveURL = nil
                     selectArchive(nil)
@@ -33,8 +33,6 @@ struct MotionArchiveSettingsSection: View
         .fileImporter(
             isPresented: $isChoosingArchive,
             allowedContentTypes: [
-                .folder,
-                UTType(filenameExtension: "messcapture", conformingTo: .package) ?? .package,
                 UTType(filenameExtension: "bin") ?? .data,
             ] + (acceptsBVH ? [UTType(filenameExtension: "bvh") ?? .data] : [])
         ) { result in

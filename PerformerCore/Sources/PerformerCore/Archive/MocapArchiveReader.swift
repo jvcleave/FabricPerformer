@@ -3,7 +3,6 @@ import Foundation
 
 public enum MocapArchiveReaderError: LocalizedError, Equatable, Sendable
 {
-    case missingArchive(String)
     case unsupportedVersion
     case invalidHeader(String)
     case exceedsSizeLimit
@@ -12,7 +11,6 @@ public enum MocapArchiveReaderError: LocalizedError, Equatable, Sendable
     {
         switch self
         {
-            case let .missingArchive(name): return "The selected folder does not contain \(name)."
             case .unsupportedVersion: return "Choose a compact v3 motion capture."
             case let .invalidHeader(message): return message
             case .exceedsSizeLimit: return "The capture exceeds the archive size limit."
@@ -22,8 +20,6 @@ public enum MocapArchiveReaderError: LocalizedError, Equatable, Sendable
 
 public struct MocapArchiveReader: Sendable
 {
-    public static let archiveFileName = "frames.bin"
-
     public let metadata: MocapArchiveMetadata
     public let frameCount: Int
     public let failedFrameCount: Int
@@ -56,31 +52,21 @@ public struct MocapArchiveReader: Sendable
         TimeInterval(frameCount) / TimeInterval(metadata.encodedFrameRate)
     }
 
-    public init(directoryURL: URL, includeTracks: Bool = false, includeFace: Bool = false) throws
-    {
-        let archiveURL = directoryURL.appending(path: Self.archiveFileName)
-        var isDirectory: ObjCBool = false
-        guard FileManager.default.fileExists(
-            atPath: archiveURL.path,
-            isDirectory: &isDirectory
-        ), isDirectory.boolValue == false
-        else
-        {
-            throw MocapArchiveReaderError.missingArchive(Self.archiveFileName)
-        }
-        try self.init(archiveURL: archiveURL, includeTracks: includeTracks, includeFace: includeFace)
-    }
-
     public init(archiveURL: URL, includeTracks: Bool = false, includeFace: Bool = false) throws
     {
         let file = archiveURL.resolvingSymlinksInPath()
         let properties = try file.resourceValues(forKeys: [.fileSizeKey])
         guard let size = properties.fileSize, size <= CMData.CoMotionArchiveFormat.maximumArchiveByteCount
         else { throw MocapArchiveReaderError.exceedsSizeLimit }
-        let companion = includeTracks && file.lastPathComponent == Self.archiveFileName
-            ? file.deletingLastPathComponent().appending(path: RigMotionTracks.fileName) : nil
-        let faceFile = includeFace && file.lastPathComponent == Self.archiveFileName
-            ? file.deletingLastPathComponent().appending(path: "face-track.plist") : nil
+        let stem = archiveURL.deletingPathExtension().lastPathComponent
+        let prefix: String
+        if stem == "frames" || stem == "mocap" { prefix = "" }
+        else if stem.hasSuffix("-mocap") { prefix = String(stem.dropLast("mocap".count)) }
+        else { prefix = stem + "-" }
+
+        let directory = archiveURL.deletingLastPathComponent()
+        let companion = includeTracks ? directory.appending(path: prefix + RigMotionTracks.fileName) : nil
+        let faceFile = includeFace ? directory.appending(path: prefix + "face-track.plist") : nil
         try self.init(data: Data(contentsOf: file, options: .mappedIfSafe), companion: companion, faceFile: faceFile)
     }
 
@@ -107,7 +93,7 @@ public struct MocapArchiveReader: Sendable
         {
             let decoded = try RigMotionArchiveCodec.decode(data).archive
             guard byteCount <= RigMotionTracks.maximumByteCount(frameCount: decoded.count)
-            else { throw MocapArchiveReaderError.invalidHeader("tracks.bin exceeds the limit for this recording.") }
+            else { throw MocapArchiveReaderError.invalidHeader("\(companion.lastPathComponent) exceeds the limit for this recording.") }
             let trackData = try Data(contentsOf: companion, options: .mappedIfSafe)
             let tracks = try RigMotionTracks.decode(trackData, poseData: data, poses: decoded)
             frames = .tracked(decoded, tracks)

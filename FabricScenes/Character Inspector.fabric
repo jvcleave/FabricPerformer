@@ -1263,7 +1263,7 @@
             "name" : "outputSourceSize"
           }
         ],
-        "motionArchiveURL" : "Coup%20Aerobic/frames.bin",
+        "motionArchiveURL" : "Coup%20Aerobic/coup-aerobic-mocap.bin",
         "id" : "8EB4EF98-CE85-4186-8DBA-D69727ACEBD4",
         "nodeOffset" : [
           -156,

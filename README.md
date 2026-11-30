@@ -182,9 +182,9 @@ Frames the stage using the recorded CoMotion camera or the bounds of a BVH take.
 
 ## Example scenes
 
-Find all example scenes in [FabricScenes](FabricScenes).
+The [FabricScenes](FabricScenes) folder includes all nine scene graphs, the shared Coup Aerobic recording, and the Otis and Estella2 models. The plug-in bundles Default Human.
 
-### Scenes with assets included
+### Scenes with all assets included
 
 #### Character sample
 
@@ -216,13 +216,13 @@ Nerves Visibility exposes **Nerves Visible** and **Skeleton Visible** as separat
 
 ![Nerves Visibility in Fabric Editor with Estella2’s skeleton and nerves visible and both published toggles enabled](Documentation/Screenshots/nerves-visibility.png)
 
-### Scenes that use your local exports
+### Scenes that require additional assets
 
-Place the named assets beside the graph or in the indicated subfolder. For the two BLACKPINK examples, the camera file is `BLACKPINK - 'How You Like That' DANCE PERFORMANCE VIDEO 04 - Mocap Scene.usdz`.
+To reproduce these examples from a fresh clone, supply the files listed with each scene. BLACKPINK Tracked Duet and New Features both use the camera export `BLACKPINK - 'How You Like That' DANCE PERFORMANCE VIDEO 04 - Mocap Scene.usdz`.
 
 #### Face Capture Strength sample
 
-Face Capture Strength loops seconds **6–11** of the supplied face capture on Default Human. In **Published**, try **Jaw Strength** at **1.5** and **Blink Strength** at **1**, or pause and move one slider. The stage uses the camera from the matching Mocap Scene USDZ.
+Face Capture Strength loops seconds **6–11** of a face capture on the bundled Default Human. In **Published**, try **Jaw Strength** at **1.5** and **Blink Strength** at **1**, or pause and move one slider. The stage uses the camera from the matching Mocap Scene USDZ.
 
 ![Face Capture Strength in Fabric Editor with Default Human and the published Jaw Strength and Blink Strength sliders](Documentation/Screenshots/face-capture-strength.png)
 
@@ -234,7 +234,7 @@ BLACKPINK Tracked Duet loops 16 seconds starting 72 seconds into the recording. 
 
 ![Fabric Editor showing the Duet Stage graph over winged Rebecca and teal Otis, with both published track IDs visible](Documentation/Screenshots/blackpink-tracked-duet.png)
 
-Place `blackpink-how-you-like-that-mocap.bin`, `blackpink-how-you-like-that-tracks.bin`, `Rebecca 01.usdz`, and the camera USDZ in `Tracked Duet Assets/`.
+The scene uses the bundled Otis model. Place `blackpink-how-you-like-that-mocap.bin`, `blackpink-how-you-like-that-tracks.bin`, `Rebecca 01.usdz`, and the camera USDZ in `Tracked Duet Assets/`.
 
 #### Otis BVH Playback sample
 
@@ -244,7 +244,7 @@ Otis BVH Playback shows the take’s root travel through a fixed orthographic ca
 
 #### New Features sample
 
-New Features switches the whole group between Estella and Estella2 every 600 rendered frames. Change **Frames per Character** to adjust that interval or **Face Color** to recolor Estella’s faces. Place `blackpink-how-you-like-that-mocap.bin`, `Estella.usdz`, and the camera USDZ in `New Features Assets/`.
+New Features switches the whole group between Estella and the bundled Estella2 model every 600 rendered frames. Change **Frames per Character** to adjust that interval or **Face Color** to recolor Estella’s faces. Place `blackpink-how-you-like-that-mocap.bin`, `Estella.usdz`, and the camera USDZ in `New Features Assets/`.
 
 ![Fabric Editor showing the Character Switch and Performer Stage graph over four dancers, with the published controls visible](Documentation/Screenshots/new-features.png)
 

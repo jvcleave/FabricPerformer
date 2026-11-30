@@ -12,9 +12,9 @@ Some screenshots show the earlier “Character” labels.
 
 #### Performer sample
 
-Play Default Human against the included CoMotion archive, then select another performer.
+Play the included motion capture recording on Default Human, then select another performer.
 
-![Default Human playing the included CoMotion recording beside the Performer and Performer Stage Camera nodes in Fabric Editor](Documentation/Screenshots/performer-sample.png)
+![Default Human playing the included motion capture recording beside the Performer and Performer Stage Camera nodes in Fabric Editor](Documentation/Screenshots/performer-sample.png)
 
 #### Performer Switching sample
 
@@ -88,7 +88,7 @@ For installation, see [Build and install](#build-and-install). For inlet types, 
 
 | Node | Purpose |
 | --- | --- |
-| [Motion Data](#motion-data) | Reads a CoMotion recording or Creator BVH take and shares the current motion frame with other nodes. |
+| [Motion Data](#motion-data) | Loads motion capture from a compact v3 recording or Creator BVH take and shares the current frame with other nodes. |
 | [Face Controls](#face-controls) | Adjusts recorded jaw opening and blinks before the motion reaches a performer. |
 | [Performer](#performer) | Animates a mapped USDZ model from motion capture and makes the model available to an inspector or stage. |
 | [Performer Inspector](#performer-inspector) | Controls mesh visibility and assigns materials to selected regions of a performer’s model. |
@@ -99,12 +99,12 @@ For installation, see [Build and install](#build-and-install). For inlet types, 
 
 ### Motion Data
 
-Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recording**, and select a CoMotion pose file or a Creator BVH take. Choose the USDZ model separately in **Performer → Settings → Choose Performer USDZ**. The files can have different names and live in different folders. One **Motion Frame** outlet can drive several Performers or stages in sync.
+Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recording**, and select a compact v3 motion capture file or a Creator BVH take. Choose the USDZ model separately in **Performer → Settings → Choose Performer USDZ**. The files can have different names and live in different folders. One **Motion Frame** outlet can drive several Performers or stages in sync.
 
 | Motion source | What you can do in Fabric |
 | --- | --- |
 | MessCharacterCreator Motion Clip Session (`.bvh`) | Animate one mapped Human with the take’s joint motion and root travel. The target keeps its own bone lengths. |
-| Compact CoMotion v3 pose file (`.bin`, any filename) | Play a group recording. Compact archives have capacity for 8 or 48 people per frame. An optional matching track file lets you follow individuals by ID. |
+| Compact v3 motion capture file (`.bin`, any filename) | Play a group recording. Compact archives have capacity for 8 or 48 people per frame. An optional matching track file lets you follow individuals by ID. |
 
 For example, name a recording `rehearsal-mocap.bin`. If it has tracking or face data, put `rehearsal-tracks.bin` or `rehearsal-face-track.plist` beside it. A recording named `rehearsal.bin` uses the same companion names. For a direct Creator export named `frames.bin` or `mocap.bin`, use `tracks.bin` and `face-track.plist`. The pose file alone is enough for body playback.
 
@@ -140,13 +140,13 @@ One **Performer Stage** places the cast in a shared capture space. Connect **Mot
 
 The picker follows persistent tracks from the recording’s matching track file. It stores the choice in the existing **Track ID** inlet, which you can still publish or drive from the graph. **Visible performers** lists overlapping poses. **Clear Assignment** releases a dancer for another performer. The preview has its own timeline when **Motion Data** feeds the Stage directly or through **Face Controls**. Other tracked frame sources follow the graph’s current frame. A recording without persistent tracks can use **Default Performer**.
 
-**Confidence** filters CoMotion detections. **Maximum Bodies** applies across the stage, giving assigned dancers priority over extras. To change a dancer’s model during playback, route performer outputs through a Fabric **Switch** set to **Virtual**, then connect its output to the dancer's performer inlet. Connect it to **Default Performer** to switch the whole unassigned group.
+**Confidence** filters detections in compact v3 recordings. **Maximum Bodies** applies across the stage, giving assigned dancers priority over extras. To change a dancer’s model during playback, route performer outputs through a Fabric **Switch** set to **Virtual**, then connect its output to the dancer's performer inlet. Connect it to **Default Performer** to switch the whole unassigned group.
 
 ### Performer Stage Camera
 
 | Shot | Wiring and settings |
 | --- | --- |
-| CoMotion capture framing | Connect **Performer Stage → Camera Transform** and **Motion Data → Source Size** to the matching inlets on **Performer Stage Camera**. |
+| Framing from a compact v3 recording | Connect **Performer Stage → Camera Transform** and **Motion Data → Source Size** to the matching inlets on **Performer Stage Camera**. |
 | Camera from a MessCharacterCreator MOCAP SCENE USDZ | In **Performer Stage → Settings → Choose Source Camera USDZ…**, select the scene exported for this recording. Connect the stage’s **Camera Transform** and **Camera Lens** to the camera. Fabric uses the exported placement, field of view, and clipping range. |
 | BVH take | Connect the stage’s **Camera Lens** to **Performer Stage Camera**. **Auto** or **Frame All** holds a fixed shot covering the whole path. **Follow Performer** follows the pelvis. Both modes use the active default performer’s bounds. |
 
@@ -167,8 +167,8 @@ Reads a recording and sends the selected frame to any connected Performer or Per
 | `Time` | Input | `Float` | Graph time when unconnected | Selects an archive frame by time in seconds. A connection sets the playback time directly. |
 | `Loop` | Input | `Bool` | `true` | Wraps playback. Turn it off to hold the first or last frame outside the archive's range. |
 | `Playback Rate` | Input | `Float` | `1` | Multiplies graph-time playback when `Time` is unconnected. Negative values play in reverse. |
-| `Motion Frame` | Output | `Dictionary of Array of Float` | — | Carries a CoMotion detection frame or a Creator BVH joint pose and its motion metadata. |
-| `Source Size` | Output | `Vector 2` | — | CoMotion source width and height. Empty for BVH. |
+| `Motion Frame` | Output | `Dictionary of Array of Float` | — | Carries a detection frame from a compact v3 recording or a Creator BVH joint pose and its motion metadata. |
+| `Source Size` | Output | `Vector 2` | — | Source image width and height for compact v3 recordings. Empty for BVH. |
 
 For a compact recording with a matching track file, the **Motion Frame** dictionary includes `trackingVersion` with value `[1]`. Each `track:<decimal ID>` key maps to a two-element array containing the zero-based pose index in this frame and a detection-match flag (0 or 1). The key preserves the full 64-bit track ID.
 
@@ -233,7 +233,7 @@ Casts performers from one motion frame and places them in a shared capture space
 | Port | Direction | Fabric type | Default or requirement | Description |
 | --- | --- | --- | --- | --- |
 | `Performer N` | Input | `Virtual` | One assignment initially | USDZ reference or inspector output for performer N. Add another pair in Stage Settings. |
-| `Track ID N` | Input | `String` | Empty | Select a dancer in Stage Settings with **Pick from Preview**, enter a decimal CoMotion track ID, or connect a controller. Blank leaves the assignment unused. |
+| `Track ID N` | Input | `String` | Empty | Select a dancer in Stage Settings with **Pick from Preview**, enter a decimal track ID from the recording, or connect a controller. Blank leaves the assignment unused. |
 | `Unassigned Tracks` | Input | `String` | `Ignore` | Choose `Ignore` or `Use Default Performer` for detections outside the named cast. |
 | `Default Performer` | Input | `Virtual` | Optional | Model for remaining tracks, untracked captures and BVH when `Use Default Performer` is selected. |
 | `Motion Frame` | Input | `Dictionary of Array of Float` | Connect Motion Data | Supplies the detections and poses for the cast. |
@@ -246,18 +246,18 @@ Casts performers from one motion frame and places them in a shared capture space
 | `Position` | Input | `Vector 3` | `(0, 0, 0)` | Places the view pivot in world units. |
 | `Scale` | Input | `Vector 3` | `(1, 1, 1)` | Scales the view along each axis. Each factor must be positive. |
 | `Orientation` | Input | `Vector 4` | `(0, 0, 0, 1)` | Orients the view using an `(x, y, z, w)` quaternion. |
-| `Camera Lens` | Output | `Dictionary of Float` | Authored CoMotion camera or a BVH take | Sends vertical field of view in degrees, aperture aspect ratio, near and far clipping distances in meters, and source pixel width and height for CoMotion, or world-space path and follow bounds for BVH. |
+| `Camera Lens` | Output | `Dictionary of Float` | Authored capture camera or a BVH take | Sends vertical field of view in degrees, aperture aspect ratio, near and far clipping distances in meters, and source pixel width and height for the capture camera, or world-space path and follow bounds for BVH. |
 | `Camera Transform` | Output | `Transform` | — | World transform of the capture eye. Connect it to Performer Stage Camera to follow the view. |
 
 ### Performer Stage Camera ports
 
-Frames the stage using the recorded CoMotion camera or the bounds of a BVH take.
+Frames the stage using the source camera or the bounds of a BVH take.
 
 | Port | Direction | Fabric type | Default or requirement | Description |
 | --- | --- | --- | --- | --- |
-| `Framing` | Input | `String` | `Auto` | For BVH, choose **Frame All** or **Follow Performer**. CoMotion uses capture framing. |
-| `Camera Lens` | Input | `Dictionary of Float` | Optional | Uses the stage’s authored CoMotion lens or BVH framing bounds. |
-| `Camera Transform` | Input | `Transform` | Optional | Sets the camera's world transform from Performer Stage. With CoMotion, an empty inlet uses the camera's local pose. BVH framing uses the bounds from Camera Lens. |
+| `Framing` | Input | `String` | `Auto` | For BVH, choose **Frame All** or **Follow Performer**. Compact v3 recordings use capture framing. |
+| `Camera Lens` | Input | `Dictionary of Float` | Optional | Uses the stage’s authored capture lens or BVH framing bounds. |
+| `Camera Transform` | Input | `Transform` | Optional | Sets the camera's world transform from Performer Stage. For compact v3 recordings, an empty inlet uses the camera's local pose. BVH framing uses the bounds from Camera Lens. |
 | `Source Size` | Input | `Vector 2` | `(1920, 1080)` | Encoded source width and height used to calculate the field of view. |
 | `Orientation` | Input | `Vector 4` | `(0, 0, 0, 1)` | Local camera orientation as an `(x, y, z, w)` quaternion. |
 | `Scale` | Input | `Vector 3` | `(1, 1, 1)` | Local camera scale along each axis. |

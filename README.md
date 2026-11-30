@@ -252,6 +252,14 @@ New Features switches the whole group between Estella and the bundled Estella2 m
 
 Keep a scene and its asset folders together when moving them. With **Store Absolute Path** off, the plug-in saves relative references to assets inside the scene directory. Assets elsewhere use absolute paths. Enable **Store Absolute Path** to keep pointing to a fixed location when you move the scene.
 
+## Why `MessUSDZImportKit`?
+
+Apple’s Model I/O can import a USDZ skeleton and expose its joint paths, bind transforms, and rest transforms. Its public skeleton API lacks access to the USD `customData` dictionary where MessCharacterCreator stores the mapping from mocap data to those joints. `MessUSDZImportKit` uses Model I/O for geometry and OpenUSD to read that authored mapping directly. [Apple’s skeleton API](https://developer.apple.com/documentation/modelio/mdlskeleton) · [OpenUSD custom data](https://openusd.org/release/api/class_usd_object.html)
+
+Performer uses `MessUSDZImportKit` to read a character’s joint map, rest pose, and skin weights from its USDZ. The joint map tells Performer which bone to move for each joint in the mocap data. The skin weights tell it how the mesh follows those bones. That’s how Otis and Estella2 can play the same recording, each using its own rig.
+
+Character Inspector uses the mesh, material, and region names from the USDZ, along with the triangles that belong to each region. For example, you can change Otis’s **Face** material and keep the rest of his body as authored. When you choose a Mocap Scene USDZ on Performer Stage, the kit also reads the source camera’s placement and lens so the stage can reproduce the recorded framing.
+
 ## Build and install
 
 The plug-in targets Apple silicon and macOS 15.6 or newer. Building requires Xcode with a Swift 6.2 or newer toolchain and read access to the private MessUSDZImportKit and CMCaptureKit packages. The [JVC Fabric Plug-ins workspace](https://github.com/jvcleave/JVC_FABRIC_PLUGINS#clone-and-build) pins compatible revisions and builds Fabric Editor with the plug-ins embedded.

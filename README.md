@@ -1,18 +1,16 @@
 # Fabric Performer
 
-Play MessCharacterCreator recordings on mapped USDZ models in Fabric Editor. Use the bundled Default Human, select your own model, or assign a different performer to each tracked person.
+Play MessCharacterCreator exports in Fabric 
 
 ## Example scenes
 
-The [FabricScenes](FabricScenes) folder includes all nine scene graphs, the shared Coup Aerobic recording, and the Otis and Estella2 models. The plug-in bundles Default Human.
+The [FabricScenes](FabricScenes) folder includes 
 
-Some screenshots show the earlier “Character” labels.
 
-### Scenes with all assets included
 
 #### Performer sample
 
-Play the included motion capture recording on Default Human, then select another performer.
+Play the included motion capture recording on Default Human
 
 ![Default Human playing the included motion capture recording beside the Performer and Performer Stage Camera nodes in Fabric Editor](Documentation/Screenshots/performer-sample.png)
 
@@ -24,51 +22,52 @@ Switch between Otis and Estella2 on the same recording. In **Published**, **Fram
 
 #### Performer Inspector sample
 
-Set **Performer Index** to `1` for the inspected Estella2 model. Toggle **Gun Visible** or change **Body Color**. Select `0` for the authored model.
+Demos how to enable/disable model features in real time
 
 ![Performer Inspector in Fabric Editor showing Estella2 with the body hidden and the skeleton and nerves visible](Documentation/Screenshots/performer-inspector.png)
 
 #### Otis Region Map sample
 
-Otis Region Map assigns a different material to each of Otis’s 22 body regions. Open **Region Map** to see the named materials wired to the inspector. **Color Cycle (seconds)** controls the palette and **Full Turn (seconds)** controls the rotation.
+Characters exported from creator have an extensive body region map that allows you to re-target areas for your own materials.
+**Region Map** is a subgraph containing the 22 named materials wired to the inspector. 
 
 ![Color-coded body regions on Otis in Fabric Editor, with the Region Map graph and published Color Cycle and Full Turn controls visible](Documentation/Screenshots/otis-region-map.png)
 
 #### Nerves Visibility sample
 
-Nerves Visibility exposes **Nerves Visible** and **Skeleton Visible** as separate published controls. It uses the included Estella2 model and Coup Aerobic recording.
+Nerves Visibility exposes **Nerves Visible** and **Skeleton Visible** 
 
 ![Nerves Visibility in Fabric Editor with Estella2’s skeleton and nerves visible and both published toggles enabled](Documentation/Screenshots/nerves-visibility.png)
 
-### Scenes that require additional assets
-
-To reproduce these examples from a fresh clone, supply the files listed with each scene. BLACKPINK Tracked Duet and New Features both use the camera export `BLACKPINK - 'How You Like That' DANCE PERFORMANCE VIDEO 04 - Mocap Scene.usdz`.
-
 #### Face Capture Strength sample
 
-Face Capture Strength loops seconds **6–11** of a face capture on the bundled Default Human. In **Published**, try **Jaw Strength** at **1.5** and **Blink Strength** at **1**, or pause and move one slider. The stage uses the camera from the matching Mocap Scene USDZ.
+Plays a scene where Face Capture was exported from MOTION CAPTURE SESSION in Character Creator
+
+You can tweak **Jaw Strength** and **Blink Strength** 
 
 ![Face Capture Strength in Fabric Editor with Default Human and the published Jaw Strength and Blink Strength sliders](Documentation/Screenshots/face-capture-strength.png)
 
-Place the pose and face exports as `copeland-mocap.bin` and `copeland-face-track.plist` alongside `Right Wing Watch - Kenneth Copeland healed viewers of the coronavirus through 02 - Mocap Scene.usdz` in `Face Capture Assets/` beside the graph. To try your own recording, choose it on Motion Data and select its matching source camera in Performer Stage Settings.
+
 
 #### BLACKPINK Tracked Duet sample
 
-BLACKPINK Tracked Duet loops 16 seconds starting 72 seconds into the recording. On one stage, teal Otis follows track **9** and winged Rebecca follows track **19**, even when the dancers change order in the pose data. Pause and change **Rebecca Track ID** to **14** in **Published** to see the same model take another dancer’s pose.
+Demos Motion capture processed with the Tracking Enabled option.
+
+Tracking enables you to follow and map performers through a capture. 
 
 ![Fabric Editor showing the Duet Stage graph over winged Rebecca and teal Otis, with both published track IDs visible](Documentation/Screenshots/blackpink-tracked-duet.png)
 
-The scene uses the bundled Otis model. Place `blackpink-how-you-like-that-mocap.bin`, `blackpink-how-you-like-that-tracks.bin`, `Rebecca 01.usdz`, and the camera USDZ in `Tracked Duet Assets/`.
+
 
 #### Otis BVH Playback sample
 
-Otis BVH Playback shows the take’s root travel through a fixed orthographic camera. Place `Motion Clip Session 19.bvh` beside the graph to animate the included Otis model. **Full Turn (seconds)** starts at zero so you can see the facing direction from the take.
+Demos BVH playback exported from Character Creator's MOTION CLIP SESSION. Multiple clips were mixed and blended 
 
 ![Otis mid-stride during BVH playback in Fabric Editor, with the published Full Turn setting at zero](Documentation/Screenshots/otis-bvh-playback.png)
 
 #### New Features sample
 
-New Features switches the whole group between Estella and the bundled Estella2 model every 600 rendered frames. Change **Frames per Performer** to adjust that interval or **Face Color** to recolor Estella’s faces. Place `blackpink-how-you-like-that-mocap.bin`, `Estella.usdz`, and the camera USDZ in `New Features Assets/`.
+Demos a large mocap capture starting with 4 people into a large group. The demo switches the whole group between 2 Models model every 600 rendered frames. Change **Frames per Performer** to adjust that interval or **Face Color** to recolor Estella’s faces.
 
 ![Fabric Editor showing the Performer Switch and Performer Stage graph over four dancers, with the published controls visible](Documentation/Screenshots/new-features.png)
 
@@ -76,24 +75,20 @@ New Features switches the whole group between Estella and the bundled Estella2 m
 
 Keep a scene and its asset folders together when moving them. With **Store Absolute Path** off, the plug-in saves relative references to assets inside the scene directory. Assets elsewhere use absolute paths. Enable **Store Absolute Path** to keep pointing to a fixed location when you move the scene.
 
-## Play the first example
 
-1. In Fabric Editor with the plug-in installed, open `Performer-sample.fabric` in `FabricScenes/` and play the graph. The bundled **Default Human** follows the included 25-second Coup Aerobic capture. The model, recording, light, and camera are included.
-2. Open **Performer → Settings → Choose Performer USDZ** and select a mapped Human USDZ exported from MessCharacterCreator. The new performer follows the same recording. **Use Default Human** restores the original model.
-3. To try two models, open `Performer Switching.fabric` in `FabricScenes/Performer Switching/`. It switches between Otis and Estella2, both included in `FabricScenes/`. Change **Frames per Performer** in **Published** to set how often they swap while the motion continues.
 
 For installation, see [Build and install](#build-and-install). For inlet types, defaults, ranges, and output values, see the [node port reference](#node-port-reference).
 
 ## Node summary
 
-| Node | Purpose |
-| --- | --- |
-| [Motion Data](#motion-data) | Loads motion capture from a compact v3 recording or Creator BVH take and shares the current frame with other nodes. |
-| [Face Controls](#face-controls) | Adjusts recorded jaw opening and blinks before the motion reaches a performer. |
-| [Performer](#performer) | Animates a mapped USDZ model from motion capture and makes the model available to an inspector or stage. |
-| [Performer Inspector](#performer-inspector) | Controls mesh visibility and assigns materials to selected regions of a performer’s model. |
-| [Performer Stage](#performer-stage) | Poses performers in a shared capture space and assigns models to individual recorded tracks. |
-| [Performer Stage Camera](#performer-stage-camera) | Recreates the capture view or frames a BVH take with a fixed or following shot. |
+| Node                                              | Purpose                                                                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| [Motion Data](#motion-data)                       | Loads motion capture from a compact v3 recording or Creator BVH take and shares the current frame with other nodes. |
+| [Face Controls](#face-controls)                   | Adjusts recorded jaw opening and blinks before the motion reaches a performer.                                      |
+| [Performer](#performer)                           | Animates a mapped USDZ model from motion capture and makes the model available to an inspector or stage.            |
+| [Performer Inspector](#performer-inspector)       | Controls mesh visibility and assigns materials to selected regions of a performer’s model.                          |
+| [Performer Stage](#performer-stage)               | Poses performers in a shared capture space and assigns models to individual recorded tracks.                        |
+| [Performer Stage Camera](#performer-stage-camera) | Recreates the capture view or frames a BVH take with a fixed or following shot.                                     |
 
 ## Use your own recording
 
@@ -101,9 +96,9 @@ For installation, see [Build and install](#build-and-install). For inlet types, 
 
 Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recording**, and select a compact v3 motion capture file or a Creator BVH take. Choose the USDZ model separately in **Performer → Settings → Choose Performer USDZ**. The files can have different names and live in different folders. One **Motion Frame** outlet can drive several Performers or stages in sync.
 
-| Motion source | What you can do in Fabric |
-| --- | --- |
-| MessCharacterCreator Motion Clip Session (`.bvh`) | Animate one mapped Human with the take’s joint motion and root travel. The target keeps its own bone lengths. |
+| Motion source                                         | What you can do in Fabric                                                                                                                               |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MessCharacterCreator Motion Clip Session (`.bvh`)     | Animate one mapped Human with the take’s joint motion and root travel. The target keeps its own bone lengths.                                           |
 | Compact v3 motion capture file (`.bin`, any filename) | Play a group recording. Compact archives have capacity for 8 or 48 people per frame. An optional matching track file lets you follow individuals by ID. |
 
 For example, name a recording `rehearsal-mocap.bin`. If it has tracking or face data, put `rehearsal-tracks.bin` or `rehearsal-face-track.plist` beside it. A recording named `rehearsal.bin` uses the same companion names. For a direct Creator export named `frames.bin` or `mocap.bin`, use `tracks.bin` and `face-track.plist`. The pose file alone is enough for body playback.
@@ -144,11 +139,11 @@ The picker follows persistent tracks from the recording’s matching track file.
 
 ### Performer Stage Camera
 
-| Shot | Wiring and settings |
-| --- | --- |
-| Framing from a compact v3 recording | Connect **Performer Stage → Camera Transform** and **Motion Data → Source Size** to the matching inlets on **Performer Stage Camera**. |
+| Shot                                                | Wiring and settings                                                                                                                                                                                                                                              |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framing from a compact v3 recording                 | Connect **Performer Stage → Camera Transform** and **Motion Data → Source Size** to the matching inlets on **Performer Stage Camera**.                                                                                                                           |
 | Camera from a MessCharacterCreator MOCAP SCENE USDZ | In **Performer Stage → Settings → Choose Source Camera USDZ…**, select the scene exported for this recording. Connect the stage’s **Camera Transform** and **Camera Lens** to the camera. Fabric uses the exported placement, field of view, and clipping range. |
-| BVH take | Connect the stage’s **Camera Lens** to **Performer Stage Camera**. **Auto** or **Frame All** holds a fixed shot covering the whole path. **Follow Performer** follows the pelvis. Both modes use the active default performer’s bounds. |
+| BVH take                                            | Connect the stage’s **Camera Lens** to **Performer Stage Camera**. **Auto** or **Frame All** holds a fixed shot covering the whole path. **Follow Performer** follows the pelvis. Both modes use the active default performer’s bounds.                          |
 
 ### Performer Inspector
 
@@ -156,114 +151,126 @@ Insert **Performer Inspector** between the source node’s **Performer** output 
 
 In the inspector’s **Settings**, select a mesh or material to expose a visibility inlet. **Group Nerves** exposes one toggle for the whole nervous system on models that contain it. Under **Material Regions**, expand a mesh and select a region such as **Face**. Connect a Fabric material to the resulting **Face Material** inlet to change just those triangles. Each assignment can have its own inspector, including assignments that share the same USDZ.
 
-## Node port reference
+## Node reference
 
-### Motion Data ports
+### Motion Data
+
+Loads motion capture from a .bin MOCAP DATA export from  Creator or Creator BVH take to feed the animation per frame
+
+**Motion Data ports**
 
 Reads a recording and sends the selected frame to any connected Performer or Performer Stage.
 
-| Port | Direction | Fabric type | Default or requirement | Description |
-| --- | --- | --- | --- | --- |
-| `Time` | Input | `Float` | Graph time when unconnected | Selects an archive frame by time in seconds. A connection sets the playback time directly. |
-| `Loop` | Input | `Bool` | `true` | Wraps playback. Turn it off to hold the first or last frame outside the archive's range. |
-| `Playback Rate` | Input | `Float` | `1` | Multiplies graph-time playback when `Time` is unconnected. Negative values play in reverse. |
-| `Motion Frame` | Output | `Dictionary of Array of Float` | — | Carries a detection frame from a compact v3 recording or a Creator BVH joint pose and its motion metadata. |
-| `Source Size` | Output | `Vector 2` | — | Source image width and height for compact v3 recordings. Empty for BVH. |
+| Port            | Direction | Fabric type                    | Default or requirement      | Description                                                                                                |
+| --------------- | --------- | ------------------------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `Time`          | Input     | `Float`                        | Graph time when unconnected | Selects an archive frame by time in seconds. A connection sets the playback time directly.                 |
+| `Loop`          | Input     | `Bool`                         | `true`                      | Wraps playback. Turn it off to hold the first or last frame outside the archive's range.                   |
+| `Playback Rate` | Input     | `Float`                        | `1`                         | Multiplies graph-time playback when `Time` is unconnected. Negative values play in reverse.                |
+| `Motion Frame`  | Output    | `Dictionary of Array of Float` | —                           | Carries a detection frame from a compact v3 recording or a Creator BVH joint pose and its motion metadata. |
+| `Source Size`   | Output    | `Vector 2`                     | —                           | Source image width and height for compact v3 recordings. Empty for BVH.                                    |
 
-For a compact recording with a matching track file, the **Motion Frame** dictionary includes `trackingVersion` with value `[1]`. Each `track:<decimal ID>` key maps to a two-element array containing the zero-based pose index in this frame and a detection-match flag (0 or 1). The key preserves the full 64-bit track ID.
+For a mocap bin with a matching track file, the **Motion Frame** dictionary includes `trackingVersion` with value `[1]`. Each `track:<decimal ID>` key maps to a two-element array containing the zero-based pose index in this frame and a detection-match flag (0 or 1). The key preserves the full 64-bit track ID.
 
 When a compact frame has a matched recorded face, `faceSample` contains the zero-based pose index, jaw opening, left blink, and right blink. The three weights range from 0 to 1. A frame without a paired face omits the field.
 
-### Face Controls ports
+### Face Controls
 
 Adjusts jaw and eyelid motion before passing the frame to a Performer or Performer Stage.
 
-| Port | Direction | Fabric type | Default or requirement | Description |
-| --- | --- | --- | --- | --- |
-| `Motion Frame` | Input | `Dictionary of Array of Float` | Connect Motion Data | Accepts the full motion frame. |
-| `Jaw Strength` | Input | `Float` | `1` (range `0...3`) | Multiplies the recorded jaw weight. |
-| `Blink Strength` | Input | `Float` | `1` (range `0...3`) | Multiplies each recorded eyelid weight independently. |
-| `Motion Frame` | Output | `Dictionary of Array of Float` | — | Carries the same poses, identity, and timing, with adjusted facial weights clamped to 0–1. Body-only and BVH frames pass through. |
+**Face Controls ports**
 
-### Performer ports
+| Port             | Direction | Default or requirement | Description                                                                                                                       |
+| ---------------- | --------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `Motion Frame`   | Input     | Connect Motion Data    | Accepts the full motion frame.                                                                                                    |
+| `Jaw Strength`   | Input     | `1` (range `0...3`)    | Multiplies the recorded jaw weight.                                                                                               |
+| `Blink Strength` | Input     | `1` (range `0...3`)    | Multiplies each recorded eyelid weight independently.                                                                             |
+| `Motion Frame`   | Output    | —                      | Carries the same poses, identity, and timing, with adjusted facial weights clamped to 0–1. Body-only and BVH frames pass through. |
 
-Poses a performer and publishes its model reference and playback information.
+### Performer
 
-| Port | Direction | Fabric type | Default or requirement | Description |
-| --- | --- | --- | --- | --- |
-| `Performer` | Output | `String` | Bundled Default Human or selected USDZ | Supplies the model reference to Performer Inspector or Performer Stage. |
-| `Motion Frame` | Input | `Dictionary of Array of Float` | Optional | Receives a shared frame from Motion Data and uses it as the motion source. |
-| `Time` | Input | `Float` | Graph time when unconnected | Selects a local archive frame by time in seconds. |
-| `Loop` | Input | `Bool` | `true` | Wraps local archive playback. Turn it off to hold the endpoint poses. |
-| `Playback Rate` | Input | `Float` | `1` | Multiplies graph-time playback for the local archive when `Time` is unconnected. |
-| `Confidence` | Input | `Float` | `0.2` (range `0.05...1`) | Filters detections by confidence. |
-| `Maximum Bodies` | Input | `Int` | `1` (range `1...48`) | Limits the performer instances to the highest-confidence detections. |
-| `Visible` | Input | `Bool` | `true` | Shows or hides the performer and all its instances. |
-| `Render Order` | Input | `Int` | `0` | Inherited Fabric input, reserved on this node. |
-| `Position` | Input | `Vector 3` | `(0, 0, 0)` | Places the performer in world units. |
-| `Scale` | Input | `Vector 3` | `(1, 1, 1)` | Scales the performer along each axis. |
-| `Orientation` | Input | `Vector 4` | `(0, 0, 0, 1)` | Orients the performer using an `(x, y, z, w)` quaternion. |
-| `Detected Bodies` | Output | `Int` | — | Number of detections in the current motion frame before filtering. |
-| `Output Bodies` | Output | `Int` | — | Number of detections used to pose performer instances. |
-| `Current Frame` | Output | `Int` | — | Zero-based index of the selected motion frame. |
-| `Frame Rate` | Output | `Float` | — | Encoded frame rate of the active motion source. |
-| `Frame Count` | Output | `Int` | — | Total frame count of the active motion source. |
-| `Duration` | Output | `Float` | — | Duration of the active motion source in seconds. |
-| `Frame Available` | Output | `Bool` | — | True when `Output Bodies` is greater than zero. |
-| `Source Size` | Output | `Vector 2` | — | Encoded source width and height. Connect it to Performer Stage Camera. |
+Puts the character on the screen publishes its model reference and playback information.
+
+**Performer ports**
+
+| Port              | Direction | Fabric type                    | Default or requirement                 | Description                                                                      |
+| ----------------- | --------- | ------------------------------ | -------------------------------------- | -------------------------------------------------------------------------------- |
+| `Performer`       | Output    | `String`                       | Bundled Default Human or selected USDZ | Supplies the model reference to Performer Inspector or Performer Stage.          |
+| `Motion Frame`    | Input     | `Dictionary of Array of Float` | Optional                               | Receives a shared frame from Motion Data and uses it as the motion source.       |
+| `Time`            | Input     | `Float`                        | Graph time when unconnected            | Selects a local archive frame by time in seconds.                                |
+| `Loop`            | Input     | `Bool`                         | `true`                                 | Wraps local archive playback. Turn it off to hold the endpoint poses.            |
+| `Playback Rate`   | Input     | `Float`                        | `1`                                    | Multiplies graph-time playback for the local archive when `Time` is unconnected. |
+| `Confidence`      | Input     | `Float`                        | `0.2` (range `0.05...1`)               | Filters detections by confidence.                                                |
+| `Maximum Bodies`  | Input     | `Int`                          | `1` (range `1...48`)                   | Limits the performer instances to the highest-confidence detections.             |
+| `Visible`         | Input     | `Bool`                         | `true`                                 | Shows or hides the performer and all its instances.                              |
+| `Render Order`    | Input     | `Int`                          | `0`                                    | Inherited Fabric input, reserved on this node.                                   |
+| `Position`        | Input     | `Vector 3`                     | `(0, 0, 0)`                            | Places the performer in world units.                                             |
+| `Scale`           | Input     | `Vector 3`                     | `(1, 1, 1)`                            | Scales the performer along each axis.                                            |
+| `Orientation`     | Input     | `Vector 4`                     | `(0, 0, 0, 1)`                         | Orients the performer using an `(x, y, z, w)` quaternion.                        |
+| `Detected Bodies` | Output    | `Int`                          | —                                      | Number of detections in the current motion frame before filtering.               |
+| `Output Bodies`   | Output    | `Int`                          | —                                      | Number of detections used to pose performer instances.                           |
+| `Current Frame`   | Output    | `Int`                          | —                                      | Zero-based index of the selected motion frame.                                   |
+| `Frame Rate`      | Output    | `Float`                        | —                                      | Encoded frame rate of the active motion source.                                  |
+| `Frame Count`     | Output    | `Int`                          | —                                      | Total frame count of the active motion source.                                   |
+| `Duration`        | Output    | `Float`                        | —                                      | Duration of the active motion source in seconds.                                 |
+| `Frame Available` | Output    | `Bool`                         | —                                      | True when `Output Bodies` is greater than zero.                                  |
+| `Source Size`     | Output    | `Vector 2`                     | —                                      | Encoded source width and height. Connect it to Performer Stage Camera.           |
 
 ### Performer Inspector ports
 
-Exposes visibility and material inputs for the connected performer. Choose which inputs appear in Settings.
+Use to show/hide parts and re-map materials. Exposes visibility and material inputs for the connected performer. Choose which inputs appear in Settings.
 
-| Port | Direction | Fabric type | Default or requirement | Description |
-| --- | --- | --- | --- | --- |
-| `Performer` | Input | `Virtual` | Connect a Performer output | Accepts a USDZ file reference from an asset or the result of another inspector. |
-| `<Mesh> Visible` | Input | `Bool` | `true` (expose in Settings) | Controls every surface on the selected mesh. |
-| `Nerves Visible` | Input | `Bool` | `true` (expose in Settings) | Controls the meshes under the selected USD Nerves group. |
-| `<Material> Material Visible` | Input | `Bool` | `true` (expose in Settings) | Controls every surface bound to the selected USD material. A surface draws when its group, mesh and material are all visible. |
-| `<Material> Material` | Input | `Material` | Expose in Settings, then wire a Fabric material | Replaces the material on every surface bound to the selected USD material. An empty inlet uses the incoming performer's material choice. |
-| `<Region> Material` | Input | `Material` | Expose a region in Settings, then wire a Fabric material | Replaces the material on the selected region’s triangles. The scene identifies the region by mesh path and stable region ID. |
-| `Performer` | Output | `Virtual` | — | Sends the USDZ reference and its overrides to Performer Stage or another inspector. |
+| Port                          | Direction | Fabric type | Default or requirement                                   | Description                                                                                                                              |
+| ----------------------------- | --------- | ----------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `Performer`                   | Input     | `Virtual`   | Connect a Performer output                               | Accepts a USDZ file reference from an asset or the result of another inspector.                                                          |
+| `<Mesh> Visible`              | Input     | `Bool`      | `true` (expose in Settings)                              | Controls every surface on the selected mesh.                                                                                             |
+| `Nerves Visible`              | Input     | `Bool`      | `true` (expose in Settings)                              | Controls the meshes under the selected USD Nerves group.                                                                                 |
+| `<Material> Material Visible` | Input     | `Bool`      | `true` (expose in Settings)                              | Controls every surface bound to the selected USD material. A surface draws when its group, mesh and material are all visible.            |
+| `<Material> Material`         | Input     | `Material`  | Expose in Settings, then wire a Fabric material          | Replaces the material on every surface bound to the selected USD material. An empty inlet uses the incoming performer's material choice. |
+| `<Region> Material`           | Input     | `Material`  | Expose a region in Settings, then wire a Fabric material | Replaces the material on the selected region’s triangles. The scene identifies the region by mesh path and stable region ID.             |
+| `Performer`                   | Output    | `Virtual`   | —                                                        | Sends the USDZ reference and its overrides to Performer Stage or another inspector.                                                      |
 
 ### Performer Stage ports
 
-Casts performers from one motion frame and places them in a shared capture space. Each assignment adds a numbered performer input and track ID input.
+USD imports can carry a source camera that replicates the camera that captured the footage. The Performer stage is basically a container for the captured scene and allows you to move it like a transformable object. You can assign a default character or choose to ignore them. You can filter by confidence that it was a character as well as limit the number of bodies you want to show.
 
-| Port | Direction | Fabric type | Default or requirement | Description |
-| --- | --- | --- | --- | --- |
-| `Performer N` | Input | `Virtual` | One assignment initially | USDZ reference or inspector output for performer N. Add another pair in Stage Settings. |
-| `Track ID N` | Input | `String` | Empty | Select a dancer in Stage Settings with **Pick from Preview**, enter a decimal track ID from the recording, or connect a controller. Blank leaves the assignment unused. |
-| `Unassigned Tracks` | Input | `String` | `Ignore` | Choose `Ignore` or `Use Default Performer` for detections outside the named cast. |
-| `Default Performer` | Input | `Virtual` | Optional | Model for remaining tracks, untracked captures and BVH when `Use Default Performer` is selected. |
-| `Motion Frame` | Input | `Dictionary of Array of Float` | Connect Motion Data | Supplies the detections and poses for the cast. |
-| `Camera Distance` | Input | `Float` | `0` (nonnegative) | Sets the distance from the capture eye to the view pivot in scene units. |
-| `Draw Bounding Box` | Input | `Bool` | `false` | Draws the posed bounds of the visible performer meshes. |
-| `Confidence` | Input | `Float` | `0.2` (range `0.05...1`) | Filters detections from the incoming frame by confidence. |
-| `Maximum Bodies` | Input | `Int` | `48` (range `1...48`) | Stage-wide cap. Assigned tracks take priority, then confidence ranks people within each group. |
-| `Visible` | Input | `Bool` | `true` | Shows or hides the view in the scene. |
-| `Render Order` | Input | `Int` | `0` | Inherited Fabric input, reserved on this node. |
-| `Position` | Input | `Vector 3` | `(0, 0, 0)` | Places the view pivot in world units. |
-| `Scale` | Input | `Vector 3` | `(1, 1, 1)` | Scales the view along each axis. Each factor must be positive. |
-| `Orientation` | Input | `Vector 4` | `(0, 0, 0, 1)` | Orients the view using an `(x, y, z, w)` quaternion. |
-| `Camera Lens` | Output | `Dictionary of Float` | Authored capture camera or a BVH take | Sends vertical field of view in degrees, aperture aspect ratio, near and far clipping distances in meters, and source pixel width and height for the capture camera, or world-space path and follow bounds for BVH. |
-| `Camera Transform` | Output | `Transform` | — | World transform of the capture eye. Connect it to Performer Stage Camera to follow the view. |
+
+
+Since internal tracking ids may change over time you can use the picker to assign performers to ids over time.
+
+| Port                | Direction | Fabric type                    | Default or requirement                | Description                                                                                                                                                                                                         |
+| ------------------- | --------- | ------------------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Performer N`       | Input     | `Virtual`                      | One assignment initially              | USDZ reference or inspector output for performer N. Add another pair in Stage Settings.                                                                                                                             |
+| `Track ID N`        | Input     | `String`                       | Empty                                 | Select a dancer in Stage Settings with **Pick from Preview**, enter a decimal track ID from the recording, or connect a controller. Blank leaves the assignment unused.                                             |
+| `Unassigned Tracks` | Input     | `String`                       | `Ignore`                              | Choose `Ignore` or `Use Default Performer` for detections outside the named cast.                                                                                                                                   |
+| `Default Performer` | Input     | `Virtual`                      | Optional                              | Model for remaining tracks, untracked captures and BVH when `Use Default Performer` is selected.                                                                                                                    |
+| `Motion Frame`      | Input     | `Dictionary of Array of Float` | Connect Motion Data                   | Supplies the detections and poses for the cast.                                                                                                                                                                     |
+| `Camera Distance`   | Input     | `Float`                        | `0` (nonnegative)                     | Sets the distance from the capture eye to the view pivot in scene units.                                                                                                                                            |
+| `Draw Bounding Box` | Input     | `Bool`                         | `false`                               | Draws the posed bounds of the visible performer meshes.                                                                                                                                                             |
+| `Confidence`        | Input     | `Float`                        | `0.2` (range `0.05...1`)              | Filters detections from the incoming frame by confidence.                                                                                                                                                           |
+| `Maximum Bodies`    | Input     | `Int`                          | `48` (range `1...48`)                 | Stage-wide cap. Assigned tracks take priority, then confidence ranks people within each group.                                                                                                                      |
+| `Visible`           | Input     | `Bool`                         | `true`                                | Shows or hides the view in the scene.                                                                                                                                                                               |
+| `Render Order`      | Input     | `Int`                          | `0`                                   | Inherited Fabric input, reserved on this node.                                                                                                                                                                      |
+| `Position`          | Input     | `Vector 3`                     | `(0, 0, 0)`                           | Places the view pivot in world units.                                                                                                                                                                               |
+| `Scale`             | Input     | `Vector 3`                     | `(1, 1, 1)`                           | Scales the view along each axis. Each factor must be positive.                                                                                                                                                      |
+| `Orientation`       | Input     | `Vector 4`                     | `(0, 0, 0, 1)`                        | Orients the view using an `(x, y, z, w)` quaternion.                                                                                                                                                                |
+| `Camera Lens`       | Output    | `Dictionary of Float`          | Authored capture camera or a BVH take | Sends vertical field of view in degrees, aperture aspect ratio, near and far clipping distances in meters, and source pixel width and height for the capture camera, or world-space path and follow bounds for BVH. |
+| `Camera Transform`  | Output    | `Transform`                    | —                                     | World transform of the capture eye. Connect it to Performer Stage Camera to follow the view.                                                                                                                        |
 
 ### Performer Stage Camera ports
 
 Frames the stage using the source camera or the bounds of a BVH take.
 
-| Port | Direction | Fabric type | Default or requirement | Description |
-| --- | --- | --- | --- | --- |
-| `Framing` | Input | `String` | `Auto` | For BVH, choose **Frame All** or **Follow Performer**. Compact v3 recordings use capture framing. |
-| `Camera Lens` | Input | `Dictionary of Float` | Optional | Uses the stage’s authored capture lens or BVH framing bounds. |
-| `Camera Transform` | Input | `Transform` | Optional | Sets the camera's world transform from Performer Stage. For compact v3 recordings, an empty inlet uses the camera's local pose. BVH framing uses the bounds from Camera Lens. |
-| `Source Size` | Input | `Vector 2` | `(1920, 1080)` | Encoded source width and height used to calculate the field of view. |
-| `Orientation` | Input | `Vector 4` | `(0, 0, 0, 1)` | Local camera orientation as an `(x, y, z, w)` quaternion. |
-| `Scale` | Input | `Vector 3` | `(1, 1, 1)` | Local camera scale along each axis. |
-| `Position` | Input | `Vector 3` | `(0, 0, 0)` | Local camera position in world units. |
-| `Visible` | Input | `Bool` | `true` | Sets the camera object's visibility flag. Fabric selects the active camera by scene order. |
-| `Render Order` | Input | `Int` | `0` | Inherited Fabric input, reserved on this node. |
+| Port               | Direction | Fabric type           | Default or requirement | Description                                                                                                                                                                   |
+| ------------------ | --------- | --------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Framing`          | Input     | `String`              | `Auto`                 | For BVH, choose **Frame All** or **Follow Performer**. Compact v3 recordings use capture framing.                                                                             |
+| `Camera Lens`      | Input     | `Dictionary of Float` | Optional               | Uses the stage’s authored capture lens or BVH framing bounds.                                                                                                                 |
+| `Camera Transform` | Input     | `Transform`           | Optional               | Sets the camera's world transform from Performer Stage. For compact v3 recordings, an empty inlet uses the camera's local pose. BVH framing uses the bounds from Camera Lens. |
+| `Source Size`      | Input     | `Vector 2`            | `(1920, 1080)`         | Encoded source width and height used to calculate the field of view.                                                                                                          |
+| `Orientation`      | Input     | `Vector 4`            | `(0, 0, 0, 1)`         | Local camera orientation as an `(x, y, z, w)` quaternion.                                                                                                                     |
+| `Scale`            | Input     | `Vector 3`            | `(1, 1, 1)`            | Local camera scale along each axis.                                                                                                                                           |
+| `Position`         | Input     | `Vector 3`            | `(0, 0, 0)`            | Local camera position in world units.                                                                                                                                         |
+| `Visible`          | Input     | `Bool`                | `true`                 | Sets the camera object's visibility flag. Fabric selects the active camera by scene order.                                                                                    |
+| `Render Order`     | Input     | `Int`                 | `0`                    | Inherited Fabric input, reserved on this node.                                                                                                                                |
 
 ## Why `MessUSDZImportKit`?
 
@@ -275,7 +282,9 @@ Performer Inspector uses the mesh, material, and region names from the USDZ, alo
 
 ## Build and install
 
-The plug-in targets Apple silicon and macOS 15.6 or newer. Building requires Xcode with a Swift 6.2 or newer toolchain and read access to [MessUSDZImportKit](https://github.com/jvcleave/MessUSDZImportKIt) and [MocapData](https://github.com/jvcleave/MocapData). The [JVC Fabric Plug-ins workspace](https://github.com/jvcleave/JVC_FABRIC_PLUGINS#clone-and-build) pins compatible revisions and builds Fabric Editor with the plug-ins embedded.
+The plug-in targets Apple silicon and macOS 15.6 or newer. Building requires Xcode with a Swift 6.2 or newer toolchain and read access to [MessUSDZImportKit](https://github.com/jvcleave/MessUSDZImportKIt) and [MocapData](https://github.com/jvcleave/MocapData). 
+
+
 
 For live playback, build the plug-in against the same Fabric revision as your Editor. Keep the `Fabric/` and `FabricPerformer/` checkouts beside each other, or pass the path to your Fabric checkout as `FABRIC_SOURCE_ROOT` to `xcodebuild`. Run this command from the plug-in repository root.
 

@@ -35,7 +35,7 @@ final class StageCharacter
     }
 
     /// Returns true when a different mesh needs the current frame's pose.
-    func update(value: PortValue?, directory: URL?, parent: Object, context: Context, forExport: Bool) throws -> Bool
+    func update(value: PortValue?, directory: URL?, parent: Object, context: Context) throws -> Bool
     {
         guard let reference = try CharacterReference(value: value) else
         {
@@ -53,7 +53,7 @@ final class StageCharacter
             current = next
         }
         guard let current else { return changed }
-        let ready = current.loading?.poll(forExport: forExport)
+        let ready = current.loading?.poll()
         if let ready
         {
             current.loading = nil

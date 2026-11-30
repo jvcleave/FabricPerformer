@@ -175,7 +175,7 @@ public final class MocapDataNode: Node
                     pendingArchive = PerformerAssetLoad { try MotionRecording(url: url) }
                 }
             }
-            if let ready = pendingArchive?.poll(forExport: executionInfo.isExporting)
+            if let ready = pendingArchive?.poll()
             {
                 pendingArchive = nil
                 guard sourceRequest.withLock({ $0.revision == request.revision }) else { return }

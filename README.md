@@ -23,7 +23,7 @@ Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recordin
 
 For example, name a recording `rehearsal-mocap.bin`. If it has tracking or face data, put `rehearsal-tracks.bin` or `rehearsal-face-track.plist` beside it. A recording named `rehearsal.bin` uses the same companion names. For a direct Creator export named `frames.bin` or `mocap.bin`, use `tracks.bin` and `face-track.plist`. The pose file alone is enough for body playback.
 
-Recordings, characters, and source cameras load in the background during live playback. Each performer joins at the current graph time when its assets are ready. Image and movie exports wait for the assets used by the requested frame.
+Recordings, characters, and source cameras load in the background during live playback. Each performer joins at the current graph time when its assets are ready. Image and movie export are unsupported on Performer’s `main` branch. Characters may be missing from frames rendered before their assets finish loading.
 
 Playback follows graph time. Use **Loop** and **Playback Rate** on Motion Data, or connect a time source in seconds to **Time** for scrubbing or synchronization. A connected **Time** sets the playback position directly.
 
@@ -264,7 +264,7 @@ Character Inspector uses the mesh, material, and region names from the USDZ, alo
 
 The plug-in targets Apple silicon and macOS 15.6 or newer. Building requires Xcode with a Swift 6.2 or newer toolchain and read access to the private MessUSDZImportKit and CMCaptureKit packages. The [JVC Fabric Plug-ins workspace](https://github.com/jvcleave/JVC_FABRIC_PLUGINS#clone-and-build) pins compatible revisions and builds Fabric Editor with the plug-ins embedded.
 
-Fabric Performer uses the workspace Fabric fork’s `GraphExecutionInfo.isExporting` API. To build Fabric Performer on its own, keep the compatible `Fabric/` and `FabricPerformer/` checkouts beside each other, or pass `FABRIC_SOURCE_ROOT` to `xcodebuild` as a build setting. Run this command from the plug-in repository root.
+For live playback, build the plug-in against the same Fabric revision as your Editor. Keep the `Fabric/` and `FabricPerformer/` checkouts beside each other, or pass the path to your Fabric checkout as `FABRIC_SOURCE_ROOT` to `xcodebuild`. Run this command from the plug-in repository root.
 
 ```sh
 xcodebuild \

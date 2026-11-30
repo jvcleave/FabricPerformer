@@ -5,14 +5,11 @@ import os
 final class PerformerAssetLoad<Value: Sendable>
 {
     private let result = OSAllocatedUnfairLock(initialState: Optional<Result<Value, Error>>.none)
-    private let completion = DispatchGroup()
     private let worker: Task<Void, Never>
 
     init(_ load: @escaping @Sendable () async throws -> Value)
     {
-        completion.enter()
-        worker = Task.detached(priority: .userInitiated) { [result, completion] in
-            defer { completion.leave() }
+        worker = Task.detached(priority: .userInitiated) { [result] in
             do
             {
                 try Task.checkCancellation()
@@ -25,10 +22,8 @@ final class PerformerAssetLoad<Value: Sendable>
 
     deinit { worker.cancel() }
 
-    /// Live frames only sample readiness. The offline renderer must deliver a complete frame.
-    func poll(forExport: Bool) -> Result<Value, Error>?
+    func poll() -> Result<Value, Error>?
     {
-        if forExport { completion.wait() }
-        return result.withLock { $0 }
+        result.withLock { $0 }
     }
 }

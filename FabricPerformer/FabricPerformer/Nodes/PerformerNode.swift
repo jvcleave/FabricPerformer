@@ -249,18 +249,18 @@ public final class PerformerNode: ObjectNode<Object>
                     importedCharacter = nil
                     attemptedModel = nil
                 }
-                try loadMotionArchive(FileRequest(url: nil, revision: request.archiveRevision), forExport: executionInfo.isExporting)
+                try loadMotionArchive(FileRequest(url: nil, revision: request.archiveRevision))
                 publishFrame(index: nil, detected: 0, output: 0)
                 return
             }
-            try loadCharacterModel(FileRequest(url: settings.characterModelURL, revision: request.modelRevision), forExport: executionInfo.isExporting)
+            try loadCharacterModel(FileRequest(url: settings.characterModelURL, revision: request.modelRevision))
             if usesSharedMotion
             {
                 try updateSharedFrame()
             }
             else
             {
-                try loadMotionArchive(FileRequest(url: settings.motionArchiveURL, revision: request.archiveRevision), forExport: executionInfo.isExporting)
+                try loadMotionArchive(FileRequest(url: settings.motionArchiveURL, revision: request.archiveRevision))
             }
             guard sourceRequest.withLock({ $0.modelRevision == request.modelRevision && $0.archiveRevision == request.archiveRevision })
             else
@@ -373,7 +373,7 @@ public final class PerformerNode: ObjectNode<Object>
         publishMotionMetadata(frameRate: frame.frameRate, frameCount: frame.frameCount, sourceSize: frame.sourceSize)
     }
 
-    private func loadCharacterModel(_ request: FileRequest, forExport: Bool) throws
+    private func loadCharacterModel(_ request: FileRequest) throws
     {
         if attemptedModel != request
         {
@@ -388,7 +388,7 @@ public final class PerformerNode: ObjectNode<Object>
                 return try CharacterModelRenderable.Prepared(model: model, device: device)
             }
         }
-        guard let ready = pendingModel?.poll(forExport: forExport) else { return }
+        guard let ready = pendingModel?.poll() else { return }
         pendingModel = nil
         guard sourceRequest.withLock({ $0.modelRevision == request.revision }) else { return }
         let character = try CharacterModelRenderable(context: context, prepared: ready.get())
@@ -397,7 +397,7 @@ public final class PerformerNode: ObjectNode<Object>
         lastFrame = nil
     }
 
-    private func loadMotionArchive(_ request: FileRequest, forExport: Bool) throws
+    private func loadMotionArchive(_ request: FileRequest) throws
     {
         if attemptedArchive != request
         {
@@ -411,7 +411,7 @@ public final class PerformerNode: ObjectNode<Object>
                 pendingArchive = PerformerAssetLoad { try PerformerResources.motionArchive(url, includeFace: true) }
             }
         }
-        guard let ready = pendingArchive?.poll(forExport: forExport) else { return }
+        guard let ready = pendingArchive?.poll() else { return }
         pendingArchive = nil
         guard sourceRequest.withLock({ $0.archiveRevision == request.revision }) else { return }
         let archive = try ready.get()

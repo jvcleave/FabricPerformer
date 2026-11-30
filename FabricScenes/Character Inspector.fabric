@@ -488,13 +488,13 @@
             "name" : "inputMocapFrame"
           }
         ],
-        "userName" : "human2.usdz",
+        "userName" : "Estella2",
         "id" : "D7F11C33-4AC9-4560-8B70-327434C79006",
         "nodeOffset" : [
           -393,
           -347
         ],
-        "characterModelURL" : "Character%20Switching/human2.usdz"
+        "characterModelURL" : "Estella2.usdz"
       }
     },
     {
@@ -1047,7 +1047,7 @@
                 "id" : "8C3EB8F8-B092-47D1-A89D-DE09531320EC",
                 "name" : "Gun Visible",
                 "kind" : "Inlet",
-                "portDescription" : "/Human/item2_equipment02_culturalibre_cl_gun",
+                "portDescription" : "/Human/item5_equipment02_culturalibre_cl_gun",
                 "parameter" : {
                   "type" : "bool",
                   "base" : {
@@ -1055,14 +1055,14 @@
                     "controlType" : "button",
                     "value" : false,
                     "defaultValue" : true,
-                    "description" : "/Human/item2_equipment02_culturalibre_cl_gun",
+                    "description" : "/Human/item5_equipment02_culturalibre_cl_gun",
                     "label" : "Gun Visible"
                   }
                 },
                 "publishedName" : "Gun Visible"
               }
             },
-            "name" : "meshVisibility:/Human/item2_equipment02_culturalibre_cl_gun"
+            "name" : "meshVisibility:/Human/item5_equipment02_culturalibre_cl_gun"
           },
           {
             "payload" : {
@@ -1130,7 +1130,7 @@
           {
             "label" : "Gun",
             "kind" : "meshVisibility",
-            "path" : "/Human/item2_equipment02_culturalibre_cl_gun"
+            "path" : "/Human/item5_equipment02_culturalibre_cl_gun"
           },
           {
             "label" : "Body",

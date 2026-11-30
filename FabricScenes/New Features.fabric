@@ -1599,7 +1599,7 @@
         ],
         "userName": "Estella2",
         "id": "86F70C17-8EDB-490D-BF08-DA5563CAC6D9",
-        "characterModelURL": "New%20Features%20Assets/Estella2.usdz",
+        "characterModelURL": "Estella2.usdz",
         "ports": [
           {
             "name": "inputTime",

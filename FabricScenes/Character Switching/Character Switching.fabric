@@ -743,7 +743,7 @@
     {
       "type": "com.jvclabs.FabricPerformer/PerformerNode",
       "value": {
-        "characterModelURL": "human1.usdz",
+        "characterModelURL": "../Otis.usdz",
         "id": "74CB3A6A-95E3-4436-A6C7-2982ACA09BCF",
         "nodeOffset": [
           -155,
@@ -792,13 +792,13 @@
             }
           }
         ],
-        "userName": "human1.usdz"
+        "userName": "Otis"
       }
     },
     {
       "type": "com.jvclabs.FabricPerformer/PerformerNode",
       "value": {
-        "characterModelURL": "human2.usdz",
+        "characterModelURL": "../Estella2.usdz",
         "id": "86F70C17-8EDB-490D-BF08-DA5563CAC6D9",
         "nodeOffset": [
           75,
@@ -847,7 +847,7 @@
             }
           }
         ],
-        "userName": "human2.usdz"
+        "userName": "Estella2"
       }
     },
     {

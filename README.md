@@ -6,7 +6,7 @@ Play MessCharacterCreator recordings on mapped USDZ characters in Fabric Editor.
 
 1. In Fabric Editor with the plug-in installed, open [Character-sample.fabric](FabricScenes/Character-sample.fabric) and play the graph. The bundled **Default Human** follows the included 25-second Coup Aerobic capture. The model, recording, light, and camera are included.
 2. Open **Performer → Settings → Choose Character Model** and select a mapped Human USDZ exported from MessCharacterCreator. The new character follows the same recording. **Use Default Human** restores the original model.
-3. To try two models, open [Character Switching.fabric](FabricScenes/Character%20Switching/Character%20Switching.fabric). Both models are included. Change **Frames per Character** in **Published** to set how often they swap while the motion continues.
+3. To try two models, open [Character Switching.fabric](FabricScenes/Character%20Switching/Character%20Switching.fabric). It switches between Otis and Estella2, both included in `FabricScenes/`. Change **Frames per Character** in **Published** to set how often they swap while the motion continues.
 
 For installation, see [Build and install](#build-and-install). For inlet types, defaults, ranges, and output values, see the [node port reference](#node-port-reference).
 
@@ -185,8 +185,16 @@ Frames the stage using the recorded CoMotion camera or the bounds of a BVH take.
 | Scene | Try it |
 | --- | --- |
 | [Character sample](FabricScenes/Character-sample.fabric) | Play Default Human against the included CoMotion archive, then select another character. |
-| [Character Switching](FabricScenes/Character%20Switching/Character%20Switching.fabric) | Switch two models on one recording. In **Published**, **Camera View** selects a following or fixed camera. |
-| [Character Inspector](FabricScenes/Character%20Inspector.fabric) | Set **Character Index** to `1` for the inspected model. Toggle **Gun Visible** or change **Body Color**. Select `0` for the authored model. |
+| [Character Switching](FabricScenes/Character%20Switching/Character%20Switching.fabric) | Switch between Otis and Estella2 on the same recording. In **Published**, **Camera View** selects a following or fixed camera. |
+| [Character Inspector](FabricScenes/Character%20Inspector.fabric) | Set **Character Index** to `1` for the inspected Estella2 model. Toggle **Gun Visible** or change **Body Color**. Select `0` for the authored model. |
+
+#### Otis Region Map sample
+
+[Otis Region Map](FabricScenes/Otis%20Region%20Map.fabric) assigns a different material to each of Otis’s 22 body regions. Open **Region Map** to see the named materials wired to the inspector. **Color Cycle (seconds)** controls the palette and **Full Turn (seconds)** controls the rotation.
+
+#### Nerves Visibility sample
+
+[Nerves Visibility](FabricScenes/Nerves%20Visibility.fabric) exposes **Nerves Visible** and **Skeleton Visible** as separate published controls. It uses the included Estella2 model and Coup Aerobic recording.
 
 ### Scenes that use your local exports
 
@@ -202,23 +210,15 @@ Place the original `frames.bin`, `face-track.plist`, and `Right Wing Watch - Ken
 
 [BLACKPINK Tracked Duet](FabricScenes/BLACKPINK%20Tracked%20Duet.fabric) loops 16 seconds starting 72 seconds into the recording. On one stage, teal Otis follows track **9** and winged Rebecca follows track **19**, even when the dancers change order in the pose data. Pause and change **Rebecca Track ID** to **14** in **Published** to see the same model take another dancer’s pose.
 
-Place the matching `frames.bin` and `tracks.bin`, `Otis.usdz`, `Rebecca 01.usdz`, and the camera USDZ in `Tracked Duet Assets/`.
+Place the matching `frames.bin` and `tracks.bin`, `Rebecca 01.usdz`, and the camera USDZ in `Tracked Duet Assets/`.
 
 #### Otis BVH Playback sample
 
-[Otis BVH Playback](FabricScenes/Otis%20BVH%20Playback.fabric) shows the take’s root travel through a fixed orthographic camera. Place `Otis.usdz` and `Motion Clip Session 19.bvh` beside the graph. **Full Turn (seconds)** starts at zero so you can see the facing direction from the take.
-
-#### Otis Region Map sample
-
-[Otis Region Map](FabricScenes/Otis%20Region%20Map.fabric) assigns a different material to each of Otis’s 22 body regions. Open **Region Map** to see the named materials wired to the inspector. **Color Cycle (seconds)** controls the palette and **Full Turn (seconds)** controls the rotation. Place `Otis.usdz` beside the graph.
+[Otis BVH Playback](FabricScenes/Otis%20BVH%20Playback.fabric) shows the take’s root travel through a fixed orthographic camera. Place `Motion Clip Session 19.bvh` beside the graph to animate the included Otis model. **Full Turn (seconds)** starts at zero so you can see the facing direction from the take.
 
 #### New Features sample
 
-[New Features](FabricScenes/New%20Features.fabric) switches the whole group between Estella and Estella2 every 600 rendered frames. Change **Frames per Character** to adjust that interval or **Face Color** to recolor Estella’s faces. Place `frames.bin`, `Estella.usdz`, `Estella2.usdz`, and the camera USDZ in `New Features Assets/`.
-
-#### Nerves Visibility sample
-
-[Nerves Visibility](FabricScenes/Nerves%20Visibility.fabric) exposes **Nerves Visible** and **Skeleton Visible** as separate published controls. Place `Estella2.usdz` beside the graph. It uses the shared Coup Aerobic recording.
+[New Features](FabricScenes/New%20Features.fabric) switches the whole group between Estella and Estella2 every 600 rendered frames. Change **Frames per Character** to adjust that interval or **Face Color** to recolor Estella’s faces. Place `frames.bin`, `Estella.usdz`, and the camera USDZ in `New Features Assets/`.
 
 ### Asset paths
 

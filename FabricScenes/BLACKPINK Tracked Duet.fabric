@@ -226,7 +226,7 @@
     },
     {
       "value" : {
-        "characterModelURL" : "Tracked%20Duet%20Assets/Otis.usdz",
+        "characterModelURL" : "Otis.usdz",
         "userName" : "Otis",
         "id" : "BD18FC56-5670-460C-911B-3CF3F9FAA8E5",
         "ports" : [

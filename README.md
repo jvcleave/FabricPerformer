@@ -23,6 +23,10 @@ Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recordin
 
 Playback follows graph time. Use **Loop** and **Playback Rate** on Motion Data, or connect a time source in seconds to **Time** for scrubbing or synchronization. A connected **Time** sets the playback position directly.
 
+Open **Motion Data → Settings → Show Analysis** to inspect the frame the node is sending. **Copy Frame Summary** copies the displayed frame index, recording time, and pose details. A tracked recording shows each person's track ID, confidence, and detection match. A capture without tracks shows detections for that frame. A Creator BVH take shows its posed joint count.
+
+For a tracked recording, enable **Log Track Changes** to see when a track appears, disappears, loses a detection match, or regains one. In macOS Console, start streaming and filter by subsystem `com.jvclabs.FabricPerformer` and category `Motion Data`. Logging compares consecutive recording frames in playback order. It continues with Settings closed and starts off when the graph is reopened.
+
 ### Face Controls
 
 For a capture recorded with **Capture Face** enabled in MessCharacterCreator, keep `face-track.plist` beside its original `frames.bin`. Motion Data reads the recorded jaw opening and independent left and right blinks. Connect **Motion Frame** directly to **Performer** or **Performer Stage** for playback at recorded strength, or insert **Face Controls** from **Utility** to adjust it.

@@ -26,6 +26,9 @@ public final class MocapDataNode: Node
     private var archive: MotionRecording?
     private var lastFrameIndex: Int?
 
+    private let analysis = OSAllocatedUnfairLock(initialState: MotionAnalysisState())
+    private static let trackLogger = Logger(subsystem: "com.jvclabs.FabricPerformer", category: "Motion Data")
+
     // Settings can scrub the immutable recording independently of graph playback.
     private let previewArchive = OSAllocatedUnfairLock(initialState: Optional<(SourceRequest, MocapArchiveReader)>.none)
 
@@ -102,7 +105,7 @@ public final class MocapDataNode: Node
     }
 
     public override func providesSettingsView() -> Bool { true }
-    public override var settingsSize: SettingsViewSize { .Medium }
+    public override var settingsSize: SettingsViewSize { .Large }
 
     public override func settingsView() -> AnyView
     {
@@ -133,7 +136,11 @@ public final class MocapDataNode: Node
                     self.setSettings(settings.savingArchive(relativeTo: self.graph?.fileReferenceBaseURL))
                 }
             )
-            return AnyView(Form { section }.formStyle(.grouped))
+            return AnyView(MotionDataSettingsView(
+                archiveSection: section,
+                analysis: { [weak self] in self?.analysis.withLock { $0 } ?? MotionAnalysisState() },
+                setLogging: { [weak self] enabled in self?.analysis.withLock { $0.logsTracks = enabled } }
+            ))
         }
     }
 
@@ -172,18 +179,33 @@ public final class MocapDataNode: Node
                 }
             }
 
-            guard let archive else { return }
+            guard let archive, let url = request.settings.motionArchiveURL else { return }
             let index = MocapFrameSelection.resolveFrameIndex(node: self, graphTime: executionInfo.timing.time, sample: archive.frameIndex)
             guard lastFrameIndex != index else { return }
             lastFrameIndex = index
             let values = try archive.values(frameIndex: index)
             guard sourceRequest.withLock({ $0.revision == request.revision }) else { return }
+            let frame = MotionFrameAnalysis(source: url, index: index, recording: archive, values: values)
+            let previous = analysis.withLock { state in
+                let previous = state.logsTracks ? state.frame : nil
+                state.frame = frame
+                state.error = nil
+                return previous
+            }
+            if let previous, let message = frame.logChanges(since: previous)
+            {
+                Self.trackLogger.notice("\(message, privacy: .public)")
+            }
             outputMocapFrame.send(values)
         }
         catch
         {
             outputMocapFrame.send(nil)
             guard sourceRequest.withLock({ $0.revision == request.revision }) else { return }
+            analysis.withLock {
+                $0.frame = nil
+                $0.error = error.localizedDescription
+            }
             throw FabricError(.execution(.failed), severity: .recoverable, message: error.localizedDescription, underlyingError: error)
         }
     }
@@ -191,6 +213,10 @@ public final class MocapDataNode: Node
     private func clearArchive()
     {
         previewArchive.withLock { $0 = nil }
+        analysis.withLock {
+            $0.frame = nil
+            $0.error = nil
+        }
         archive = nil
         lastFrameIndex = nil
         outputMocapFrame.send(nil)

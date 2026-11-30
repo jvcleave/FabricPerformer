@@ -1,0 +1,31 @@
+{
+  "originHash" : "38950c5b077024e0e32573eabf1010881707e2be8da4b47272b6d3604d3a7b48",
+  "pins" : [
+    {
+      "identity" : "cmcapturekit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jvcleave/CMCaptureKit.git",
+      "state" : {
+        "revision" : "6de4c09ecbabb04bcded04e670a24d9edcaf76d9"
+      }
+    },
+    {
+      "identity" : "messusdzimportkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jvcleave/MessUSDZImportKIt.git",
+      "state" : {
+        "revision" : "db1a84a1b41a3e14f913656ad58a2ec694872091"
+      }
+    },
+    {
+      "identity" : "zipfoundation",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/weichsel/ZIPFoundation.git",
+      "state" : {
+        "revision" : "22787ffb59de99e5dc1fbfe80b19c97a904ad48d",
+        "version" : "0.9.20"
+      }
+    }
+  ],
+  "version" : 3
+}

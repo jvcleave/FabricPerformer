@@ -1,0 +1,13 @@
+{
+  "pins" : [
+    {
+      "identity" : "cmcapturekit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jvcleave/CMCaptureKit.git",
+      "state" : {
+        "revision" : "6de4c09ecbabb04bcded04e670a24d9edcaf76d9"
+      }
+    }
+  ],
+  "version" : 2
+}

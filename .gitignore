@@ -1,0 +1,11 @@
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.build/
+/FabricScenes/Estella2.usdz
+/FabricScenes/Otis.usdz
+/FabricScenes/New Features Assets/
+/FabricScenes/Motion Clip Session 19.bvh
+/FabricScenes/Tracked Duet Assets/
+/FabricScenes/Face Capture Assets/

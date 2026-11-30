@@ -65,83 +65,20 @@ Demos a large mocap capture starting with 4 people into a large group. The demo 
 
 ![Fabric Editor showing the Performer Switch and Performer Stage graph over four dancers, with the published controls visible](Documentation/Screenshots/new-features.png)
 
-### Asset paths
 
-Keep a scene and its asset folders together when moving them. With **Store Absolute Path** off, the plug-in saves relative references to assets inside the scene directory. Assets elsewhere use absolute paths. Enable **Store Absolute Path** to keep pointing to a fixed location when you move the scene.
-
-For installation, see [Build and install](#build-and-install). For inlet types, defaults, ranges, and output values, see the [node port reference](#node-port-reference).
 
 ## Node summary
 
-| Node                                              | Purpose                                                                                                             |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| [Motion Data](#motion-data)                       | Loads motion capture from a compact v3 recording or Creator BVH take and shares the current frame with other nodes. |
-| [Face Controls](#face-controls)                   | Adjusts recorded jaw opening and blinks before the motion reaches a performer.                                      |
-| [Performer](#performer)                           | Animates a mapped USDZ model from motion capture and makes the model available to an inspector or stage.            |
-| [Performer Inspector](#performer-inspector)       | Controls mesh visibility and assigns materials to selected regions of a performer’s model.                          |
-| [Performer Stage](#performer-stage)               | Poses performers in a shared capture space and assigns models to individual recorded tracks.                        |
-| [Performer Stage Camera](#performer-stage-camera) | Recreates the capture view or frames a BVH take with a fixed or following shot.                                     |
+| Node                   | Purpose                                                                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Motion Data            | Loads motion capture from a compact v3 recording or Creator BVH take and shares the current frame with other nodes. |
+| Face Controls          | Adjusts recorded jaw opening and blinks before the motion reaches a performer.                                      |
+| Performer              | Animates a mapped USDZ model from motion capture and makes the model available to an inspector or stage.            |
+| Performer Inspector    | Controls mesh visibility and assigns materials to selected regions of a performer’s model.                          |
+| Performer Stage        | Poses performers in a shared capture space and assigns models to individual recorded tracks.                        |
+| Performer Stage Camera | Recreates the capture view or frames a BVH take with a fixed or following shot.                                     |
 
 
-
-### Motion Data
-
-Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recording**, and select a compact v3 motion capture file or a Creator BVH take. Choose the USDZ model separately in **Performer → Settings → Choose Performer USDZ**. The files can have different names and live in different folders. One **Motion Frame** outlet can drive several Performers or stages in sync.
-
-| Motion source                                         | What you can do in Fabric                                                                                                                               |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| MessCharacterCreator Motion Clip Session (`.bvh`)     | Animate one mapped Human with the take’s joint motion and root travel. The target keeps its own bone lengths.                                           |
-| Compact v3 motion capture file (`.bin`, any filename) | Play a group recording. Compact archives have capacity for 8 or 48 people per frame. An optional matching track file lets you follow individuals by ID. |
-
-For example, name a recording `rehearsal-mocap.bin`. If it has tracking or face data, put `rehearsal-tracks.bin` or `rehearsal-face-track.plist` beside it. A recording named `rehearsal.bin` uses the same companion names. For a direct Creator export named `frames.bin` or `mocap.bin`, use `tracks.bin` and `face-track.plist`. The pose file alone is enough for body playback.
-
-Recordings, models, and source cameras load in the background during live playback. Each performer joins at the current graph time when its assets are ready. Image and movie export are unsupported on Performer’s `main` branch. Performers may be missing from frames rendered before their assets finish loading.
-
-Playback follows graph time. Use **Loop** and **Playback Rate** on Motion Data, or connect a time source in seconds to **Time** for scrubbing or synchronization. A connected **Time** sets the playback position directly.
-
-Open **Motion Data → Settings → Show Analysis** to inspect the frame the node is sending. **Copy Frame Summary** copies the displayed frame index, recording time, and pose details. A tracked recording shows each person's track ID, confidence, and detection match. A capture without tracks shows detections for that frame. A Creator BVH take shows its posed joint count.
-
-For a tracked recording, enable **Log Track Changes** to see when a track appears, disappears, loses a detection match, or regains one. In macOS Console, start streaming and filter by subsystem `com.jvclabs.FabricPerformer` and category `Motion Data`. Logging compares consecutive recording frames in playback order. It continues with Settings closed and starts off when the graph is reopened.
-
-### Face Controls
-
-For a capture recorded with **Capture Face** enabled in MessCharacterCreator, keep the matching face file beside the pose recording. Motion Data reads the recorded jaw opening and independent left and right blinks. Connect **Motion Frame** directly to **Performer** or **Performer Stage** for playback at recorded strength, or insert **Face Controls** from **Utility** to adjust it.
-
-**Jaw Strength** scales mouth opening. **Blink Strength** scales each eyelid's own measurement, preserving winks. Both start at **1×** and accept **0×–3×**. At **0×** that channel returns to the model's resting expression. The result stops at the fully authored expression. Both inlets can be published or driven by other Fabric nodes, including while paused.
-
-The face stays with its matched body when the stage sorts, filters, or casts people. Frames without a matched face use the resting expression. The plug-in supplies the three Faceunits 01 targets for **Default Human** and mapped models using its HM08 body topology and UV layout, including **Otis**. Other body topologies play skeletal motion. The targets are by [Mika Suominen](https://www.makehumancommunity.org/assets/assetpacks/faceunits01.html), distributed under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
-
-### Performer
-
-For one performer, connect **Motion Data → Motion Frame** to **Performer → Motion Frame**. Add a light for the performer’s materials and choose a camera for the shot. Performer starts with Default Human. Its **Settings** lets you choose another USDZ model or open a compact v3 capture directly. Use Motion Data for BVH clips.
-
-Performer accepts mapped MessCharacterCreator Human USDZs, including exports containing only visible skinned parts, such as Rebecca’s skeleton and wings. A model file can be up to 512 MiB, with up to 250,000 vertices per mesh and 1,500,000 triangle indices per mesh part. Default Human uses the MakeHuman Community’s MPFB base mesh and GameEngine rig. [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
-
-### Performer Stage
-
-One **Performer Stage** places the cast in a shared capture space. Connect **Motion Data → Motion Frame** once and choose the source camera once for the whole stage.
-
-1. Connect the source node’s **Performer** output to **Performer 1** on the stage. Turn off **Visible** on the source Performer so only the stage draws the model.
-2. Open **Performer Stage → Settings → Cast**. Beside the performer, choose **Pick from Preview** and click the dancer’s pose. The picker shows the whole recorded cast, including people the Stage currently ignores. Scrub the preview to a moment where the dancer is easy to recognize. The graph keeps its playback time. Choose **Add Performer** to cast another performer.
-3. Leave **Unassigned Tracks** on **Ignore** for just the named cast. Choose **Use Default Performer** and connect **Default Performer** to dress the remaining people. For a recording without track IDs, or a BVH take, use the default performer alone.
-
-The picker follows persistent tracks from the recording’s matching track file. It stores the choice in the existing **Track ID** inlet, which you can still publish or drive from the graph. **Visible performers** lists overlapping poses. **Clear Assignment** releases a dancer for another performer. The preview has its own timeline when **Motion Data** feeds the Stage directly or through **Face Controls**. Other tracked frame sources follow the graph’s current frame. A recording without persistent tracks can use **Default Performer**.
-
-**Confidence** filters detections in compact v3 recordings. **Maximum Bodies** applies across the stage, giving assigned dancers priority over extras. To change a dancer’s model during playback, route performer outputs through a Fabric **Switch** set to **Virtual**, then connect its output to the dancer's performer inlet. Connect it to **Default Performer** to switch the whole unassigned group.
-
-### Performer Stage Camera
-
-| Shot                                                | Wiring and settings                                                                                                                                                                                                                                              |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framing from a compact v3 recording                 | Connect **Performer Stage → Camera Transform** and **Motion Data → Source Size** to the matching inlets on **Performer Stage Camera**.                                                                                                                           |
-| Camera from a MessCharacterCreator MOCAP SCENE USDZ | In **Performer Stage → Settings → Choose Source Camera USDZ…**, select the scene exported for this recording. Connect the stage’s **Camera Transform** and **Camera Lens** to the camera. Fabric uses the exported placement, field of view, and clipping range. |
-| BVH take                                            | Connect the stage’s **Camera Lens** to **Performer Stage Camera**. **Auto** or **Frame All** holds a fixed shot covering the whole path. **Follow Performer** follows the pelvis. Both modes use the active default performer’s bounds.                          |
-
-### Performer Inspector
-
-Insert **Performer Inspector** between the source node’s **Performer** output and a stage slot. With the graph running, **Performer → Settings → Add Performer Inspector** wires it into a single direct stage connection. You can also add the inspector from **Utility** and wire it yourself.
-
-In the inspector’s **Settings**, select a mesh or material to expose a visibility inlet. **Group Nerves** exposes one toggle for the whole nervous system on models that contain it. Under **Material Regions**, expand a mesh and select a region such as **Face**. Connect a Fabric material to the resulting **Face Material** inlet to change just those triangles. Each assignment can have its own inspector, including assignments that share the same USDZ.
 
 ## Node reference
 

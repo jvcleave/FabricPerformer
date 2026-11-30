@@ -5,7 +5,7 @@ Play MessCharacterCreator recordings on mapped USDZ models in Fabric Editor. Use
 ## Play the first example
 
 1. In Fabric Editor with the plug-in installed, open `Performer-sample.fabric` in `FabricScenes/` and play the graph. The bundled **Default Human** follows the included 25-second Coup Aerobic capture. The model, recording, light, and camera are included.
-2. Open **Performer → Settings → Choose Character USDZ** and select a mapped Human USDZ exported from MessCharacterCreator. The new performer follows the same recording. **Use Default Human** restores the original model.
+2. Open **Performer → Settings → Choose Performer USDZ** and select a mapped Human USDZ exported from MessCharacterCreator. The new performer follows the same recording. **Use Default Human** restores the original model.
 3. To try two models, open `Performer Switching.fabric` in `FabricScenes/Performer Switching/`. It switches between Otis and Estella2, both included in `FabricScenes/`. Change **Frames per Performer** in **Published** to set how often they swap while the motion continues.
 
 For installation, see [Build and install](#build-and-install). For inlet types, defaults, ranges, and output values, see the [node port reference](#node-port-reference).
@@ -14,7 +14,7 @@ For installation, see [Build and install](#build-and-install). For inlet types, 
 
 ### Motion Data
 
-Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recording**, and select a CoMotion pose file or a Creator BVH take. Choose the character USDZ separately in **Performer → Settings → Choose Character USDZ**. The files can have different names and live in different folders. One **Motion Frame** outlet can drive several Performers or stages in sync.
+Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recording**, and select a CoMotion pose file or a Creator BVH take. Choose the USDZ model separately in **Performer → Settings → Choose Performer USDZ**. The files can have different names and live in different folders. One **Motion Frame** outlet can drive several Performers or stages in sync.
 
 | Motion source | What you can do in Fabric |
 | --- | --- |

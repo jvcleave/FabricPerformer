@@ -306,7 +306,7 @@ public final class PerformerStageNode: ObjectNode<Object>
             sourceCamera = nil
             pendingCamera = url.map { url in PerformerAssetLoad { try await StageSourceCamera(url: url) } }
         }
-        if let ready = pendingCamera?.poll()
+        if let ready = pendingCamera?.poll(forExport: executionInfo.isExporting)
         {
             pendingCamera = nil
             guard configuration.withLock({ $0.revision == request.revision }) else { return }
@@ -320,7 +320,7 @@ public final class PerformerStageNode: ObjectNode<Object>
         let defaultPort: NodePort<PortValue> = port(named: "inputDefaultCharacter")
         let assignments = request.assignments
         let inputs = assignments.map(\.character) + (useDefault ? [defaultPort] : [])
-        let loadError = updateCharacters(inputs)
+        let loadError = updateCharacters(inputs, forExport: executionInfo.isExporting)
         let defaultModel = characters[defaultPort.id]?.renderable
         var castError: Error?
         defer { updateBoundingBox() }
@@ -380,7 +380,7 @@ public final class PerformerStageNode: ObjectNode<Object>
         }
     }
 
-    private func updateCharacters(_ inputs: [NodePort<PortValue>]) -> Error?
+    private func updateCharacters(_ inputs: [NodePort<PortValue>], forExport: Bool) -> Error?
     {
         let ids = Set(inputs.map(\.id))
         for id in characters.keys where !ids.contains(id)
@@ -398,7 +398,7 @@ public final class PerformerStageNode: ObjectNode<Object>
             characters[port.id] = character
             do
             {
-                if try character.update(value: port.value, directory: directory, parent: captureSpace, context: context)
+                if try character.update(value: port.value, directory: directory, parent: captureSpace, context: context, forExport: forExport)
                 {
                     lastSelection = nil
                 }

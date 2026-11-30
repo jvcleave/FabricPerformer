@@ -2073,7 +2073,7 @@
                     "value" : [
                       1,
                       1,
-                      4
+                      1
                     ]
                   },
                   "type" : "float3"
@@ -2554,7 +2554,7 @@
                     "controlType" : "slider",
                     "min" : 0,
                     "max" : 10,
-                    "value" : 1.8909969
+                    "value" : 1.25
                   },
                   "type" : "float"
                 },

@@ -26,6 +26,19 @@ public final class MocapDataNode: Node
     private var archive: MotionRecording?
     private var lastFrameIndex: Int?
 
+    // Settings can scrub the immutable recording independently of graph playback.
+    private let previewArchive = OSAllocatedUnfairLock(initialState: Optional<(SourceRequest, MocapArchiveReader)>.none)
+
+    func castRecording() -> CastRecording?
+    {
+        let request = sourceRequest.withLock { $0 }
+        let settings = request.settings.resolvingArchive(relativeTo: graph?.fileReferenceBaseURL)
+        guard let url = settings.motionArchiveURL else { return nil }
+        let resolved = SourceRequest(settings: settings, revision: request.revision)
+        let reader = previewArchive.withLock { $0?.0 == resolved ? $0?.1 : nil }
+        return CastRecording(url: url, revision: request.revision, reader: reader)
+    }
+
     private var outputMocapFrame: NodePort<MocapFramePayload.Values> { port(named: "outputMocapFrame") }
     private var outputSourceSize: NodePort<SIMD2<Float>> { port(named: "outputSourceSize") }
 
@@ -154,6 +167,7 @@ public final class MocapDataNode: Node
                     let loadedArchive = try MotionRecording(url: url)
                     guard sourceRequest.withLock({ $0.revision == request.revision }) else { return }
                     archive = loadedArchive
+                    if case let .archive(reader) = loadedArchive { previewArchive.withLock { $0 = (request, reader) } }
                     outputSourceSize.send(loadedArchive.sourceSize)
                 }
             }
@@ -176,6 +190,7 @@ public final class MocapDataNode: Node
 
     private func clearArchive()
     {
+        previewArchive.withLock { $0 = nil }
         archive = nil
         lastFrameIndex = nil
         outputMocapFrame.send(nil)

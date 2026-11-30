@@ -67,7 +67,7 @@ When a compact frame has a matched recorded face, `faceSample` contains the zero
 | Port | Direction | Fabric type | Default or requirement | Description |
 | --- | --- | --- | --- | --- |
 | `Character N` | Input | `Virtual` | One assignment initially | USDZ reference or inspector output for performer N. Add another pair in Stage Settings. |
-| `Track ID N` | Input | `String` | Empty | Decimal CoMotion track ID for performer N. Blank leaves the assignment unused. |
+| `Track ID N` | Input | `String` | Empty | Select a dancer in Stage Settings with **Pick from Preview**, enter a decimal CoMotion track ID, or connect a controller. Blank leaves the assignment unused. |
 | `Unassigned Tracks` | Input | `String` | `Ignore` | Choose `Ignore` or `Use Default Character` for detections outside the named cast. |
 | `Default Character` | Input | `Virtual` | Optional | Model for remaining tracks, untracked captures and BVH when `Use Default Character` is selected. |
 | `Motion Frame` | Input | `Dictionary of Array of Float` | Connect Motion Data | Supplies the detections and poses for the cast. |

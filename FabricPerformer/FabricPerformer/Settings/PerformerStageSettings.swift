@@ -31,6 +31,11 @@ struct PerformerStageSettings: NodeSettings
 
 struct PerformerStageSettingsView: View
 {
+    let castRows: @MainActor () -> [CastAssignmentRow]
+    let castRecording: @MainActor () -> CastRecording?
+    let liveFrame: () -> MocapFramePayload?
+    let setTrack: @MainActor (String, UUID) -> Void
+    @State private var picking: UUID?
     @State var performerCount: Int
     let setPerformerCount: (Int) -> Void
     @State var cameraURL: URL?
@@ -41,11 +46,37 @@ struct PerformerStageSettingsView: View
 
     var body: some View
     {
+        if let picking
+        {
+            StageCastPicker(assignment: picking, rows: castRows, recording: castRecording,
+                            liveFrame: liveFrame, assign: setTrack, done: { self.picking = nil })
+        }
+        else { settingsForm }
+    }
+
+    private var settingsForm: some View
+    {
         Form
         {
             Section("Cast")
             {
-                Text("Performers: \(performerCount)")
+                ForEach(castRows()) { row in
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text(row.name)
+                            if !row.driven {
+                                Text(row.track.isEmpty ? "Unassigned" : "Track \(row.track)")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                        Spacer()
+                        if row.driven { Text("Wired Track ID").foregroundStyle(.secondary) }
+                        else {
+                            Button("Pick from Preview") { picking = row.id }
+                                .accessibilityLabel("Pick from Preview for \(row.name)")
+                        }
+                    }
+                }
                 Button("Add Performer") {
                     performerCount += 1
                     setPerformerCount(performerCount)

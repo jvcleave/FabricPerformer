@@ -41,9 +41,11 @@ Performer accepts mapped MessCharacterCreator Human USDZs, including exports con
 
 One **Performer Stage** places the cast in a shared capture space. Connect **Motion Data → Motion Frame** once and choose the source camera once for the whole stage.
 
-1. Connect a Performer's **Character** output to **Character 1** and enter the dancer's decimal **Track ID 1**. Turn off **Visible** on the source Performer so only the stage draws the model. Track IDs come from the recording's matching `tracks.bin`.
-2. In Stage **Settings**, choose **Add Performer** for another character and track ID. Each ID can be wired or published for live reassignment. A blank ID leaves that assignment unused. If two assignments specify the same ID, the first claims it.
+1. Connect a Performer's **Character** output to **Character 1**. Turn off **Visible** on the source Performer so only the stage draws the model.
+2. Open **Performer Stage → Settings → Cast**. Beside the character, choose **Pick from Preview** and click the dancer’s pose. The picker shows the whole recorded cast, including people the Stage currently ignores. Scrub the preview to a moment where the dancer is easy to recognize. The graph keeps its playback time. Choose **Add Performer** to cast another character.
 3. Leave **Unassigned Tracks** on **Ignore** for just the named cast. Choose **Use Default Character** and connect **Default Character** to dress the remaining people. For a recording without track IDs, or a BVH take, use the default character alone.
+
+The picker follows persistent tracks from the recording’s matching `tracks.bin`. It stores the choice in the existing **Track ID** inlet, which you can still publish or drive from the graph. **Visible performers** lists overlapping poses. **Clear Assignment** releases a dancer for another character. The preview has its own timeline when **Motion Data** feeds the Stage directly or through **Face Controls**. Other tracked frame sources follow the graph’s current frame. A recording without persistent tracks can use **Default Character**.
 
 **Confidence** filters CoMotion detections. **Maximum Bodies** applies across the stage, giving assigned dancers priority over extras. To change a dancer’s model during playback, route character outputs through a Fabric **Switch** set to **Virtual**, then connect its output to the dancer's character inlet. Connect it to **Default Character** to switch the whole unassigned group.
 

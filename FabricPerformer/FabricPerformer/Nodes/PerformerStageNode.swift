@@ -45,6 +45,7 @@ public final class PerformerStageNode: ObjectNode<Object>
     private var characters: [UUID: StageCharacter] = [:]
     private var lastTracks: [String] = []
     private var usedDefault = false
+    private let previewFrame = OSAllocatedUnfairLock(initialState: Optional<MocapFramePayload>.none)
     private var motionFrame: MocapFramePayload?
     private var didReadMotionFrame = false
     private var lastSelection: MocapFrameSelection?
@@ -109,16 +110,60 @@ public final class PerformerStageNode: ObjectNode<Object>
         let castPorts: [Fabric.Port] = assignments.flatMap { [$0.character, $0.track] }
         let ids = Set(castPorts.map(\.id))
         reorderPorts(castPorts + ports.filter { !ids.contains($0.id) })
-        configuration.withLock {
-            if $0.value.sourceCameraUSDZ != saved.sourceCameraUSDZ { $0.revision &+= 1 }
-            $0.value = saved
-            $0.assignments = assignments
+        configuration.withLock { [saved, assignments] state in
+            if state.value.sourceCameraUSDZ != saved.sourceCameraUSDZ { state.revision &+= 1 }
+            state.value = saved
+            state.assignments = assignments
         }
         markDirty()
     }
 
     public override func providesSettingsView() -> Bool { true }
-    public override var settingsSize: SettingsViewSize { .Medium }
+    public override var settingsSize: SettingsViewSize { .Custom(size: CGSize(width: 560, height: 470)) }
+
+    @MainActor private func castRows() -> [CastAssignmentRow]
+    {
+        configuration.withLock { $0.assignments }.enumerated().map { index, assignment in
+            var source = assignment.character.connectedOutlets.first?.node
+            var visited = Set<UUID>()
+            while let inspector = source as? CharacterInspectorNode, visited.insert(inspector.id).inserted
+            {
+                source = inspector.inputCharacter.connectedOutlets.first?.node
+            }
+            let character = (source as? PerformerNode)?.settings as? CharacterModelSettings
+            let assetName = character.map { $0.characterModelURL?.deletingPathExtension().lastPathComponent ?? "Default Human" }
+            let label = source?.subtitle ?? assetName ?? source?.title ?? "Character \(index + 1)"
+            return CastAssignmentRow(id: assignment.track.id, name: label, track: assignment.track.value ?? "",
+                                     driven: !assignment.track.connectedOutlets.isEmpty)
+        }
+    }
+
+    @MainActor private func castRecording() -> CastRecording?
+    {
+        let motion: NodePort<MocapFramePayload.Values> = port(named: "inputMocapFrame")
+        var source = motion.connectedOutlets.first?.node
+        var visited = Set<UUID>()
+        while let controls = source as? FaceControlsNode, visited.insert(controls.id).inserted
+        {
+            let input: NodePort<MocapFramePayload.Values> = controls.port(named: "inputMotionFrame")
+            source = input.connectedOutlets.first?.node
+        }
+        return (source as? MocapDataNode)?.castRecording()
+    }
+
+    @MainActor private func setCastTrack(_ track: String, for id: UUID)
+    {
+        let assignments = configuration.withLock { $0.assignments }
+        guard let slot = assignments.first(where: { $0.track.id == id }), slot.track.connectedOutlets.isEmpty,
+              let parameter = slot.track.parameter as? StringParameter, parameter.value != track else { return }
+        let previous = parameter.value
+        graph?.undoManager?.registerUndo(withTarget: self) { stage in
+            stage.setCastTrack(previous, for: id)
+        }
+        graph?.undoManager?.setActionName("Assign Performer")
+        parameter.value = track
+        markDirty()
+    }
 
     public override func settingsView() -> AnyView
     {
@@ -126,6 +171,10 @@ public final class PerformerStageNode: ObjectNode<Object>
             let directory = graph?.fileReferenceBaseURL
             let saved = configuration.withLock { $0.value }
             return AnyView(PerformerStageSettingsView(
+                castRows: { [weak self] in self?.castRows() ?? [] },
+                castRecording: { [weak self] in self?.castRecording() },
+                liveFrame: { [weak self] in self?.previewFrame.withLock { $0 } },
+                setTrack: { [weak self] track, id in self?.setCastTrack(track, for: id) },
                 performerCount: saved.performerCount,
                 setPerformerCount: { [weak self] count in
                     guard let self else { return }
@@ -212,6 +261,7 @@ public final class PerformerStageNode: ObjectNode<Object>
         characters.removeAll()
         lastTracks.removeAll()
         usedDefault = false
+        previewFrame.withLock { $0 = nil }
         motionFrame = nil
         didReadMotionFrame = false
         lastSelection = nil
@@ -414,6 +464,7 @@ public final class PerformerStageNode: ObjectNode<Object>
         let input: NodePort<MocapFramePayload.Values> = port(named: "inputMocapFrame")
         guard !didReadMotionFrame || input.valueDidChange else { return }
         didReadMotionFrame = true
+        defer { previewFrame.withLock { $0 = motionFrame } }
         motionFrame = nil
         lastSelection = nil
         if let values = input.value, !values.isEmpty

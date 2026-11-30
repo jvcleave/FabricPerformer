@@ -2,8 +2,6 @@
 
 Play MessCharacterCreator recordings on mapped USDZ characters in Fabric Editor. Use the bundled Default Human, select your own model, or cast different characters on individual dancers.
 
-Fabric Performer uses its own plug-in ID, `com.jvclabs.FabricPerformer`. Scenes authored with Body Mesh Provider and full v2 recordings can be opened with the [retired plug-in](https://github.com/jvcleave/FabricBodyMeshProvider/tree/performer-split).
-
 ## Play the first example
 
 1. In Fabric Editor with the plug-in installed, open [Character-sample.fabric](FabricScenes/Character-sample.fabric) and play the graph. The bundled **Default Human** follows the included 25-second Coup Aerobic capture. The model, recording, light, and camera are included.
@@ -124,7 +122,7 @@ xcodebuild \
   build
 ```
 
-The standalone build installs an ad-hoc signed bundle at `~/Library/Application Support/Fabric/Plugins/FabricPerformer.fabricplugin`. Build Fabric Editor in the same configuration and restart it to discover the plug-in.
+The standalone build installs an ad-hoc signed bundle at `~/Library/Application Support/Fabric/Plugins/FabricPerformer.fabricplugin`. The bundle identifier is `com.jvclabs.FabricPerformer`. Build Fabric Editor in the same configuration and restart it to discover the plug-in.
 
 ### Tests
 

@@ -188,6 +188,8 @@ Frames the stage using the recorded CoMotion camera or the bounds of a BVH take.
 | [Character Switching](FabricScenes/Character%20Switching/Character%20Switching.fabric) | Switch between Otis and Estella2 on the same recording. In **Published**, **Camera View** selects a following or fixed camera. |
 | [Character Inspector](FabricScenes/Character%20Inspector.fabric) | Set **Character Index** to `1` for the inspected Estella2 model. Toggle **Gun Visible** or change **Body Color**. Select `0` for the authored model. |
 
+![Character Switching in Fabric Editor with Otis and Estella2 connected to Character Switch, Estella2 on stage, and Frames per Character set to 30](Documentation/Screenshots/character-switching.png)
+
 #### Otis Region Map sample
 
 [Otis Region Map](FabricScenes/Otis%20Region%20Map.fabric) assigns a different material to each of Otis’s 22 body regions. Open **Region Map** to see the named materials wired to the inspector. **Color Cycle (seconds)** controls the palette and **Full Turn (seconds)** controls the rotation.

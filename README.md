@@ -237,6 +237,9 @@ USD imports can carry a source camera that replicates the camera that captured t
 
 Since internal tracking ids may change over time you can use the picker to assign performers to ids over time.
 
+<img width="813" height="548" alt="Untitled 3" src="https://github.com/user-attachments/assets/8c10d2f3-b3e2-492b-9b24-ae651d3295c6" />
+
+
 | Port                | Direction | Fabric type                    | Default or requirement                | Description                                                                                                                                                                                                         |
 | ------------------- | --------- | ------------------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Performer N`       | Input     | `Virtual`                      | One assignment initially              | USDZ reference or inspector output for performer N. Add another pair in Stage Settings.                                                                                                                             |

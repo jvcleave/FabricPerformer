@@ -6,8 +6,6 @@ Play MessCharacterCreator exports in Fabric
 
 The [FabricScenes](FabricScenes) folder includes 
 
-
-
 #### Performer sample
 
 Play the included motion capture recording on Default Human
@@ -47,8 +45,6 @@ You can tweak **Jaw Strength** and **Blink Strength**
 
 ![Face Capture Strength in Fabric Editor with Default Human and the published Jaw Strength and Blink Strength sliders](Documentation/Screenshots/face-capture-strength.png)
 
-
-
 #### BLACKPINK Tracked Duet sample
 
 Demos Motion capture processed with the Tracking Enabled option.
@@ -56,8 +52,6 @@ Demos Motion capture processed with the Tracking Enabled option.
 Tracking enables you to follow and map performers through a capture. 
 
 ![Fabric Editor showing the Duet Stage graph over winged Rebecca and teal Otis, with both published track IDs visible](Documentation/Screenshots/blackpink-tracked-duet.png)
-
-
 
 #### Otis BVH Playback sample
 
@@ -75,8 +69,6 @@ Demos a large mocap capture starting with 4 people into a large group. The demo 
 
 Keep a scene and its asset folders together when moving them. With **Store Absolute Path** off, the plug-in saves relative references to assets inside the scene directory. Assets elsewhere use absolute paths. Enable **Store Absolute Path** to keep pointing to a fixed location when you move the scene.
 
-
-
 For installation, see [Build and install](#build-and-install). For inlet types, defaults, ranges, and output values, see the [node port reference](#node-port-reference).
 
 ## Node summary
@@ -90,7 +82,7 @@ For installation, see [Build and install](#build-and-install). For inlet types, 
 | [Performer Stage](#performer-stage)               | Poses performers in a shared capture space and assigns models to individual recorded tracks.                        |
 | [Performer Stage Camera](#performer-stage-camera) | Recreates the capture view or frames a BVH take with a fixed or following shot.                                     |
 
-## Use your own recording
+
 
 ### Motion Data
 
@@ -233,12 +225,9 @@ Use to show/hide parts and re-map materials. Exposes visibility and material inp
 
 USD imports can carry a source camera that replicates the camera that captured the footage. The Performer stage is basically a container for the captured scene and allows you to move it like a transformable object. You can assign a default character or choose to ignore them. You can filter by confidence that it was a character as well as limit the number of bodies you want to show.
 
-
-
 Since internal tracking ids may change over time you can use the picker to assign performers to ids over time.
 
 <img width="813" height="548" alt="Untitled 3" src="https://github.com/user-attachments/assets/8c10d2f3-b3e2-492b-9b24-ae651d3295c6" />
-
 
 | Port                | Direction | Fabric type                    | Default or requirement                | Description                                                                                                                                                                                                         |
 | ------------------- | --------- | ------------------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -275,7 +264,7 @@ Frames the stage using the source camera or the bounds of a BVH take.
 | `Visible`          | Input     | `Bool`                | `true`                 | Sets the camera object's visibility flag. Fabric selects the active camera by scene order.                                                                                    |
 | `Render Order`     | Input     | `Int`                 | `0`                    | Inherited Fabric input, reserved on this node.                                                                                                                                |
 
-## Why `MessUSDZImportKit`?
+## wtf why `MessUSDZImportKit`?
 
 Apple’s Model I/O can import a USDZ skeleton and expose its joint paths, bind transforms, and rest transforms. Its public skeleton API lacks access to the USD `customData` dictionary where MessCharacterCreator stores the mapping from mocap data to those joints. `MessUSDZImportKit` uses Model I/O for geometry and OpenUSD to read that authored mapping directly. [Apple’s skeleton API](https://developer.apple.com/documentation/modelio/mdlskeleton) · [OpenUSD custom data](https://openusd.org/release/api/class_usd_object.html)
 
@@ -286,8 +275,6 @@ Performer Inspector uses the mesh, material, and region names from the USDZ, alo
 ## Build and install
 
 The plug-in targets Apple silicon and macOS 15.6 or newer. Building requires Xcode with a Swift 6.2 or newer toolchain and read access to [MessUSDZImportKit](https://github.com/jvcleave/MessUSDZImportKIt) and [MocapData](https://github.com/jvcleave/MocapData). 
-
-
 
 For live playback, build the plug-in against the same Fabric revision as your Editor. Keep the `Fabric/` and `FabricPerformer/` checkouts beside each other, or pass the path to your Fabric checkout as `FABRIC_SOURCE_ROOT` to `xcodebuild`. Run this command from the plug-in repository root.
 

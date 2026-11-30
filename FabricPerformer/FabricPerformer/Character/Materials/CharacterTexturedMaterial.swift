@@ -33,7 +33,7 @@ final class CharacterTexturedMaterial: StandardMaterial
                   surface.geometry.textureCoordinates != nil,
                   albedo.uvSet == "st",
                   let image = images[albedo.archivePath]
-            else { throw CharacterModelError.surface(surface.sourcePath, "Missing character albedo or UVs") }
+            else { throw CharacterModelError.surface(surface.sourcePath, "Missing performer albedo or UVs") }
 
             if let opacity
             {
@@ -47,7 +47,7 @@ final class CharacterTexturedMaterial: StandardMaterial
 
             let bundle = Bundle(for: FabricPerformerPlugin.self)
             guard let shader = bundle.url(forResource: "CharacterTextured.metal", withExtension: "txt")
-            else { throw CharacterModelError.resources("Character textured shader is missing.") }
+            else { throw CharacterModelError.resources("Performer textured shader is missing.") }
 
             let isSRGB = albedo.colorSpace == "sRGB" || (albedo.colorSpace == "auto" && image.colorSpace == .sRGB)
             let descriptor = MTLTextureDescriptor.texture2DDescriptor(
@@ -65,7 +65,7 @@ final class CharacterTexturedMaterial: StandardMaterial
             samplerDescriptor.tAddressMode = try CharacterTexturedMaterial.addressMode(albedo.wrapT, surface: surface.sourcePath)
             guard let texture = device.makeTexture(descriptor: descriptor),
                   let sampler = device.makeSamplerState(descriptor: samplerDescriptor)
-            else { throw CharacterModelError.resources("Could not allocate a character surface texture and sampler.") }
+            else { throw CharacterModelError.resources("Could not allocate a performer surface texture and sampler.") }
 
             image.rgba8Data.withUnsafeBytes { bytes in
                 if let baseAddress = bytes.baseAddress
@@ -105,12 +105,12 @@ final class CharacterTexturedMaterial: StandardMaterial
 
     required init(context: Context)
     {
-        fatalError("A character textured material requires a validated surface.")
+        fatalError("A performer textured material requires a validated surface.")
     }
 
     required init(from decoder: Decoder) throws
     {
-        throw CharacterModelError.resources("Character materials are rebuilt from the model file.")
+        throw CharacterModelError.resources("Performer materials are rebuilt from the model file.")
     }
 
     override func createShader() -> Shader
@@ -153,10 +153,10 @@ private final class CharacterCutoutShader: StandardShader
         guard let library = try ShaderLibraryCache.getLibrary(configuration: configuration.getLibraryConfiguration(), device: device),
               let vertex = library.makeFunction(name: shadowFunctionName),
               let fragment = library.makeFunction(name: "characterTexturedShadowFragment")
-        else { throw CharacterModelError.resources("Character cutout shadow shader is missing.") }
+        else { throw CharacterModelError.resources("Performer cutout shadow shader is missing.") }
 
         let descriptor = MTLRenderPipelineDescriptor()
-        descriptor.label = "Character Cutout Shadow"
+        descriptor.label = "Performer Cutout Shadow"
         // All imported character surfaces use the same position, normal and UV layout.
         descriptor.vertexDescriptor = vertexDescriptor
         descriptor.vertexFunction = vertex

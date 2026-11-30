@@ -7,11 +7,11 @@ import os
 
 public final class CharacterInspectorNode: Node
 {
-    public override class var name: String { "Character Inspector" }
+    public override class var name: String { "Performer Inspector" }
     public override class var nodeType: Node.NodeType { .Utility }
     // Inspect a connected source while authoring a branch with no view yet.
     public override class var nodeExecutionMode: Node.ExecutionMode { .Consumer }
-    public override class var nodeDescription: String { "Expose visibility and material inputs for a mapped USDZ character." }
+    public override class var nodeDescription: String { "Expose visibility and material inputs for a mapped USDZ model." }
 
     private struct Control
     {
@@ -58,8 +58,8 @@ public final class CharacterInspectorNode: Node
     public override class func registerPorts(context: Context) -> [(name: String, port: Fabric.Port)]
     {
         super.registerPorts(context: context) + [
-            ("inputCharacter", NodePort<PortValue>(name: "Character", kind: .Inlet, description: "Character asset or inspector output")),
-            ("outputCharacter", NodePort<PortValue>(name: "Character", kind: .Outlet, description: "Character with its visibility and material overrides")),
+            ("inputCharacter", NodePort<PortValue>(name: "Performer", kind: .Inlet, description: "Model reference or inspector output")),
+            ("outputCharacter", NodePort<PortValue>(name: "Performer", kind: .Outlet, description: "Performer with its visibility and material overrides")),
         ]
     }
 

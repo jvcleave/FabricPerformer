@@ -684,9 +684,9 @@
               "isParameterPort" : false,
               "type" : "String",
               "base" : {
-                "name" : "Character",
+                "name" : "Performer",
                 "published" : false,
-                "portDescription" : "Model reference for Character Inspector or Performer Stage",
+                "portDescription" : "Model reference for Performer Inspector or Performer Stage",
                 "kind" : "Outlet",
                 "id" : "331C744D-AB31-4E46-8C7C-20E621BEA7F8"
               },
@@ -735,9 +735,9 @@
               "isParameterPort" : false,
               "type" : "Virtual",
               "base" : {
-                "name" : "Character",
+                "name" : "Performer",
                 "published" : false,
-                "portDescription" : "Character asset or inspector output",
+                "portDescription" : "Model reference or inspector output",
                 "kind" : "Inlet",
                 "id" : "D3D3DDD1-B62D-4C37-9BED-9647853C6597"
               },
@@ -765,9 +765,9 @@
               "isParameterPort" : false,
               "type" : "Virtual",
               "base" : {
-                "name" : "Character",
+                "name" : "Performer",
                 "published" : false,
-                "portDescription" : "Character with its visibility and material overrides",
+                "portDescription" : "Performer with its visibility and material overrides",
                 "kind" : "Outlet",
                 "id" : "1B623CC4-35B7-406D-96DD-21239061D31D"
               },
@@ -794,7 +794,7 @@
               "isParameterPort" : false,
               "type" : "Virtual",
               "base" : {
-                "name" : "Character 1",
+                "name" : "Performer 1",
                 "published" : false,
                 "kind" : "Inlet",
                 "id" : "24A31955-4798-4396-AA51-8E642DB5BC1F"
@@ -837,7 +837,7 @@
               "isParameterPort" : false,
               "type" : "Virtual",
               "base" : {
-                "name" : "Character 2",
+                "name" : "Performer 2",
                 "published" : false,
                 "kind" : "Inlet",
                 "id" : "72356AC5-A176-4C43-8042-68BC7736D6F0"
@@ -895,7 +895,7 @@
                     "controlType" : "dropdown",
                     "options" : [
                       "Ignore",
-                      "Use Default Character"
+                      "Use Default Performer"
                     ]
                   }
                 }
@@ -909,7 +909,7 @@
               "isParameterPort" : false,
               "isProxyPort" : false,
               "base" : {
-                "name" : "Default Character",
+                "name" : "Default Performer",
                 "kind" : "Inlet",
                 "id" : "7746A1B4-DD81-50A9-B90D-0ACA8763F781",
                 "published" : false
@@ -967,14 +967,14 @@
               "base" : {
                 "name" : "Draw Bounding Box",
                 "published" : false,
-                "portDescription" : "Draw the bounds of the visible posed character",
+                "portDescription" : "Draw the bounds of the visible posed performer",
                 "kind" : "Inlet",
                 "parameter" : {
                   "base" : {
                     "controlType" : "toggle",
                     "label" : "Draw Bounding Box",
                     "value" : false,
-                    "description" : "Draw the bounds of the visible posed character",
+                    "description" : "Draw the bounds of the visible posed performer",
                     "defaultValue" : false,
                     "id" : "7EFD9B07-10F4-4690-8322-37770B5EBEFB"
                   },
@@ -1730,9 +1730,9 @@
               "isParameterPort" : false,
               "type" : "String",
               "base" : {
-                "name" : "Character",
+                "name" : "Performer",
                 "published" : false,
-                "portDescription" : "Model reference for Character Inspector or Performer Stage",
+                "portDescription" : "Model reference for Performer Inspector or Performer Stage",
                 "kind" : "Outlet",
                 "id" : "BB5798C5-55FB-4F83-B524-34326DD63496"
               },
@@ -1786,9 +1786,9 @@
               "isParameterPort" : false,
               "type" : "Virtual",
               "base" : {
-                "name" : "Character",
+                "name" : "Performer",
                 "published" : false,
-                "portDescription" : "Character asset or inspector output",
+                "portDescription" : "Model reference or inspector output",
                 "kind" : "Inlet",
                 "id" : "4C056550-E838-4E28-9BCB-66624A6EA4BC"
               },
@@ -1842,9 +1842,9 @@
               "isParameterPort" : false,
               "type" : "Virtual",
               "base" : {
-                "name" : "Character",
+                "name" : "Performer",
                 "published" : false,
-                "portDescription" : "Character with its visibility and material overrides",
+                "portDescription" : "Performer with its visibility and material overrides",
                 "kind" : "Outlet",
                 "id" : "C3773210-D387-426D-B18E-5DEAA0ADD938"
               },
@@ -1872,7 +1872,7 @@
               "base" : {
                 "name" : "Framing",
                 "published" : false,
-                "portDescription" : "Frame the full BVH path or follow its character",
+                "portDescription" : "Frame the full BVH path or follow its performer",
                 "kind" : "Inlet",
                 "parameter" : {
                   "base" : {
@@ -1882,9 +1882,9 @@
                     "options" : [
                       "Auto",
                       "Frame All",
-                      "Follow Character"
+                      "Follow Performer"
                     ],
-                    "description" : "Frame the full BVH path or follow its character",
+                    "description" : "Frame the full BVH path or follow its performer",
                     "id" : "910F5308-DC84-4EEB-8D23-C2AC4C9825C5",
                     "value" : "Auto"
                   },

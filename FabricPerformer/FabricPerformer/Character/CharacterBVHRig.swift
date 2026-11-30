@@ -24,7 +24,7 @@ struct CharacterBVHRig
 
     init(layout: [CreatorBVHJoint], skeleton: USDZSkeleton, skinRadii: [Float]) throws
     {
-        let incompatible = CreatorBVHError("The BVH hierarchy does not match the selected character at /Human/Rig.")
+        let incompatible = CreatorBVHError("The BVH hierarchy does not match the selected performer at /Human/Rig.")
         let byName = Dictionary(grouping: layout.indices, by: { index in
             String(decoding: layout[index].name.utf8.map { byte -> UInt8 in
                 switch byte

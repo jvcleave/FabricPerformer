@@ -51,7 +51,7 @@ private struct CastRecordingView: View
     @State private var archive: MocapArchiveReader?
     @State private var loadError: String?
     @State private var scrubbed: Int?
-    private let noTracks = "This recording has no persistent tracks. Choose Use Default Character on the Stage to play it."
+    private let noTracks = "This recording has no persistent tracks. Choose Use Default Performer on the Stage to play it."
 
     private var liveOnly: Bool { source == nil }
 

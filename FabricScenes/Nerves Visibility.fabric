@@ -26,7 +26,7 @@
               "type": "String",
               "base": {
                 "portDescription": "File reference to a mapped Creator USDZ",
-                "name": "Character",
+                "name": "Performer",
                 "kind": "Outlet",
                 "id": "0974C2BE-9EA3-468F-A019-5DCFDC99EA50",
                 "published": false
@@ -79,8 +79,8 @@
               "isProxyPort": false,
               "type": "Virtual",
               "base": {
-                "portDescription": "Character asset or inspector output",
-                "name": "Character",
+                "portDescription": "Model reference or inspector output",
+                "name": "Performer",
                 "kind": "Inlet",
                 "id": "E1607916-5781-49BE-B6D5-7886CA489B45",
                 "published": false
@@ -408,8 +408,8 @@
               "isProxyPort": false,
               "type": "Virtual",
               "base": {
-                "portDescription": "Character with its visibility and material overrides",
-                "name": "Character",
+                "portDescription": "Performer with its visibility and material overrides",
+                "name": "Performer",
                 "kind": "Outlet",
                 "id": "E6458B55-1DE4-46FF-A9DB-CA13807AE508",
                 "published": false
@@ -632,12 +632,12 @@
                   "base": {
                     "id": "E8C9B6CE-A9A0-5853-8810-3BF9DF8F6E4E",
                     "label": "Unassigned Tracks",
-                    "value": "Use Default Character",
+                    "value": "Use Default Performer",
                     "defaultValue": "Ignore",
                     "controlType": "dropdown",
                     "options": [
                       "Ignore",
-                      "Use Default Character"
+                      "Use Default Performer"
                     ]
                   }
                 }
@@ -651,7 +651,7 @@
               "isProxyPort": false,
               "type": "Virtual",
               "base": {
-                "name": "Default Character",
+                "name": "Default Performer",
                 "kind": "Inlet",
                 "id": "230E7EC9-9D7A-48E9-B35B-7E03E8D23148",
                 "published": false
@@ -713,7 +713,7 @@
                   "base": {
                     "value": false,
                     "label": "Draw Bounding Box",
-                    "description": "Draw the bounds of the visible posed character",
+                    "description": "Draw the bounds of the visible posed performer",
                     "id": "E674BFAD-D1E6-4AC9-B016-B7C7D79B0612",
                     "defaultValue": false,
                     "controlType": "toggle"
@@ -722,7 +722,7 @@
                 "name": "Draw Bounding Box",
                 "kind": "Inlet",
                 "id": "E674BFAD-D1E6-4AC9-B016-B7C7D79B0612",
-                "portDescription": "Draw the bounds of the visible posed character",
+                "portDescription": "Draw the bounds of the visible posed performer",
                 "published": false
               }
             }
@@ -1670,7 +1670,7 @@
           115
         ]
       ],
-      "note": "**Nerves Visibility**\nUse Published to show the nerves or skeleton separately while the character moves."
+      "note": "**Nerves Visibility**\nUse Published to show the nerves or skeleton separately while the performer moves."
     }
   ],
   "connections": [

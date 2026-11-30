@@ -26,7 +26,8 @@ public final class PerformerStageNode: ObjectNode<Object>
         var assignments: [Assignment] = []
     }
 
-    private static let useDefault = "Use Default Character"
+    private static let useDefault = "Use Default Performer"
+    private static let previousUseDefault = "Use Default Character"
 
     private lazy var captureSpace = Object(context: context, label: "Performer Capture Space")
     private lazy var sceneObject: Object = {
@@ -70,6 +71,8 @@ public final class PerformerStageNode: ObjectNode<Object>
     {
         let saved = try PerformerStageSettings(from: decoder)
         try super.init(from: decoder)
+        let policy: ParameterPort<String> = port(named: "inputUnassignedTracks")
+        if policy.value == Self.previousUseDefault { policy.value = Self.useDefault }
         configure(saved)
     }
 
@@ -102,7 +105,7 @@ public final class PerformerStageNode: ObjectNode<Object>
         while assignments.count < saved.performerCount
         {
             let number = assignments.count + 1
-            let character = NodePort<PortValue>(name: "Character \(number)", kind: .Inlet, description: "Character for performer \(number)")
+            let character = NodePort<PortValue>(name: "Performer \(number)", kind: .Inlet, description: "Model for performer \(number)")
             let track = ParameterPort(parameter: StringParameter("Track ID \(number)", "", .inputfield, "Decimal CoMotion track ID"))
             addDynamicPort(character, name: "inputCharacter\(number)")
             addDynamicPort(track, name: "inputTrackID\(number)")
@@ -133,7 +136,7 @@ public final class PerformerStageNode: ObjectNode<Object>
             }
             let character = (source as? PerformerNode)?.settings as? CharacterModelSettings
             let assetName = character.map { $0.characterModelURL?.deletingPathExtension().lastPathComponent ?? "Default Human" }
-            let label = source?.subtitle ?? assetName ?? source?.title ?? "Character \(index + 1)"
+            let label = source?.subtitle ?? assetName ?? source?.title ?? "Performer \(index + 1)"
             return CastAssignmentRow(id: assignment.track.id, name: label, track: assignment.track.value ?? "",
                                      driven: !assignment.track.connectedOutlets.isEmpty)
         }
@@ -217,7 +220,7 @@ public final class PerformerStageNode: ObjectNode<Object>
             ),
             (
                 "inputDefaultCharacter",
-                NodePort<PortValue>(name: "Default Character", kind: .Inlet, description: "Character for unassigned tracks or a BVH take")
+                NodePort<PortValue>(name: "Default Performer", kind: .Inlet, description: "Performer for unassigned tracks or a BVH take")
             ),
             (
                 "inputMocapFrame",
@@ -234,7 +237,7 @@ public final class PerformerStageNode: ObjectNode<Object>
             (
                 "inputDrawBoundingBox",
                 ParameterPort(parameter: BoolParameter(
-                    "Draw Bounding Box", false, .toggle, "Draw the bounds of the visible posed character"
+                    "Draw Bounding Box", false, .toggle, "Draw the bounds of the visible posed performer"
                 ))
             ),
             (
@@ -316,7 +319,7 @@ public final class PerformerStageNode: ObjectNode<Object>
         let lens: NodePort<[String: Float]> = port(named: "outputCameraLens")
         let cameraTransform: NodePort<simd_float4x4> = port(named: "outputCameraTransform")
         let policy: ParameterPort<String> = port(named: "inputUnassignedTracks")
-        let useDefault = policy.value == Self.useDefault
+        let useDefault = policy.value == Self.useDefault || policy.value == Self.previousUseDefault
         let defaultPort: NodePort<PortValue> = port(named: "inputDefaultCharacter")
         let assignments = request.assignments
         let inputs = assignments.map(\.character) + (useDefault ? [defaultPort] : [])

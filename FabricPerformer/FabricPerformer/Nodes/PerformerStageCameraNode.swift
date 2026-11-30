@@ -16,6 +16,8 @@ public final class PerformerStageCameraNode: ObjectNode<PerspectiveCamera>
     public static let defaultSourceSize = SIMD2<Float>(1920, 1080)
     public static let defaultOrientation = SIMD4<Float>(0, 0, 0, 1)
 
+    private static let followPerformer = "Follow Performer"
+    private static let previousFollowPerformer = "Follow Character"
     private static let nearPlane: Float = 0.01
     private static let farPlane: Float = 500
 
@@ -31,6 +33,18 @@ public final class PerformerStageCameraNode: ObjectNode<PerspectiveCamera>
     private var followsView = false
     private var authoredLens: (fieldOfView: Float, aspect: Float, near: Float, far: Float)?
 
+    public required init(context: Context)
+    {
+        super.init(context: context)
+    }
+
+    public required init(from decoder: Decoder) throws
+    {
+        try super.init(from: decoder)
+        let framing: ParameterPort<String> = port(named: "inputFraming")
+        if framing.value == Self.previousFollowPerformer { framing.value = Self.followPerformer }
+    }
+
     public override class func registerPorts(context: Context) -> [(name: String, port: Fabric.Port)]
     {
         let objectPorts = super.registerPorts(context: context).filter
@@ -41,8 +55,8 @@ public final class PerformerStageCameraNode: ObjectNode<PerspectiveCamera>
         return [
             (
                 "inputFraming",
-                ParameterPort(parameter: StringParameter("Framing", "Auto", ["Auto", "Frame All", "Follow Character"], .dropdown,
-                                                         "Frame the full BVH path or follow its character"))
+                ParameterPort(parameter: StringParameter("Framing", "Auto", ["Auto", "Frame All", followPerformer], .dropdown,
+                                                         "Frame the full BVH path or follow its performer"))
             ),
             (
                 "inputCameraLens",
@@ -174,7 +188,8 @@ public final class PerformerStageCameraNode: ObjectNode<PerspectiveCamera>
         if let motionFraming
         {
             let mode: ParameterPort<String> = port(named: "inputFraming")
-            motionFraming.apply(to: camera, aspect: viewportAspectRatio, follow: mode.value == "Follow Character")
+            let follow = mode.value == Self.followPerformer || mode.value == Self.previousFollowPerformer
+            motionFraming.apply(to: camera, aspect: viewportAspectRatio, follow: follow)
             return
         }
         guard let lens = authoredLens else

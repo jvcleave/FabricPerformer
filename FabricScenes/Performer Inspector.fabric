@@ -531,8 +531,8 @@
                 "id" : "00E0C354-5CAE-4000-BF2C-F7CAAECD719D",
                 "published" : false,
                 "kind" : "Outlet",
-                "portDescription" : "Model reference for Character Inspector or Performer Stage",
-                "name" : "Character"
+                "portDescription" : "Model reference for Performer Inspector or Performer Stage",
+                "name" : "Performer"
               },
               "isProxyPort" : false,
               "type" : "String"
@@ -1095,8 +1095,8 @@
                 "id" : "498A0B34-0E17-40F3-95AE-B59325DBEA99",
                 "published" : false,
                 "kind" : "Inlet",
-                "portDescription" : "Character asset or inspector output",
-                "name" : "Character"
+                "portDescription" : "Model reference or inspector output",
+                "name" : "Performer"
               },
               "isProxyPort" : false,
               "type" : "Virtual"
@@ -1230,8 +1230,8 @@
                 "id" : "4529656B-788D-48B6-BF9B-C330F19FC425",
                 "published" : false,
                 "kind" : "Outlet",
-                "portDescription" : "Character with its visibility and material overrides",
-                "name" : "Character"
+                "portDescription" : "Performer with its visibility and material overrides",
+                "name" : "Performer"
               },
               "isProxyPort" : false,
               "type" : "Virtual"
@@ -1396,7 +1396,7 @@
     {
       "type" : "graphics.fabric.CoreNodes\/SwitchNode",
       "value" : {
-        "userName" : "Character Switch",
+        "userName" : "Performer Switch",
         "id" : "0DD645BC-CC9C-537E-A265-1DF0D845C29A",
         "nodeOffset" : [
           121,
@@ -1413,7 +1413,7 @@
                 "parameter" : {
                   "base" : {
                     "value" : 1,
-                    "label" : "Character Index",
+                    "label" : "Performer Index",
                     "defaultValue" : 0,
                     "controlType" : "inputfield",
                     "description" : "Selected route index",
@@ -1423,7 +1423,7 @@
                   },
                   "type" : "int"
                 },
-                "publishedName" : "Character Index",
+                "publishedName" : "Performer Index",
                 "published" : true,
                 "portDescription" : "Selected route index",
                 "name" : "Index",
@@ -1502,14 +1502,14 @@
                 "kind" : "Inlet",
                 "parameter" : {
                   "base" : {
-                    "value" : "Use Default Character",
+                    "value" : "Use Default Performer",
                     "label" : "Unassigned Tracks",
                     "defaultValue" : "Ignore",
                     "controlType" : "dropdown",
                     "description" : "Choose how to draw people without a track assignment",
                     "options" : [
                       "Ignore",
-                      "Use Default Character"
+                      "Use Default Performer"
                     ],
                     "id" : "B384A54E-3AA7-5C7D-80A2-C317798E6540"
                   },
@@ -1530,8 +1530,8 @@
                 "id" : "0E27054C-CF5A-5005-99F4-2AF5DDF8F1A2",
                 "published" : false,
                 "kind" : "Inlet",
-                "portDescription" : "Character for unassigned tracks or a BVH take",
-                "name" : "Default Character"
+                "portDescription" : "Performer for unassigned tracks or a BVH take",
+                "name" : "Default Performer"
               },
               "isProxyPort" : false,
               "type" : "Virtual"
@@ -1594,12 +1594,12 @@
                     "value" : false,
                     "id" : "4FC8809B-CB79-45BF-9E13-2A7C751C667B",
                     "controlType" : "toggle",
-                    "description" : "Draw the bounds of the visible posed character",
+                    "description" : "Draw the bounds of the visible posed performer",
                     "defaultValue" : false
                   },
                   "type" : "bool"
                 },
-                "portDescription" : "Draw the bounds of the visible posed character",
+                "portDescription" : "Draw the bounds of the visible posed performer",
                 "name" : "Draw Bounding Box"
               },
               "isProxyPort" : false,
@@ -1908,17 +1908,17 @@
                     "label" : "Framing",
                     "defaultValue" : "Auto",
                     "controlType" : "dropdown",
-                    "description" : "Frame the full BVH path or follow its character",
+                    "description" : "Frame the full BVH path or follow its performer",
                     "options" : [
                       "Auto",
                       "Frame All",
-                      "Follow Character"
+                      "Follow Performer"
                     ],
                     "id" : "ACBBF4CE-76A0-4225-AC9C-DBA714E801BF"
                   },
                   "type" : "string"
                 },
-                "portDescription" : "Frame the full BVH path or follow its character",
+                "portDescription" : "Frame the full BVH path or follow its performer",
                 "name" : "Framing"
               },
               "isProxyPort" : false,
@@ -2604,7 +2604,7 @@
           129
         ]
       ],
-      "note" : "**Character Index**\n0 uses the authored USDZ. 1 uses the inspector.\n\n**Gun Visible** and **Body Color** control the inspected branch."
+      "note" : "**Performer Index**\n0 uses the authored USDZ. 1 uses the inspector.\n\n**Gun Visible** and **Body Color** control the inspected branch."
     }
   ]
 }

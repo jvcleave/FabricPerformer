@@ -12,7 +12,7 @@ public final class PerformerNode: ObjectNode<Object>
     public override class var name: String { "Performer" }
     public override class var nodeType: Node.NodeType { .Object(objectType: .Loader) }
     public override class var nodeTimeMode: Node.TimeMode { .TimeBase }
-    public override class var nodeDescription: String { "Animate a rigged character with mocap and share its model with Character Inspector or Performer Stage." }
+    public override class var nodeDescription: String { "Animate a rigged model with mocap and share it with Performer Inspector or Performer Stage." }
 
     private struct SourceRequest: Sendable
     {
@@ -62,7 +62,7 @@ public final class PerformerNode: ObjectNode<Object>
         return MocapPlaybackPorts.inputs() + ports + MocapPlaybackPorts.outputs() + [
             (
                 "outputCharacter",
-                NodePort<String>(name: "Character", kind: .Outlet, description: "Model reference for Character Inspector or Performer Stage")
+                NodePort<String>(name: "Performer", kind: .Outlet, description: "Model reference for Performer Inspector or Performer Stage")
             ),
             (
                 "inputMocapFrame",
@@ -176,7 +176,7 @@ public final class PerformerNode: ObjectNode<Object>
         defer
         {
             undo?.endUndoGrouping()
-            undo?.setActionName("Add Character Inspector")
+            undo?.setActionName("Add Performer Inspector")
         }
         graph.addNode(inspector)
         guard graph.connect(output, to: inspector.inputCharacter) != nil else { return }

@@ -24,7 +24,7 @@ final class CharacterInspectorSettingsModel
     }
 
     private(set) var sections: [Section] = []
-    private(set) var status: String? = "Connect a character asset."
+    private(set) var status: String? = "Connect a Performer output or a mapped USDZ model."
     private(set) var hasNervesGroup = false
     var groupNerves: Bool { settings.groupNerves }
     private var settings = CharacterInspectorSettings(targets: [])
@@ -70,7 +70,7 @@ final class CharacterInspectorSettingsModel
             else
             {
                 loadTask = nil
-                status = "Connect a character asset."
+                status = "Connect a Performer output or a mapped USDZ model."
             }
         }
         rebuildRows()
@@ -163,7 +163,7 @@ struct CharacterInspectorSettingsView: View
                             {
                                 Text(section.kind == .regionMaterial ? row.target.label : row.target.portName)
                                 Text(row.target.regionID ?? row.target.path).font(.caption).foregroundStyle(.secondary)
-                                if row.isMissing { Text("Unavailable on this character").font(.caption).foregroundStyle(.secondary) }
+                                if row.isMissing { Text("Unavailable on this performer").font(.caption).foregroundStyle(.secondary) }
                             }
                         }
                         .toggleStyle(.checkbox)

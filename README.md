@@ -2,6 +2,80 @@
 
 Play MessCharacterCreator recordings on mapped USDZ models in Fabric Editor. Use the bundled Default Human, select your own model, or assign a different performer to each tracked person.
 
+## Example scenes
+
+The [FabricScenes](FabricScenes) folder includes all nine scene graphs, the shared Coup Aerobic recording, and the Otis and Estella2 models. The plug-in bundles Default Human.
+
+Some screenshots show the earlier “Character” labels.
+
+### Scenes with all assets included
+
+#### Performer sample
+
+Play Default Human against the included CoMotion archive, then select another performer.
+
+![Default Human playing the included CoMotion recording beside the Performer and Performer Stage Camera nodes in Fabric Editor](Documentation/Screenshots/performer-sample.png)
+
+#### Performer Switching sample
+
+Switch between Otis and Estella2 on the same recording. In **Published**, **Frames per Performer** sets the switching interval and **Camera View** selects a following or fixed camera.
+
+![Performer Switching in Fabric Editor with Estella2 on stage and the switch set to 30 frames](Documentation/Screenshots/performer-switching.png)
+
+#### Performer Inspector sample
+
+Set **Performer Index** to `1` for the inspected Estella2 model. Toggle **Gun Visible** or change **Body Color**. Select `0` for the authored model.
+
+![Performer Inspector in Fabric Editor showing Estella2 with the body hidden and the skeleton and nerves visible](Documentation/Screenshots/performer-inspector.png)
+
+#### Otis Region Map sample
+
+Otis Region Map assigns a different material to each of Otis’s 22 body regions. Open **Region Map** to see the named materials wired to the inspector. **Color Cycle (seconds)** controls the palette and **Full Turn (seconds)** controls the rotation.
+
+![Color-coded body regions on Otis in Fabric Editor, with the Region Map graph and published Color Cycle and Full Turn controls visible](Documentation/Screenshots/otis-region-map.png)
+
+#### Nerves Visibility sample
+
+Nerves Visibility exposes **Nerves Visible** and **Skeleton Visible** as separate published controls. It uses the included Estella2 model and Coup Aerobic recording.
+
+![Nerves Visibility in Fabric Editor with Estella2’s skeleton and nerves visible and both published toggles enabled](Documentation/Screenshots/nerves-visibility.png)
+
+### Scenes that require additional assets
+
+To reproduce these examples from a fresh clone, supply the files listed with each scene. BLACKPINK Tracked Duet and New Features both use the camera export `BLACKPINK - 'How You Like That' DANCE PERFORMANCE VIDEO 04 - Mocap Scene.usdz`.
+
+#### Face Capture Strength sample
+
+Face Capture Strength loops seconds **6–11** of a face capture on the bundled Default Human. In **Published**, try **Jaw Strength** at **1.5** and **Blink Strength** at **1**, or pause and move one slider. The stage uses the camera from the matching Mocap Scene USDZ.
+
+![Face Capture Strength in Fabric Editor with Default Human and the published Jaw Strength and Blink Strength sliders](Documentation/Screenshots/face-capture-strength.png)
+
+Place the pose and face exports as `copeland-mocap.bin` and `copeland-face-track.plist` alongside `Right Wing Watch - Kenneth Copeland healed viewers of the coronavirus through 02 - Mocap Scene.usdz` in `Face Capture Assets/` beside the graph. To try your own recording, choose it on Motion Data and select its matching source camera in Performer Stage Settings.
+
+#### BLACKPINK Tracked Duet sample
+
+BLACKPINK Tracked Duet loops 16 seconds starting 72 seconds into the recording. On one stage, teal Otis follows track **9** and winged Rebecca follows track **19**, even when the dancers change order in the pose data. Pause and change **Rebecca Track ID** to **14** in **Published** to see the same model take another dancer’s pose.
+
+![Fabric Editor showing the Duet Stage graph over winged Rebecca and teal Otis, with both published track IDs visible](Documentation/Screenshots/blackpink-tracked-duet.png)
+
+The scene uses the bundled Otis model. Place `blackpink-how-you-like-that-mocap.bin`, `blackpink-how-you-like-that-tracks.bin`, `Rebecca 01.usdz`, and the camera USDZ in `Tracked Duet Assets/`.
+
+#### Otis BVH Playback sample
+
+Otis BVH Playback shows the take’s root travel through a fixed orthographic camera. Place `Motion Clip Session 19.bvh` beside the graph to animate the included Otis model. **Full Turn (seconds)** starts at zero so you can see the facing direction from the take.
+
+![Otis mid-stride during BVH playback in Fabric Editor, with the published Full Turn setting at zero](Documentation/Screenshots/otis-bvh-playback.png)
+
+#### New Features sample
+
+New Features switches the whole group between Estella and the bundled Estella2 model every 600 rendered frames. Change **Frames per Performer** to adjust that interval or **Face Color** to recolor Estella’s faces. Place `blackpink-how-you-like-that-mocap.bin`, `Estella.usdz`, and the camera USDZ in `New Features Assets/`.
+
+![Fabric Editor showing the Performer Switch and Performer Stage graph over four dancers, with the published controls visible](Documentation/Screenshots/new-features.png)
+
+### Asset paths
+
+Keep a scene and its asset folders together when moving them. With **Store Absolute Path** off, the plug-in saves relative references to assets inside the scene directory. Assets elsewhere use absolute paths. Enable **Store Absolute Path** to keep pointing to a fixed location when you move the scene.
+
 ## Play the first example
 
 1. In Fabric Editor with the plug-in installed, open `Performer-sample.fabric` in `FabricScenes/` and play the graph. The bundled **Default Human** follows the included 25-second Coup Aerobic capture. The model, recording, light, and camera are included.
@@ -179,80 +253,6 @@ Frames the stage using the recorded CoMotion camera or the bounds of a BVH take.
 | `Position` | Input | `Vector 3` | `(0, 0, 0)` | Local camera position in world units. |
 | `Visible` | Input | `Bool` | `true` | Sets the camera object's visibility flag. Fabric selects the active camera by scene order. |
 | `Render Order` | Input | `Int` | `0` | Inherited Fabric input, reserved on this node. |
-
-## Example scenes
-
-The [FabricScenes](FabricScenes) folder includes all nine scene graphs, the shared Coup Aerobic recording, and the Otis and Estella2 models. The plug-in bundles Default Human.
-
-Some screenshots show the earlier “Character” labels.
-
-### Scenes with all assets included
-
-#### Performer sample
-
-Play Default Human against the included CoMotion archive, then select another performer.
-
-![Default Human playing the included CoMotion recording beside the Performer and Performer Stage Camera nodes in Fabric Editor](Documentation/Screenshots/performer-sample.png)
-
-#### Performer Switching sample
-
-Switch between Otis and Estella2 on the same recording. In **Published**, **Frames per Performer** sets the switching interval and **Camera View** selects a following or fixed camera.
-
-![Performer Switching in Fabric Editor with Estella2 on stage and the switch set to 30 frames](Documentation/Screenshots/performer-switching.png)
-
-#### Performer Inspector sample
-
-Set **Performer Index** to `1` for the inspected Estella2 model. Toggle **Gun Visible** or change **Body Color**. Select `0` for the authored model.
-
-![Performer Inspector in Fabric Editor showing Estella2 with the body hidden and the skeleton and nerves visible](Documentation/Screenshots/performer-inspector.png)
-
-#### Otis Region Map sample
-
-Otis Region Map assigns a different material to each of Otis’s 22 body regions. Open **Region Map** to see the named materials wired to the inspector. **Color Cycle (seconds)** controls the palette and **Full Turn (seconds)** controls the rotation.
-
-![Color-coded body regions on Otis in Fabric Editor, with the Region Map graph and published Color Cycle and Full Turn controls visible](Documentation/Screenshots/otis-region-map.png)
-
-#### Nerves Visibility sample
-
-Nerves Visibility exposes **Nerves Visible** and **Skeleton Visible** as separate published controls. It uses the included Estella2 model and Coup Aerobic recording.
-
-![Nerves Visibility in Fabric Editor with Estella2’s skeleton and nerves visible and both published toggles enabled](Documentation/Screenshots/nerves-visibility.png)
-
-### Scenes that require additional assets
-
-To reproduce these examples from a fresh clone, supply the files listed with each scene. BLACKPINK Tracked Duet and New Features both use the camera export `BLACKPINK - 'How You Like That' DANCE PERFORMANCE VIDEO 04 - Mocap Scene.usdz`.
-
-#### Face Capture Strength sample
-
-Face Capture Strength loops seconds **6–11** of a face capture on the bundled Default Human. In **Published**, try **Jaw Strength** at **1.5** and **Blink Strength** at **1**, or pause and move one slider. The stage uses the camera from the matching Mocap Scene USDZ.
-
-![Face Capture Strength in Fabric Editor with Default Human and the published Jaw Strength and Blink Strength sliders](Documentation/Screenshots/face-capture-strength.png)
-
-Place the pose and face exports as `copeland-mocap.bin` and `copeland-face-track.plist` alongside `Right Wing Watch - Kenneth Copeland healed viewers of the coronavirus through 02 - Mocap Scene.usdz` in `Face Capture Assets/` beside the graph. To try your own recording, choose it on Motion Data and select its matching source camera in Performer Stage Settings.
-
-#### BLACKPINK Tracked Duet sample
-
-BLACKPINK Tracked Duet loops 16 seconds starting 72 seconds into the recording. On one stage, teal Otis follows track **9** and winged Rebecca follows track **19**, even when the dancers change order in the pose data. Pause and change **Rebecca Track ID** to **14** in **Published** to see the same model take another dancer’s pose.
-
-![Fabric Editor showing the Duet Stage graph over winged Rebecca and teal Otis, with both published track IDs visible](Documentation/Screenshots/blackpink-tracked-duet.png)
-
-The scene uses the bundled Otis model. Place `blackpink-how-you-like-that-mocap.bin`, `blackpink-how-you-like-that-tracks.bin`, `Rebecca 01.usdz`, and the camera USDZ in `Tracked Duet Assets/`.
-
-#### Otis BVH Playback sample
-
-Otis BVH Playback shows the take’s root travel through a fixed orthographic camera. Place `Motion Clip Session 19.bvh` beside the graph to animate the included Otis model. **Full Turn (seconds)** starts at zero so you can see the facing direction from the take.
-
-![Otis mid-stride during BVH playback in Fabric Editor, with the published Full Turn setting at zero](Documentation/Screenshots/otis-bvh-playback.png)
-
-#### New Features sample
-
-New Features switches the whole group between Estella and the bundled Estella2 model every 600 rendered frames. Change **Frames per Performer** to adjust that interval or **Face Color** to recolor Estella’s faces. Place `blackpink-how-you-like-that-mocap.bin`, `Estella.usdz`, and the camera USDZ in `New Features Assets/`.
-
-![Fabric Editor showing the Performer Switch and Performer Stage graph over four dancers, with the published controls visible](Documentation/Screenshots/new-features.png)
-
-### Asset paths
-
-Keep a scene and its asset folders together when moving them. With **Store Absolute Path** off, the plug-in saves relative references to assets inside the scene directory. Assets elsewhere use absolute paths. Enable **Store Absolute Path** to keep pointing to a fixed location when you move the scene.
 
 ## Why `MessUSDZImportKit`?
 

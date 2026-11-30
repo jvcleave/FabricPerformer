@@ -23,6 +23,7 @@ public final class MocapDataNode: Node
     // The editor updates the request. The graph owns the loaded archive and frame.
     private let sourceRequest: OSAllocatedUnfairLock<SourceRequest>
     private var attemptedSource: SourceRequest?
+    private var pendingArchive: PerformerAssetLoad<MotionRecording>?
     private var archive: MotionRecording?
     private var lastFrameIndex: Int?
 
@@ -171,12 +172,17 @@ public final class MocapDataNode: Node
                 clearArchive()
                 if let url = request.settings.motionArchiveURL
                 {
-                    let loadedArchive = try MotionRecording(url: url)
-                    guard sourceRequest.withLock({ $0.revision == request.revision }) else { return }
-                    archive = loadedArchive
-                    if case let .archive(reader) = loadedArchive { previewArchive.withLock { $0 = (request, reader) } }
-                    outputSourceSize.send(loadedArchive.sourceSize)
+                    pendingArchive = PerformerAssetLoad { try MotionRecording(url: url) }
                 }
+            }
+            if let ready = pendingArchive?.poll(forExport: executionInfo.isExporting)
+            {
+                pendingArchive = nil
+                guard sourceRequest.withLock({ $0.revision == request.revision }) else { return }
+                let loaded = try ready.get()
+                archive = loaded
+                if case let .archive(reader) = loaded { previewArchive.withLock { $0 = (request, reader) } }
+                outputSourceSize.send(loaded.sourceSize)
             }
 
             guard let archive, let url = request.settings.motionArchiveURL else { return }
@@ -217,6 +223,7 @@ public final class MocapDataNode: Node
             $0.frame = nil
             $0.error = nil
         }
+        pendingArchive = nil
         archive = nil
         lastFrameIndex = nil
         outputMocapFrame.send(nil)

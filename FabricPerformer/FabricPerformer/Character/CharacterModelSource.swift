@@ -43,9 +43,9 @@ final class CharacterModelSource: Sendable
         }
     }
 
-    func load() throws -> CharacterModelImport
+    func load() async throws -> CharacterModelImport
     {
-        try PerformerResources.waitForSource { try await self.importTask.value }
+        try await importTask.value
     }
 
     func inspectorTargets() async throws -> [CharacterInspectorSettings.Target]

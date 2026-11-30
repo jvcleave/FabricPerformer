@@ -1,7 +1,6 @@
 import PerformerCore
 import Fabric
 import Foundation
-import os
 
 enum PerformerResourceError: LocalizedError
 {
@@ -36,9 +35,9 @@ enum PerformerResources
         return try await CharacterModelImport.load(url)
     }
 
-    static func defaultHumanModel() throws -> CharacterModelImport
+    static func defaultHumanModel() async throws -> CharacterModelImport
     {
-        try waitForSource { try await defaultHumanImport.value }
+        try await defaultHumanImport.value
     }
 
     static func resolveFileURL(_ url: URL?, relativeTo directory: URL?) -> URL?
@@ -71,37 +70,14 @@ enum PerformerResources
     static func motionArchive(_ url: URL, includeTracks: Bool = false, includeFace: Bool = false) throws -> MocapArchiveReader
     {
         guard url.isFileURL else { throw PerformerResourceError.invalidMotionArchiveURL }
-        return try waitForSource {
-            let fileURL = url.resolvingSymlinksInPath()
-            let properties = try fileURL.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey])
-            if properties.isDirectory == true
-            {
-                return try MocapArchiveReader(directoryURL: fileURL, includeTracks: includeTracks, includeFace: includeFace)
-            }
-            guard properties.isRegularFile == true, url.pathExtension.lowercased() == "bin"
-            else { throw PerformerResourceError.invalidMotionArchiveURL }
-            return try MocapArchiveReader(archiveURL: fileURL, includeTracks: includeTracks, includeFace: includeFace)
+        let fileURL = url.resolvingSymlinksInPath()
+        let properties = try fileURL.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey])
+        if properties.isDirectory == true
+        {
+            return try MocapArchiveReader(directoryURL: fileURL, includeTracks: includeTracks, includeFace: includeFace)
         }
-    }
-
-    static func waitForSource<Value: Sendable>(_ load: @escaping @Sendable () async throws -> Value) throws -> Value
-    {
-        let completed = DispatchSemaphore(value: 0)
-        let result = OSAllocatedUnfairLock<Result<Value, any Error>?>(initialState: nil)
-        // Fabric draws immediately after cold graph startup. Only a changed
-        // source waits for preparation. The worker never calls back into Fabric.
-        Task.detached(priority: .userInitiated) {
-            defer { completed.signal() }
-            do
-            {
-                let value = try await load()
-                result.withLock { $0 = .success(value) }
-            }
-            catch { result.withLock { $0 = .failure(error) } }
-        }
-        completed.wait()
-        guard let loaded = result.withLock({ $0 })
-        else { throw CharacterModelError.resources("The source worker did not return a result.") }
-        return try loaded.get()
+        guard properties.isRegularFile == true, url.pathExtension.lowercased() == "bin"
+        else { throw PerformerResourceError.invalidMotionArchiveURL }
+        return try MocapArchiveReader(archiveURL: fileURL, includeTracks: includeTracks, includeFace: includeFace)
     }
 }

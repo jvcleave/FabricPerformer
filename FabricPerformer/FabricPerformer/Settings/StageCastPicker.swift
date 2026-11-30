@@ -83,7 +83,7 @@ private struct CastRecordingView: View
                         reader = try PerformerResources.motionArchive(url, includeTracks: true)
                     }
                     let needsRig = reader == nil || reader?.tracks != nil
-                    let rig = needsRig ? try CastPreviewRig(model: PerformerResources.defaultHumanModel()) : nil
+                    let rig = needsRig ? try await CastPreviewRig(model: PerformerResources.defaultHumanModel()) : nil
                     return (rig, reader)
                 }.value
                 try Task.checkCancellation()

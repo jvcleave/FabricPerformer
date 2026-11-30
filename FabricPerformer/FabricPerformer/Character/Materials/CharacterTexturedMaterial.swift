@@ -16,62 +16,81 @@ final class CharacterTexturedMaterial: StandardMaterial
     override var lightingModel: LightingModel { isUnlit ? .unlit : .surface }
     override var supportedOutputs: RendererOutputs { isUnlit ? [.color] : super.supportedOutputs }
 
-    init(context: Context, surface: CharacterModelImport.Surface, images: [String: USDZImage]) throws
+    struct Resources: Sendable
     {
-        let material = surface.material
-        let opacity = material.maps["opacity"]
-        guard let albedo = material.maps["diffuseColor"],
-              surface.geometry.textureCoordinates != nil,
-              albedo.uvSet == "st",
-              let image = images[albedo.archivePath]
-        else { throw CharacterModelError.surface(surface.sourcePath, "Missing character albedo or UVs") }
+        let pipelineURL: URL
+        // The worker finishes the upload before publication. Rendering only samples this texture.
+        nonisolated(unsafe) let texture: MTLTexture
+        let sampler: MTLSamplerState
+        let scale: SIMD4<Float>
+        let bias: SIMD4<Float>
 
-        if let opacity
+        init(device: MTLDevice, surface: CharacterModelImport.Surface, images: [String: USDZImage]) throws
         {
-            guard albedo.archivePath == opacity.archivePath,
-                  opacity.channel == "a",
-                  albedo.uvSet == opacity.uvSet,
-                  albedo.wrap == opacity.wrap,
-                  albedo.wrapT == opacity.wrapT
-            else { throw CharacterModelError.surface(surface.sourcePath, "Unsupported cutout texture binding") }
-        }
+            let material = surface.material
+            let opacity = material.maps["opacity"]
+            guard let albedo = material.maps["diffuseColor"],
+                  surface.geometry.textureCoordinates != nil,
+                  albedo.uvSet == "st",
+                  let image = images[albedo.archivePath]
+            else { throw CharacterModelError.surface(surface.sourcePath, "Missing character albedo or UVs") }
 
-        let bundle = Bundle(for: FabricPerformerPlugin.self)
-        guard let shader = bundle.url(forResource: "CharacterTextured.metal", withExtension: "txt")
-        else { throw CharacterModelError.resources("Character textured shader is missing.") }
-
-        let isSRGB = albedo.colorSpace == "sRGB" || (albedo.colorSpace == "auto" && image.colorSpace == .sRGB)
-        let descriptor = MTLTextureDescriptor.texture2DDescriptor(
-            pixelFormat: isSRGB ? .rgba8Unorm_srgb : .rgba8Unorm,
-            width: image.width,
-            height: image.height,
-            mipmapped: false
-        )
-        descriptor.usage = .shaderRead
-        descriptor.storageMode = .shared
-        let samplerDescriptor = MTLSamplerDescriptor()
-        samplerDescriptor.minFilter = .linear
-        samplerDescriptor.magFilter = .linear
-        samplerDescriptor.sAddressMode = try Self.addressMode(albedo.wrap, surface: surface.sourcePath)
-        samplerDescriptor.tAddressMode = try Self.addressMode(albedo.wrapT, surface: surface.sourcePath)
-        guard let texture = context.device.makeTexture(descriptor: descriptor),
-              let sampler = context.device.makeSamplerState(descriptor: samplerDescriptor)
-        else { throw CharacterModelError.resources("Could not allocate a character surface texture and sampler.") }
-
-        image.rgba8Data.withUnsafeBytes { bytes in
-            if let baseAddress = bytes.baseAddress
+            if let opacity
             {
-                texture.replace(
-                    region: MTLRegionMake2D(0, 0, image.width, image.height),
-                    mipmapLevel: 0,
-                    withBytes: baseAddress,
-                    bytesPerRow: image.width * 4
-                )
+                guard albedo.archivePath == opacity.archivePath,
+                      opacity.channel == "a",
+                      albedo.uvSet == opacity.uvSet,
+                      albedo.wrap == opacity.wrap,
+                      albedo.wrapT == opacity.wrapT
+                else { throw CharacterModelError.surface(surface.sourcePath, "Unsupported cutout texture binding") }
             }
+
+            let bundle = Bundle(for: FabricPerformerPlugin.self)
+            guard let shader = bundle.url(forResource: "CharacterTextured.metal", withExtension: "txt")
+            else { throw CharacterModelError.resources("Character textured shader is missing.") }
+
+            let isSRGB = albedo.colorSpace == "sRGB" || (albedo.colorSpace == "auto" && image.colorSpace == .sRGB)
+            let descriptor = MTLTextureDescriptor.texture2DDescriptor(
+                pixelFormat: isSRGB ? .rgba8Unorm_srgb : .rgba8Unorm,
+                width: image.width,
+                height: image.height,
+                mipmapped: false
+            )
+            descriptor.usage = .shaderRead
+            descriptor.storageMode = .shared
+            let samplerDescriptor = MTLSamplerDescriptor()
+            samplerDescriptor.minFilter = .linear
+            samplerDescriptor.magFilter = .linear
+            samplerDescriptor.sAddressMode = try CharacterTexturedMaterial.addressMode(albedo.wrap, surface: surface.sourcePath)
+            samplerDescriptor.tAddressMode = try CharacterTexturedMaterial.addressMode(albedo.wrapT, surface: surface.sourcePath)
+            guard let texture = device.makeTexture(descriptor: descriptor),
+                  let sampler = device.makeSamplerState(descriptor: samplerDescriptor)
+            else { throw CharacterModelError.resources("Could not allocate a character surface texture and sampler.") }
+
+            image.rgba8Data.withUnsafeBytes { bytes in
+                if let baseAddress = bytes.baseAddress
+                {
+                    texture.replace(
+                        region: MTLRegionMake2D(0, 0, image.width, image.height),
+                        mipmapLevel: 0,
+                        withBytes: baseAddress,
+                        bytesPerRow: image.width * 4
+                    )
+                }
+            }
+            pipelineURL = shader
+            self.texture = texture
+            self.sampler = sampler
+            scale = SIMD4(albedo.scale.x, albedo.scale.y, albedo.scale.z, opacity?.scale.w ?? 0)
+            bias = SIMD4(albedo.bias.x, albedo.bias.y, albedo.bias.z, opacity?.bias.w ?? 1)
         }
-        pipelineURL = shader
-        self.texture = texture
-        self.sampler = sampler
+    }
+
+    init(context: Context, material: USDZMaterial, resources: Resources)
+    {
+        pipelineURL = resources.pipelineURL
+        texture = resources.texture
+        sampler = resources.sampler
         hasCutout = material.opacityThreshold > 0
         isUnlit = material.isUnlit
         super.init(context: context)
@@ -79,8 +98,8 @@ final class CharacterTexturedMaterial: StandardMaterial
         lighting = !isUnlit
         roughness = material.roughness
         metallic = material.metallic
-        set("Texture Scale", SIMD4(albedo.scale.x, albedo.scale.y, albedo.scale.z, opacity?.scale.w ?? 0))
-        set("Texture Bias", SIMD4(albedo.bias.x, albedo.bias.y, albedo.bias.z, opacity?.bias.w ?? 1))
+        set("Texture Scale", resources.scale)
+        set("Texture Bias", resources.bias)
         set("Alpha Threshold", material.opacityThreshold)
     }
 

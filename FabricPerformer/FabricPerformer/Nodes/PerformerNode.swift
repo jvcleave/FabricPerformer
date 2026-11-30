@@ -32,6 +32,8 @@ public final class PerformerNode: ObjectNode<Object>
     private let sourceRequest: OSAllocatedUnfairLock<SourceRequest>
     private var attemptedModel: FileRequest?
     private var attemptedArchive: FileRequest?
+    private var pendingModel: PerformerAssetLoad<CharacterModelRenderable.Prepared>?
+    private var pendingArchive: PerformerAssetLoad<MocapArchiveReader>?
     private lazy var sceneObject = Object(context: context, label: Self.name)
     private var importedCharacter: CharacterModelRenderable?
     private var archive: MocapArchiveReader?
@@ -193,6 +195,8 @@ public final class PerformerNode: ObjectNode<Object>
 
     public override func stopExecution(renderer: GraphRenderer) throws
     {
+        pendingModel = nil
+        pendingArchive = nil
         attemptedModel = nil
         attemptedArchive = nil
         usesSharedMotion = false
@@ -223,6 +227,7 @@ public final class PerformerNode: ObjectNode<Object>
         if usesSharedMotion != usesSharedInput
         {
             usesSharedMotion = usesSharedInput
+            pendingArchive = nil
             attemptedArchive = nil
             archive = nil
             didReadSharedFrame = false
@@ -237,24 +242,25 @@ public final class PerformerNode: ObjectNode<Object>
             if inputVisible.value == false, !usesSharedMotion, settings.motionArchiveURL == nil
             {
                 // A reference-only Performer leaves model loading and posing to the stage.
-                if importedCharacter != nil
+                if attemptedModel != nil
                 {
                     sceneObject.removeAll()
+                    pendingModel = nil
                     importedCharacter = nil
                     attemptedModel = nil
                 }
-                try loadMotionArchive(FileRequest(url: nil, revision: request.archiveRevision))
+                try loadMotionArchive(FileRequest(url: nil, revision: request.archiveRevision), forExport: executionInfo.isExporting)
                 publishFrame(index: nil, detected: 0, output: 0)
                 return
             }
-            try loadCharacterModel(FileRequest(url: settings.characterModelURL, revision: request.modelRevision))
+            try loadCharacterModel(FileRequest(url: settings.characterModelURL, revision: request.modelRevision), forExport: executionInfo.isExporting)
             if usesSharedMotion
             {
                 try updateSharedFrame()
             }
             else
             {
-                try loadMotionArchive(FileRequest(url: settings.motionArchiveURL, revision: request.archiveRevision))
+                try loadMotionArchive(FileRequest(url: settings.motionArchiveURL, revision: request.archiveRevision), forExport: executionInfo.isExporting)
             }
             guard sourceRequest.withLock({ $0.modelRevision == request.modelRevision && $0.archiveRevision == request.archiveRevision })
             else
@@ -367,38 +373,48 @@ public final class PerformerNode: ObjectNode<Object>
         publishMotionMetadata(frameRate: frame.frameRate, frameCount: frame.frameCount, sourceSize: frame.sourceSize)
     }
 
-    private func loadCharacterModel(_ request: FileRequest) throws
+    private func loadCharacterModel(_ request: FileRequest, forExport: Bool) throws
     {
-        guard attemptedModel != request else { return }
-        attemptedModel = request
-        sceneObject.removeAll()
-        importedCharacter = nil
-        lastFrame = nil
-        didPrepareReferencePose = false
-        let prepared: CharacterModelRenderable
-        if let url = request.url
+        if attemptedModel != request
         {
-            prepared = try CharacterModelRenderable(context: context, sourceURL: url)
+            attemptedModel = request
+            sceneObject.removeAll()
+            importedCharacter = nil
+            clearPose()
+            pendingModel = PerformerAssetLoad { [device = context.device, url = request.url] in
+                let model: CharacterModelImport
+                if let url { model = try await CharacterModelImport.load(url) }
+                else { model = try await PerformerResources.defaultHumanModel() }
+                return try CharacterModelRenderable.Prepared(model: model, device: device)
+            }
         }
-        else
-        {
-            prepared = try CharacterModelRenderable(context: context, model: PerformerResources.defaultHumanModel())
-        }
+        guard let ready = pendingModel?.poll(forExport: forExport) else { return }
+        pendingModel = nil
         guard sourceRequest.withLock({ $0.modelRevision == request.revision }) else { return }
-        sceneObject.add(prepared.object)
-        importedCharacter = prepared
+        let character = try CharacterModelRenderable(context: context, prepared: ready.get())
+        sceneObject.add(character.object)
+        importedCharacter = character
+        lastFrame = nil
     }
 
-    private func loadMotionArchive(_ request: FileRequest) throws
+    private func loadMotionArchive(_ request: FileRequest, forExport: Bool) throws
     {
-        guard attemptedArchive != request else { return }
-        attemptedArchive = request
-        archive = nil
-        clearPose()
-        publishMotionMetadata()
-        guard let url = request.url, url.scheme != nil else { return }
-        let archive = try PerformerResources.motionArchive(url, includeFace: true)
+        if attemptedArchive != request
+        {
+            attemptedArchive = request
+            pendingArchive = nil
+            archive = nil
+            clearPose()
+            publishMotionMetadata()
+            if let url = request.url, url.scheme != nil
+            {
+                pendingArchive = PerformerAssetLoad { try PerformerResources.motionArchive(url, includeFace: true) }
+            }
+        }
+        guard let ready = pendingArchive?.poll(forExport: forExport) else { return }
+        pendingArchive = nil
         guard sourceRequest.withLock({ $0.archiveRevision == request.revision }) else { return }
+        let archive = try ready.get()
         self.archive = archive
         publishMotionMetadata(frameRate: archive.metadata.encodedFrameRate, frameCount: archive.frameCount, sourceSize: archive.metadata.sourceSize)
     }

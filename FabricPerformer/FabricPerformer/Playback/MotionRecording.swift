@@ -1,7 +1,7 @@
 import PerformerCore
 import Foundation
 
-enum MotionRecording
+enum MotionRecording: Sendable
 {
     case archive(MocapArchiveReader)
     case bvh(CreatorBVHMotion, header: MocapFramePayload.Values)
@@ -10,7 +10,7 @@ enum MotionRecording
     {
         if url.pathExtension.lowercased() == "bvh"
         {
-            let motion = try PerformerResources.waitForSource { try CreatorBVHMotion.open(url) }
+            let motion = try CreatorBVHMotion.open(url)
             self = .bvh(motion, header: CreatorBVHFrame.header(motion))
         }
         else

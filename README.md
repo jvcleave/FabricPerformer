@@ -21,6 +21,8 @@ Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recordin
 | MessCharacterCreator Motion Clip Session (`.bvh`) | Animate one mapped Human with the take’s joint motion and root travel. The target keeps its own bone lengths. |
 | Compact CoMotion v3 (`.messcapture`, a folder containing `frames.bin`, or the pose `.bin` file) | Play a group recording. Compact archives have capacity for 8 or 48 people per frame. A matching `tracks.bin` beside `frames.bin` lets you follow individuals by ID. |
 
+Recordings, characters, and source cameras load in the background during live playback. Each performer joins at the current graph time when its assets are ready. Image and movie exports wait for the assets used by the requested frame.
+
 Playback follows graph time. Use **Loop** and **Playback Rate** on Motion Data, or connect a time source in seconds to **Time** for scrubbing or synchronization. A connected **Time** sets the playback position directly.
 
 Open **Motion Data → Settings → Show Analysis** to inspect the frame the node is sending. **Copy Frame Summary** copies the displayed frame index, recording time, and pose details. A tracked recording shows each person's track ID, confidence, and detection match. A capture without tracks shows detections for that frame. A Creator BVH take shows its posed joint count.
@@ -117,7 +119,7 @@ Keep a scene and its asset folders together when moving them. With **Store Absol
 
 The plug-in targets Apple silicon and macOS 15.6 or newer. Building requires Xcode with a Swift 6.2 or newer toolchain and read access to the private MessUSDZImportKit and CMCaptureKit packages. The [JVC Fabric Plug-ins workspace](https://github.com/jvcleave/JVC_FABRIC_PLUGINS#clone-and-build) pins compatible revisions and builds Fabric Editor with the plug-ins embedded.
 
-To build Fabric Performer on its own, keep the compatible `Fabric/` and `FabricPerformer/` checkouts beside each other, or pass `FABRIC_SOURCE_ROOT` to `xcodebuild` as a build setting. Run this command from the plug-in repository root.
+Fabric Performer uses the workspace Fabric fork’s `GraphExecutionInfo.isExporting` API. To build Fabric Performer on its own, keep the compatible `Fabric/` and `FabricPerformer/` checkouts beside each other, or pass `FABRIC_SOURCE_ROOT` to `xcodebuild` as a build setting. Run this command from the plug-in repository root.
 
 ```sh
 xcodebuild \

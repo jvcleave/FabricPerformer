@@ -47,28 +47,53 @@ final class CharacterModelRenderable
     private var bodies: [Body] = []
     private var overrides = CharacterOverrides()
 
-    convenience init(context: Context, sourceURL: URL) throws
+    /// Prepare immutable Metal resources on the import worker. Satin scene and material
+    /// objects are created and attached by the graph after this handoff.
+    struct Prepared: Sendable
     {
-        let model = try PerformerResources.waitForSource { try await CharacterModelImport.load(sourceURL) }
-        try self.init(context: context, model: model)
+        struct SurfaceResources: Sendable
+        {
+            let skin: CharacterModelSkinning
+            let texture: CharacterTexturedMaterial.Resources?
+        }
+
+        let model: CharacterModelImport
+        let pipeline: MTLComputePipelineState
+        let resources: [SurfaceResources]
+
+        init(model: CharacterModelImport, device: MTLDevice) throws
+        {
+            try Task.checkCancellation()
+            self.model = model
+            pipeline = try CharacterModelSkinning.makePipeline(device: device)
+            resources = try model.surfaces.map { surface in
+                try Task.checkCancellation()
+                let skin = try CharacterModelSkinning(device: device, skin: surface.skin, faceOffsets: surface.faceOffsets)
+                let texture = surface.material.maps.isEmpty ? nil : try CharacterTexturedMaterial.Resources(
+                    device: device, surface: surface, images: model.images
+                )
+                return SurfaceResources(skin: skin, texture: texture)
+            }
+        }
     }
 
-    init(context: Context, model: CharacterModelImport) throws
+    init(context: Context, prepared: Prepared) throws
     {
         self.context = context
+        let model = prepared.model
         rig = model.rig
         skeleton = model.skeleton
         object = Object(context: context, label: "Character Model")
-        pipeline = try CharacterModelSkinning.makePipeline(device: context.device)
-        surfaces = try model.surfaces.map { surface in
+        pipeline = prepared.pipeline
+        surfaces = try zip(model.surfaces, prepared.resources).map { surface, resources in
             try Surface(
                 sourcePath: surface.sourcePath,
                 visibilityGroupPath: surface.visibilityGroupPath,
                 materialPath: surface.material.path,
-                skinning: CharacterModelSkinning(device: context.device, skin: surface.skin, faceOffsets: surface.faceOffsets),
+                skinning: resources.skin,
                 regions: surface.regions,
                 topology: CharacterModelGeometry.Topology(mesh: surface.geometry),
-                material: Self.makeMaterial(surface, model: model, context: context),
+                material: Self.makeMaterial(surface, texture: resources.texture, context: context),
                 isDoubleSided: surface.isDoubleSided
             )
         }
@@ -333,7 +358,7 @@ final class CharacterModelRenderable
 
     private static func makeMaterial(
         _ surface: CharacterModelImport.Surface,
-        model: CharacterModelImport,
+        texture: CharacterTexturedMaterial.Resources?,
         context: Context
     ) throws -> Material
     {
@@ -360,8 +385,8 @@ final class CharacterModelRenderable
 
         let hasCutout = authored.opacityThreshold > 0
         let supportedMaps: Set<String> = hasCutout ? ["diffuseColor", "opacity"] : ["diffuseColor"]
-        guard Set(authored.maps.keys) == supportedMaps
+        guard let texture, Set(authored.maps.keys) == supportedMaps
         else { throw CharacterModelError.surface(surface.sourcePath, "Unsupported texture workflow") }
-        return try CharacterTexturedMaterial(context: context, surface: surface, images: model.images)
+        return CharacterTexturedMaterial(context: context, material: authored, resources: texture)
     }
 }

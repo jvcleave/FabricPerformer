@@ -35,10 +35,11 @@ public final class PerformerStageNode: ObjectNode<Object>
         return root
     }()
 
-    // The editor publishes a selection. Only the graph evaluation thread loads and applies it.
+    // The editor publishes a selection. The graph applies completed camera imports.
     private let configuration = OSAllocatedUnfairLock(initialState: Configuration())
     private var attemptedCameraURL: URL?
     private var attemptedCameraRevision: UInt64?
+    private var pendingCamera: PerformerAssetLoad<StageSourceCamera>?
     private var sourceCamera: StageSourceCamera?
 
     private var characterDirectory: URL?
@@ -253,6 +254,7 @@ public final class PerformerStageNode: ObjectNode<Object>
 
     public override func stopExecution(renderer: GraphRenderer) throws
     {
+        pendingCamera = nil
         attemptedCameraURL = nil
         attemptedCameraRevision = nil
         sourceCamera = nil
@@ -299,17 +301,17 @@ public final class PerformerStageNode: ObjectNode<Object>
         let cameraChanged = url != attemptedCameraURL || request.revision != attemptedCameraRevision
         if cameraChanged
         {
-            let loaded = Result { try url.map(StageSourceCamera.init) }
-            guard configuration.withLock({ $0.revision == request.revision }) else { return }
             attemptedCameraURL = url
             attemptedCameraRevision = request.revision
-            switch loaded
-            {
-                case let .success(camera): sourceCamera = camera
-                case let .failure(error):
-                    sourceCamera = nil
-                    cameraError = error
-            }
+            sourceCamera = nil
+            pendingCamera = url.map { url in PerformerAssetLoad { try await StageSourceCamera(url: url) } }
+        }
+        if let ready = pendingCamera?.poll(forExport: executionInfo.isExporting)
+        {
+            pendingCamera = nil
+            guard configuration.withLock({ $0.revision == request.revision }) else { return }
+            do { sourceCamera = try ready.get() }
+            catch { cameraError = error }
         }
         let lens: NodePort<[String: Float]> = port(named: "outputCameraLens")
         let cameraTransform: NodePort<simd_float4x4> = port(named: "outputCameraTransform")
@@ -318,7 +320,7 @@ public final class PerformerStageNode: ObjectNode<Object>
         let defaultPort: NodePort<PortValue> = port(named: "inputDefaultCharacter")
         let assignments = request.assignments
         let inputs = assignments.map(\.character) + (useDefault ? [defaultPort] : [])
-        let loadError = updateCharacters(inputs)
+        let loadError = updateCharacters(inputs, forExport: executionInfo.isExporting)
         let defaultModel = characters[defaultPort.id]?.renderable
         var castError: Error?
         defer { updateBoundingBox() }
@@ -378,7 +380,7 @@ public final class PerformerStageNode: ObjectNode<Object>
         }
     }
 
-    private func updateCharacters(_ inputs: [NodePort<PortValue>]) -> Error?
+    private func updateCharacters(_ inputs: [NodePort<PortValue>], forExport: Bool) -> Error?
     {
         let ids = Set(inputs.map(\.id))
         for id in characters.keys where !ids.contains(id)
@@ -391,19 +393,19 @@ public final class PerformerStageNode: ObjectNode<Object>
         for port in inputs
         {
             let existing = characters[port.id]
-            guard existing == nil || port.valueDidChange || directory != characterDirectory else { continue }
+            guard existing == nil || existing?.isLoading == true || port.valueDidChange || directory != characterDirectory else { continue }
             let character = existing ?? StageCharacter()
             characters[port.id] = character
             do
             {
-                if try character.update(value: port.value, directory: directory, parent: captureSpace, context: context)
+                if try character.update(value: port.value, directory: directory, parent: captureSpace, context: context, forExport: forExport)
                 {
                     lastSelection = nil
                 }
             }
             catch
             {
-                if character.renderable != nil { character.detach(from: captureSpace) }
+                if character.isLoading || character.renderable != nil { character.detach(from: captureSpace) }
                 lastSelection = nil
                 if firstError == nil { firstError = error }
             }

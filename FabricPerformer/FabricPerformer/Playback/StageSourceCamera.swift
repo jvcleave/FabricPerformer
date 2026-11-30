@@ -2,18 +2,16 @@ import Foundation
 import MessUSDZImportKit
 import simd
 
-struct StageSourceCamera
+struct StageSourceCamera: Sendable
 {
     let captureToStage: simd_float4x4
     let lens: [String: Float]
 
-    init(url: URL) throws
+    init(url: URL) async throws
     {
-        let source = try PerformerResources.waitForSource {
-            let access = url.startAccessingSecurityScopedResource()
-            defer { if access { url.stopAccessingSecurityScopedResource() } }
-            return try await USDLayerReader.mocapSourceCamera(sourceURL: url)
-        }
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+        let source = try await USDLayerReader.mocapSourceCamera(sourceURL: url)
         guard case let .perspective(fieldOfView) = source.camera.projection
         else { throw CharacterModelError.resources("The source camera must use a perspective projection.") }
         captureToStage = source.camera.worldTransform

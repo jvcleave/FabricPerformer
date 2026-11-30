@@ -3,7 +3,8 @@ import Metal
 import Satin
 import simd
 
-final class CharacterModelSkinning
+// Metal exposes mutable buffer pointers. These input buffers are initialized once and only read after handoff.
+final class CharacterModelSkinning: @unchecked Sendable
 {
     struct Output
     {

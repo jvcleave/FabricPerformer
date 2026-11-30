@@ -1,20 +1,31 @@
 import Fabric
 import Foundation
+import Metal
 import Satin
 
 /// Each cast member owns its pose and material overrides, even when two members share a USDZ.
 final class StageCharacter
 {
-    private struct Model
+    private final class Model
     {
         let source: CharacterModelSource
-        let renderable: Result<CharacterModelRenderable, Error>
+        var loading: PerformerAssetLoad<CharacterModelRenderable.Prepared>?
+        var renderable: Result<CharacterModelRenderable, Error>?
+
+        init(url: URL, device: MTLDevice)
+        {
+            source = CharacterModelSource.source(for: url)
+            loading = PerformerAssetLoad { [source] in
+                try await CharacterModelRenderable.Prepared(model: source.load(), device: device)
+            }
+        }
     }
 
     private var current: Model?
     // Keep the last alternative warm for a Switch that changes on every beat.
     private var previous: Model?
-    var renderable: CharacterModelRenderable? { try? current?.renderable.get() }
+    var renderable: CharacterModelRenderable? { try? current?.renderable?.get() }
+    var isLoading: Bool { current?.loading != nil }
 
     func detach(from parent: Object)
     {
@@ -24,7 +35,7 @@ final class StageCharacter
     }
 
     /// Returns true when a different mesh needs the current frame's pose.
-    func update(value: PortValue?, directory: URL?, parent: Object, context: Context) throws -> Bool
+    func update(value: PortValue?, directory: URL?, parent: Object, context: Context, forExport: Bool) throws -> Bool
     {
         guard let reference = try CharacterReference(value: value) else
         {
@@ -37,20 +48,23 @@ final class StageCharacter
         if changed
         {
             if let renderable { parent.remove(renderable.object) }
-            let next: Model
-            if let previous, previous.source.url == url { next = previous }
-            else
-            {
-                let source = CharacterModelSource.source(for: url)
-                next = Model(source: source, renderable: Result { try CharacterModelRenderable(context: context, model: source.load()) })
-            }
+            let next = previous?.source.url == url ? previous : Model(url: url, device: context.device)
             previous = current
             current = next
-            let model = try next.renderable.get()
+        }
+        guard let current else { return changed }
+        let ready = current.loading?.poll(forExport: forExport)
+        if let ready
+        {
+            current.loading = nil
+            current.renderable = Result { try CharacterModelRenderable(context: context, prepared: ready.get()) }
+        }
+        if changed || ready != nil, let model = try current.renderable?.get()
+        {
             model.clear()
             parent.add(model.object)
         }
         renderable?.setOverrides(reference.overrides)
-        return changed
+        return changed || ready != nil
     }
 }

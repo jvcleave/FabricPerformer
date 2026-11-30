@@ -47,7 +47,7 @@ struct CharacterModelSettingsSection: View
         Section("Performer Model")
         {
             Text(modelURL?.lastPathComponent ?? "Default Human")
-            Button("Choose Character USDZ", systemImage: "folder")
+            Button("Choose Performer USDZ", systemImage: "folder")
             {
                 isChoosingModel = true
             }

@@ -646,8 +646,8 @@
               "base": {
                 "id": "331C744D-AB31-4E46-8C7C-20E621BEA7F8",
                 "kind": "Outlet",
-                "name": "Character",
-                "portDescription": "Model reference for Character Inspector or Performer Stage",
+                "name": "Performer",
+                "portDescription": "Model reference for Performer Inspector or Performer Stage",
                 "published": false
               },
               "isParameterPort": false,
@@ -699,12 +699,12 @@
                   "base": {
                     "id": "4B15FB8F-4DEC-5F54-B8A7-473A944FF033",
                     "label": "Unassigned Tracks",
-                    "value": "Use Default Character",
+                    "value": "Use Default Performer",
                     "defaultValue": "Ignore",
                     "controlType": "dropdown",
                     "options": [
                       "Ignore",
-                      "Use Default Character"
+                      "Use Default Performer"
                     ]
                   }
                 }
@@ -717,7 +717,7 @@
               "base": {
                 "id": "24A31955-4798-4396-AA51-8E642DB5BC1F",
                 "kind": "Inlet",
-                "name": "Default Character",
+                "name": "Default Performer",
                 "published": false
               },
               "isParameterPort": false,
@@ -779,14 +779,14 @@
                   "base": {
                     "controlType": "toggle",
                     "defaultValue": false,
-                    "description": "Draw the bounds of the visible posed character",
+                    "description": "Draw the bounds of the visible posed performer",
                     "id": "7EFD9B07-10F4-4690-8322-37770B5EBEFB",
                     "label": "Draw Bounding Box",
                     "value": false
                   },
                   "type": "bool"
                 },
-                "portDescription": "Draw the bounds of the visible posed character",
+                "portDescription": "Draw the bounds of the visible posed performer",
                 "published": false
               },
               "isParameterPort": true,
@@ -1096,19 +1096,19 @@
                   "base": {
                     "controlType": "dropdown",
                     "defaultValue": "Auto",
-                    "description": "Frame the full BVH path or follow its character",
+                    "description": "Frame the full BVH path or follow its performer",
                     "id": "910F5308-DC84-4EEB-8D23-C2AC4C9825C5",
                     "label": "Framing",
                     "options": [
                       "Auto",
                       "Frame All",
-                      "Follow Character"
+                      "Follow Performer"
                     ],
                     "value": "Auto"
                   },
                   "type": "string"
                 },
-                "portDescription": "Frame the full BVH path or follow its character",
+                "portDescription": "Frame the full BVH path or follow its performer",
                 "published": false
               },
               "isParameterPort": true,

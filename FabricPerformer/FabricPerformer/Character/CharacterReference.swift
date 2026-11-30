@@ -43,7 +43,7 @@ struct CharacterReference
                       let materialVisibility = [String: Bool].fromPortValue(fields[Key.materialVisibility] ?? .Dictionary([:])),
                       let regionMaterials = [String: Material].fromPortValue(fields[Key.regionMaterials] ?? .Dictionary([:])),
                       let materials = [String: Material].fromPortValue(fields[Key.materials] ?? .Dictionary([:]))
-                else { throw CharacterModelError.resources("The Character input has invalid overrides.") }
+                else { throw CharacterModelError.resources("The Performer input has invalid overrides.") }
                 self.file = file
                 overrides = CharacterOverrides(
                     groupVisibility: groupVisibility,
@@ -53,14 +53,14 @@ struct CharacterReference
                     regionMaterials: regionMaterials
                 )
             default:
-                throw CharacterModelError.resources("Connect a Character output or supply a mapped Creator USDZ file reference.")
+                throw CharacterModelError.resources("Connect a Performer output or supply a mapped Creator USDZ file reference.")
         }
     }
 
     func fileURL(relativeTo directory: URL?) throws -> URL
     {
         guard let url = URL(fileReference: file, relativeTo: directory), url.pathExtension.lowercased() == "usdz"
-        else { throw CharacterModelError.resources("Choose a local mapped Creator USDZ for the Character input.") }
+        else { throw CharacterModelError.resources("Choose a local mapped Creator USDZ for the Performer input.") }
         return url
     }
 

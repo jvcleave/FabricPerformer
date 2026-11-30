@@ -73,7 +73,7 @@ private final class CharacterOutputAttribute: BufferAttribute
 
     required init(from decoder: Decoder) throws
     {
-        throw CharacterModelError.resources("Character vertex buffers are rebuilt from the model file.")
+        throw CharacterModelError.resources("Performer vertex buffers are rebuilt from the model file.")
     }
 
     override func getBuffer(device: MTLDevice) -> MTLBuffer? { buffer }

@@ -20,7 +20,7 @@ struct CharacterModelSettingsView: View
                 selectModel: selectModel,
                 setPathStorage: setModelPathStorage
             )
-            Button("Add Character Inspector", systemImage: "slider.horizontal.3") { addInspector?() }
+            Button("Add Performer Inspector", systemImage: "slider.horizontal.3") { addInspector?() }
                 .disabled(addInspector == nil)
             MotionArchiveSettingsSection(
                 archiveURL: settings.motionArchiveURL,
@@ -44,10 +44,10 @@ struct CharacterModelSettingsSection: View
 
     var body: some View
     {
-        Section("Character Model")
+        Section("Performer Model")
         {
             Text(modelURL?.lastPathComponent ?? "Default Human")
-            Button("Choose Character Model", systemImage: "folder")
+            Button("Choose Character USDZ", systemImage: "folder")
             {
                 isChoosingModel = true
             }

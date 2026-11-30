@@ -46,7 +46,7 @@ final class CharacterModelSkinning: @unchecked Sendable
         let jointWeights = skin.influences.map { Influence(joint: $0.joint, weight: $0.weight) }
         guard let bindVertices = Self.upload(vertices, device: device),
               let influences = Self.upload(jointWeights, device: device)
-        else { throw CharacterModelError.resources("Could not allocate character skinning buffers.") }
+        else { throw CharacterModelError.resources("Could not allocate performer skinning buffers.") }
 
         var bounds = skin.positions.withUnsafeBufferPointer { positions in
             computeBoundsFromFloatData(
@@ -58,7 +58,7 @@ final class CharacterModelSkinning: @unchecked Sendable
         if let faceOffsets
         {
             guard faceOffsets.count == vertices.count * 6, let buffer = Self.upload(faceOffsets, device: device)
-            else { throw CharacterModelError.resources("Could not prepare the character face targets.") }
+            else { throw CharacterModelError.resources("Could not prepare the performer face targets.") }
             faceTargets = buffer
             // All three expression weights are clamped to 0...1 before skinning.
             for vertex in vertices.indices
@@ -107,7 +107,7 @@ final class CharacterModelSkinning: @unchecked Sendable
         let bundle = Bundle(for: FabricPerformerPlugin.self)
         let library = try device.makeDefaultLibrary(bundle: bundle)
         guard let function = library.makeFunction(name: "skinCharacterSurface")
-        else { throw CharacterModelError.resources("Character skinning shader is missing.") }
+        else { throw CharacterModelError.resources("Performer skinning shader is missing.") }
         return try device.makeComputePipelineState(function: function)
     }
 

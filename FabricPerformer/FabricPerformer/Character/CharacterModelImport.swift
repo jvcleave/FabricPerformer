@@ -142,7 +142,7 @@ enum CharacterModelError: LocalizedError
         switch self
         {
             case .rig:
-                return "The character requires a visible skinned mesh and a version 1 mapped rig at /Human/Rig in Y-up meters."
+                return "The model requires a visible skinned mesh and a version 1 mapped rig at /Human/Rig in Y-up meters."
             case let .surface(path, reason):
                 return "\(path): \(reason)"
             case let .resources(reason):

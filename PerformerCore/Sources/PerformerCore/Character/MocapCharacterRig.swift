@@ -13,9 +13,9 @@ public enum MocapCharacterRigError: LocalizedError, Sendable
         switch self
         {
             case .invalidRig:
-                return "The character skeleton has an invalid hierarchy or CoMotion joint map."
+                return "The performer skeleton has an invalid hierarchy or CoMotion joint map."
             case let .invalidJointTransform(jointIndex):
-                return "Character joint \(jointIndex) has an invalid bind or reference transform."
+                return "Performer joint \(jointIndex) has an invalid bind or reference transform."
             case .invalidPose:
                 return "The archive pose has invalid transforms."
             case let .nonRigidPoseJoint(jointIndex):

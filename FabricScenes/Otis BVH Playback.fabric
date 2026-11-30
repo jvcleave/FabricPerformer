@@ -469,10 +469,10 @@
               "isProxyPort": false,
               "base": {
                 "id": "4715F8C8-5421-4229-B0DC-F7928F5F9B1D",
-                "name": "Character",
+                "name": "Performer",
                 "published": false,
                 "kind": "Outlet",
-                "portDescription": "Model reference for Character Inspector or Performer Stage"
+                "portDescription": "Model reference for Performer Inspector or Performer Stage"
               }
             },
             "name": "outputCharacter"
@@ -520,12 +520,12 @@
                   "base": {
                     "id": "6E384048-C4E9-5D73-BD19-A6C3061DBD4B",
                     "label": "Unassigned Tracks",
-                    "value": "Use Default Character",
+                    "value": "Use Default Performer",
                     "defaultValue": "Ignore",
                     "controlType": "dropdown",
                     "options": [
                       "Ignore",
-                      "Use Default Character"
+                      "Use Default Performer"
                     ]
                   }
                 }
@@ -542,7 +542,7 @@
                 "id": "8230F9D9-8CFE-46C6-93E7-D2942D38988B",
                 "kind": "Inlet",
                 "published": false,
-                "name": "Default Character"
+                "name": "Default Performer"
               }
             }
           },
@@ -600,13 +600,13 @@
                     "id": "A5ADB1EC-C65B-4CB2-957F-D7AC6B6E719A",
                     "controlType": "toggle",
                     "label": "Draw Bounding Box",
-                    "description": "Draw the bounds of the visible posed character",
+                    "description": "Draw the bounds of the visible posed performer",
                     "value": false,
                     "defaultValue": false
                   },
                   "type": "bool"
                 },
-                "portDescription": "Draw the bounds of the visible posed character",
+                "portDescription": "Draw the bounds of the visible posed performer",
                 "published": false,
                 "id": "A5ADB1EC-C65B-4CB2-957F-D7AC6B6E719A",
                 "name": "Draw Bounding Box",
@@ -2212,9 +2212,9 @@
                       "base": {
                         "id": "69EF57AE-388D-4541-B313-B6F7279CB62C",
                         "kind": "Inlet",
-                        "name": "Character",
+                        "name": "Performer",
                         "published": true,
-                        "portDescription": "Character asset or inspector output"
+                        "portDescription": "Model reference or inspector output"
                       }
                     },
                     "name": "inputCharacter"
@@ -2555,9 +2555,9 @@
                       "base": {
                         "id": "E48D8E17-A9F8-453D-BC11-CF3C87B9A771",
                         "kind": "Outlet",
-                        "name": "Character",
+                        "name": "Performer",
                         "published": true,
-                        "portDescription": "Character with its visibility and material overrides"
+                        "portDescription": "Performer with its visibility and material overrides"
                       },
                       "isProxyPort": false,
                       "isParameterPort": false,
@@ -8182,8 +8182,8 @@
               "kind": "Inlet",
               "published": false,
               "innerPortID": "69EF57AE-388D-4541-B313-B6F7279CB62C",
-              "name": "Character",
-              "portDescription": "Character asset or inspector output"
+              "name": "Performer",
+              "portDescription": "Model reference or inspector output"
             },
             "type": "Virtual"
           },
@@ -8196,8 +8196,8 @@
               "published": false,
               "kind": "Outlet",
               "innerPortID": "E48D8E17-A9F8-453D-BC11-CF3C87B9A771",
-              "name": "Character",
-              "portDescription": "Character with its visibility and material overrides"
+              "name": "Performer",
+              "portDescription": "Performer with its visibility and material overrides"
             },
             "type": "Virtual"
           }

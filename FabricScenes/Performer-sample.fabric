@@ -479,11 +479,11 @@
             "name" : "outputCharacter",
             "payload" : {
               "base" : {
-                "portDescription" : "Model reference for Character Inspector or Performer Stage",
+                "portDescription" : "Model reference for Performer Inspector or Performer Stage",
                 "published" : false,
                 "kind" : "Outlet",
                 "id" : "63E954CC-860D-4ED6-90D8-5E09E4D89CF8",
-                "name" : "Character"
+                "name" : "Performer"
               },
               "type" : "String",
               "isParameterPort" : false,
@@ -522,7 +522,7 @@
             "payload" : {
               "base" : {
                 "kind" : "Inlet",
-                "portDescription" : "Frame the full BVH path or follow its character",
+                "portDescription" : "Frame the full BVH path or follow its performer",
                 "published" : false,
                 "parameter" : {
                   "type" : "string",
@@ -531,10 +531,10 @@
                     "options" : [
                       "Auto",
                       "Frame All",
-                      "Follow Character"
+                      "Follow Performer"
                     ],
                     "id" : "EE12934C-D7B8-418B-8098-5D12996613B2",
-                    "description" : "Frame the full BVH path or follow its character",
+                    "description" : "Frame the full BVH path or follow its performer",
                     "defaultValue" : "Auto",
                     "controlType" : "dropdown",
                     "label" : "Framing"

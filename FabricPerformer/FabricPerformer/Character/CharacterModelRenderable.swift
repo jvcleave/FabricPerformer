@@ -83,7 +83,7 @@ final class CharacterModelRenderable
         let model = prepared.model
         rig = model.rig
         skeleton = model.skeleton
-        object = Object(context: context, label: "Character Model")
+        object = Object(context: context, label: "Performer Model")
         pipeline = prepared.pipeline
         surfaces = try zip(model.surfaces, prepared.resources).map { surface, resources in
             try Surface(
@@ -270,8 +270,8 @@ final class CharacterModelRenderable
             )
         }
         guard let encoder = commandBuffer.makeComputeCommandEncoder()
-        else { throw CharacterModelError.resources("Could not encode character skinning.") }
-        encoder.label = "Character Model Skinning"
+        else { throw CharacterModelError.resources("Could not encode performer skinning.") }
+        encoder.label = "Performer Model Skinning"
         encoder.setComputePipelineState(pipeline)
         for body in prepared
         {
@@ -315,7 +315,7 @@ final class CharacterModelRenderable
 
     private func makeBody(_ body: PreparedBody) -> Body
     {
-        let instance = Object(context: context, label: "Character")
+        let instance = Object(context: context, label: "Performer")
         let instances = surfaces.enumerated().map { surfaceIndex, surface in
             let geometry = CharacterModelGeometry(context: context, topology: surface.topology)
             geometry.apply(body.outputs[surfaceIndex], bounds: body.bounds[surfaceIndex])

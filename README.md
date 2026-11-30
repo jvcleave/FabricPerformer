@@ -1,12 +1,12 @@
 # Fabric Performer
 
-Play MessCharacterCreator recordings on mapped USDZ characters in Fabric Editor. Use the bundled Default Human, select your own model, or cast different characters on individual dancers.
+Play MessCharacterCreator recordings on mapped USDZ models in Fabric Editor. Use the bundled Default Human, select your own model, or assign a different performer to each tracked person.
 
 ## Play the first example
 
-1. In Fabric Editor with the plug-in installed, open `Character-sample.fabric` in `FabricScenes/` and play the graph. The bundled **Default Human** follows the included 25-second Coup Aerobic capture. The model, recording, light, and camera are included.
-2. Open **Performer → Settings → Choose Character Model** and select a mapped Human USDZ exported from MessCharacterCreator. The new character follows the same recording. **Use Default Human** restores the original model.
-3. To try two models, open `Character Switching.fabric` in `FabricScenes/Character Switching/`. It switches between Otis and Estella2, both included in `FabricScenes/`. Change **Frames per Character** in **Published** to set how often they swap while the motion continues.
+1. In Fabric Editor with the plug-in installed, open `Performer-sample.fabric` in `FabricScenes/` and play the graph. The bundled **Default Human** follows the included 25-second Coup Aerobic capture. The model, recording, light, and camera are included.
+2. Open **Performer → Settings → Choose Character USDZ** and select a mapped Human USDZ exported from MessCharacterCreator. The new performer follows the same recording. **Use Default Human** restores the original model.
+3. To try two models, open `Performer Switching.fabric` in `FabricScenes/Performer Switching/`. It switches between Otis and Estella2, both included in `FabricScenes/`. Change **Frames per Performer** in **Published** to set how often they swap while the motion continues.
 
 For installation, see [Build and install](#build-and-install). For inlet types, defaults, ranges, and output values, see the [node port reference](#node-port-reference).
 
@@ -14,7 +14,7 @@ For installation, see [Build and install](#build-and-install). For inlet types, 
 
 ### Motion Data
 
-Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recording**, and select a CoMotion pose file or a Creator BVH take. Choose the character USDZ separately in **Performer → Settings → Choose Character Model**. The files can have different names and live in different folders. One **Motion Frame** outlet can drive several Performers or stages in sync.
+Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recording**, and select a CoMotion pose file or a Creator BVH take. Choose the character USDZ separately in **Performer → Settings → Choose Character USDZ**. The files can have different names and live in different folders. One **Motion Frame** outlet can drive several Performers or stages in sync.
 
 | Motion source | What you can do in Fabric |
 | --- | --- |
@@ -23,7 +23,7 @@ Add **Motion Data** from **Utility**, open **Settings → Choose Motion Recordin
 
 For example, name a recording `rehearsal-mocap.bin`. If it has tracking or face data, put `rehearsal-tracks.bin` or `rehearsal-face-track.plist` beside it. A recording named `rehearsal.bin` uses the same companion names. For a direct Creator export named `frames.bin` or `mocap.bin`, use `tracks.bin` and `face-track.plist`. The pose file alone is enough for body playback.
 
-Recordings, characters, and source cameras load in the background during live playback. Each performer joins at the current graph time when its assets are ready. Image and movie export are unsupported on Performer’s `main` branch. Characters may be missing from frames rendered before their assets finish loading.
+Recordings, models, and source cameras load in the background during live playback. Each performer joins at the current graph time when its assets are ready. Image and movie export are unsupported on Performer’s `main` branch. Performers may be missing from frames rendered before their assets finish loading.
 
 Playback follows graph time. Use **Loop** and **Playback Rate** on Motion Data, or connect a time source in seconds to **Time** for scrubbing or synchronization. A connected **Time** sets the playback position directly.
 
@@ -37,25 +37,25 @@ For a capture recorded with **Capture Face** enabled in MessCharacterCreator, ke
 
 **Jaw Strength** scales mouth opening. **Blink Strength** scales each eyelid's own measurement, preserving winks. Both start at **1×** and accept **0×–3×**. At **0×** that channel returns to the model's resting expression. The result stops at the fully authored expression. Both inlets can be published or driven by other Fabric nodes, including while paused.
 
-The face stays with its matched body when the stage sorts, filters, or casts people. Frames without a matched face use the resting expression. The plug-in supplies the three Faceunits 01 targets for **Default Human** and mapped characters using its HM08 body topology and UV layout, including **Otis**. Other body topologies play skeletal motion. The targets are by [Mika Suominen](https://www.makehumancommunity.org/assets/assetpacks/faceunits01.html), distributed under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+The face stays with its matched body when the stage sorts, filters, or casts people. Frames without a matched face use the resting expression. The plug-in supplies the three Faceunits 01 targets for **Default Human** and mapped models using its HM08 body topology and UV layout, including **Otis**. Other body topologies play skeletal motion. The targets are by [Mika Suominen](https://www.makehumancommunity.org/assets/assetpacks/faceunits01.html), distributed under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ### Performer
 
-For one character, connect **Motion Data → Motion Frame** to **Performer → Motion Frame**. Add a light for the character’s materials and choose a camera for the shot. Performer starts with Default Human. Its **Settings** lets you select another character or open a compact v3 capture directly. Use Motion Data for BVH clips.
+For one performer, connect **Motion Data → Motion Frame** to **Performer → Motion Frame**. Add a light for the performer’s materials and choose a camera for the shot. Performer starts with Default Human. Its **Settings** lets you choose another USDZ model or open a compact v3 capture directly. Use Motion Data for BVH clips.
 
-Performer accepts mapped MessCharacterCreator Human USDZs, including exports containing only visible skinned parts, such as Rebecca’s skeleton and wings. A character file can be up to 512 MiB, with up to 250,000 vertices per mesh and 1,500,000 triangle indices per mesh part. Default Human uses the MakeHuman Community’s MPFB base mesh and GameEngine rig. [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+Performer accepts mapped MessCharacterCreator Human USDZs, including exports containing only visible skinned parts, such as Rebecca’s skeleton and wings. A model file can be up to 512 MiB, with up to 250,000 vertices per mesh and 1,500,000 triangle indices per mesh part. Default Human uses the MakeHuman Community’s MPFB base mesh and GameEngine rig. [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ### Performer Stage
 
 One **Performer Stage** places the cast in a shared capture space. Connect **Motion Data → Motion Frame** once and choose the source camera once for the whole stage.
 
-1. Connect a Performer's **Character** output to **Character 1**. Turn off **Visible** on the source Performer so only the stage draws the model.
-2. Open **Performer Stage → Settings → Cast**. Beside the character, choose **Pick from Preview** and click the dancer’s pose. The picker shows the whole recorded cast, including people the Stage currently ignores. Scrub the preview to a moment where the dancer is easy to recognize. The graph keeps its playback time. Choose **Add Performer** to cast another character.
-3. Leave **Unassigned Tracks** on **Ignore** for just the named cast. Choose **Use Default Character** and connect **Default Character** to dress the remaining people. For a recording without track IDs, or a BVH take, use the default character alone.
+1. Connect the source node’s **Performer** output to **Performer 1** on the stage. Turn off **Visible** on the source Performer so only the stage draws the model.
+2. Open **Performer Stage → Settings → Cast**. Beside the performer, choose **Pick from Preview** and click the dancer’s pose. The picker shows the whole recorded cast, including people the Stage currently ignores. Scrub the preview to a moment where the dancer is easy to recognize. The graph keeps its playback time. Choose **Add Performer** to cast another performer.
+3. Leave **Unassigned Tracks** on **Ignore** for just the named cast. Choose **Use Default Performer** and connect **Default Performer** to dress the remaining people. For a recording without track IDs, or a BVH take, use the default performer alone.
 
-The picker follows persistent tracks from the recording’s matching track file. It stores the choice in the existing **Track ID** inlet, which you can still publish or drive from the graph. **Visible performers** lists overlapping poses. **Clear Assignment** releases a dancer for another character. The preview has its own timeline when **Motion Data** feeds the Stage directly or through **Face Controls**. Other tracked frame sources follow the graph’s current frame. A recording without persistent tracks can use **Default Character**.
+The picker follows persistent tracks from the recording’s matching track file. It stores the choice in the existing **Track ID** inlet, which you can still publish or drive from the graph. **Visible performers** lists overlapping poses. **Clear Assignment** releases a dancer for another performer. The preview has its own timeline when **Motion Data** feeds the Stage directly or through **Face Controls**. Other tracked frame sources follow the graph’s current frame. A recording without persistent tracks can use **Default Performer**.
 
-**Confidence** filters CoMotion detections. **Maximum Bodies** applies across the stage, giving assigned dancers priority over extras. To change a dancer’s model during playback, route character outputs through a Fabric **Switch** set to **Virtual**, then connect its output to the dancer's character inlet. Connect it to **Default Character** to switch the whole unassigned group.
+**Confidence** filters CoMotion detections. **Maximum Bodies** applies across the stage, giving assigned dancers priority over extras. To change a dancer’s model during playback, route performer outputs through a Fabric **Switch** set to **Virtual**, then connect its output to the dancer's performer inlet. Connect it to **Default Performer** to switch the whole unassigned group.
 
 ### Performer Stage Camera
 
@@ -63,11 +63,11 @@ The picker follows persistent tracks from the recording’s matching track file.
 | --- | --- |
 | CoMotion capture framing | Connect **Performer Stage → Camera Transform** and **Motion Data → Source Size** to the matching inlets on **Performer Stage Camera**. |
 | Camera from a MessCharacterCreator MOCAP SCENE USDZ | In **Performer Stage → Settings → Choose Source Camera USDZ…**, select the scene exported for this recording. Connect the stage’s **Camera Transform** and **Camera Lens** to the camera. Fabric uses the exported placement, field of view, and clipping range. |
-| BVH take | Connect the stage’s **Camera Lens** to **Performer Stage Camera**. **Auto** or **Frame All** holds a fixed shot covering the whole path. **Follow Character** follows the pelvis. Both modes use the active default character’s bounds. |
+| BVH take | Connect the stage’s **Camera Lens** to **Performer Stage Camera**. **Auto** or **Frame All** holds a fixed shot covering the whole path. **Follow Performer** follows the pelvis. Both modes use the active default performer’s bounds. |
 
-### Character Inspector
+### Performer Inspector
 
-Insert **Character Inspector** between a Performer’s **Character** output and a stage slot. With the graph running, **Performer → Settings → Add Character Inspector** wires it into a single direct stage connection. You can also add the inspector from **Utility** and wire it yourself.
+Insert **Performer Inspector** between the source node’s **Performer** output and a stage slot. With the graph running, **Performer → Settings → Add Performer Inspector** wires it into a single direct stage connection. You can also add the inspector from **Utility** and wire it yourself.
 
 In the inspector’s **Settings**, select a mesh or material to expose a visibility inlet. **Group Nerves** exposes one toggle for the whole nervous system on models that contain it. Under **Material Regions**, expand a mesh and select a region such as **Face**. Connect a Fabric material to the resulting **Face Material** inlet to change just those triangles. Each assignment can have its own inspector, including assignments that share the same USDZ.
 
@@ -102,24 +102,24 @@ Adjusts jaw and eyelid motion before passing the frame to a Performer or Perform
 
 ### Performer ports
 
-Poses a character and publishes its model reference and playback information.
+Poses a performer and publishes its model reference and playback information.
 
 | Port | Direction | Fabric type | Default or requirement | Description |
 | --- | --- | --- | --- | --- |
-| `Character` | Output | `String` | Bundled Default Human or selected USDZ | Supplies the model reference to Character Inspector or Performer Stage. |
+| `Performer` | Output | `String` | Bundled Default Human or selected USDZ | Supplies the model reference to Performer Inspector or Performer Stage. |
 | `Motion Frame` | Input | `Dictionary of Array of Float` | Optional | Receives a shared frame from Motion Data and uses it as the motion source. |
 | `Time` | Input | `Float` | Graph time when unconnected | Selects a local archive frame by time in seconds. |
 | `Loop` | Input | `Bool` | `true` | Wraps local archive playback. Turn it off to hold the endpoint poses. |
 | `Playback Rate` | Input | `Float` | `1` | Multiplies graph-time playback for the local archive when `Time` is unconnected. |
 | `Confidence` | Input | `Float` | `0.2` (range `0.05...1`) | Filters detections by confidence. |
-| `Maximum Bodies` | Input | `Int` | `1` (range `1...48`) | Limits the character instances to the highest-confidence detections. |
-| `Visible` | Input | `Bool` | `true` | Shows or hides the character and all its instances. |
+| `Maximum Bodies` | Input | `Int` | `1` (range `1...48`) | Limits the performer instances to the highest-confidence detections. |
+| `Visible` | Input | `Bool` | `true` | Shows or hides the performer and all its instances. |
 | `Render Order` | Input | `Int` | `0` | Inherited Fabric input, reserved on this node. |
-| `Position` | Input | `Vector 3` | `(0, 0, 0)` | Places the character in world units. |
-| `Scale` | Input | `Vector 3` | `(1, 1, 1)` | Scales the character along each axis. |
-| `Orientation` | Input | `Vector 4` | `(0, 0, 0, 1)` | Orients the character using an `(x, y, z, w)` quaternion. |
+| `Position` | Input | `Vector 3` | `(0, 0, 0)` | Places the performer in world units. |
+| `Scale` | Input | `Vector 3` | `(1, 1, 1)` | Scales the performer along each axis. |
+| `Orientation` | Input | `Vector 4` | `(0, 0, 0, 1)` | Orients the performer using an `(x, y, z, w)` quaternion. |
 | `Detected Bodies` | Output | `Int` | — | Number of detections in the current motion frame before filtering. |
-| `Output Bodies` | Output | `Int` | — | Number of detections used to pose character instances. |
+| `Output Bodies` | Output | `Int` | — | Number of detections used to pose performer instances. |
 | `Current Frame` | Output | `Int` | — | Zero-based index of the selected motion frame. |
 | `Frame Rate` | Output | `Float` | — | Encoded frame rate of the active motion source. |
 | `Frame Count` | Output | `Int` | — | Total frame count of the active motion source. |
@@ -127,33 +127,33 @@ Poses a character and publishes its model reference and playback information.
 | `Frame Available` | Output | `Bool` | — | True when `Output Bodies` is greater than zero. |
 | `Source Size` | Output | `Vector 2` | — | Encoded source width and height. Connect it to Performer Stage Camera. |
 
-### Character Inspector ports
+### Performer Inspector ports
 
-Exposes visibility and material inputs for the connected character. Choose which inputs appear in Settings.
+Exposes visibility and material inputs for the connected performer. Choose which inputs appear in Settings.
 
 | Port | Direction | Fabric type | Default or requirement | Description |
 | --- | --- | --- | --- | --- |
-| `Character` | Input | `Virtual` | Connect a Character output | Accepts a USDZ file reference from an asset or the result of another inspector. |
+| `Performer` | Input | `Virtual` | Connect a Performer output | Accepts a USDZ file reference from an asset or the result of another inspector. |
 | `<Mesh> Visible` | Input | `Bool` | `true` (expose in Settings) | Controls every surface on the selected mesh. |
 | `Nerves Visible` | Input | `Bool` | `true` (expose in Settings) | Controls the meshes under the selected USD Nerves group. |
 | `<Material> Material Visible` | Input | `Bool` | `true` (expose in Settings) | Controls every surface bound to the selected USD material. A surface draws when its group, mesh and material are all visible. |
-| `<Material> Material` | Input | `Material` | Expose in Settings, then wire a Fabric material | Replaces the material on every surface bound to the selected USD material. An empty inlet uses the incoming character's material choice. |
+| `<Material> Material` | Input | `Material` | Expose in Settings, then wire a Fabric material | Replaces the material on every surface bound to the selected USD material. An empty inlet uses the incoming performer's material choice. |
 | `<Region> Material` | Input | `Material` | Expose a region in Settings, then wire a Fabric material | Replaces the material on the selected region’s triangles. The scene identifies the region by mesh path and stable region ID. |
-| `Character` | Output | `Virtual` | — | Sends the USDZ reference and its overrides to Performer Stage or another inspector. |
+| `Performer` | Output | `Virtual` | — | Sends the USDZ reference and its overrides to Performer Stage or another inspector. |
 
 ### Performer Stage ports
 
-Casts performers from one motion frame and places them in a shared capture space. Each assignment adds a numbered character input and track ID input.
+Casts performers from one motion frame and places them in a shared capture space. Each assignment adds a numbered performer input and track ID input.
 
 | Port | Direction | Fabric type | Default or requirement | Description |
 | --- | --- | --- | --- | --- |
-| `Character N` | Input | `Virtual` | One assignment initially | USDZ reference or inspector output for performer N. Add another pair in Stage Settings. |
+| `Performer N` | Input | `Virtual` | One assignment initially | USDZ reference or inspector output for performer N. Add another pair in Stage Settings. |
 | `Track ID N` | Input | `String` | Empty | Select a dancer in Stage Settings with **Pick from Preview**, enter a decimal CoMotion track ID, or connect a controller. Blank leaves the assignment unused. |
-| `Unassigned Tracks` | Input | `String` | `Ignore` | Choose `Ignore` or `Use Default Character` for detections outside the named cast. |
-| `Default Character` | Input | `Virtual` | Optional | Model for remaining tracks, untracked captures and BVH when `Use Default Character` is selected. |
+| `Unassigned Tracks` | Input | `String` | `Ignore` | Choose `Ignore` or `Use Default Performer` for detections outside the named cast. |
+| `Default Performer` | Input | `Virtual` | Optional | Model for remaining tracks, untracked captures and BVH when `Use Default Performer` is selected. |
 | `Motion Frame` | Input | `Dictionary of Array of Float` | Connect Motion Data | Supplies the detections and poses for the cast. |
 | `Camera Distance` | Input | `Float` | `0` (nonnegative) | Sets the distance from the capture eye to the view pivot in scene units. |
-| `Draw Bounding Box` | Input | `Bool` | `false` | Draws the posed bounds of the visible character meshes. |
+| `Draw Bounding Box` | Input | `Bool` | `false` | Draws the posed bounds of the visible performer meshes. |
 | `Confidence` | Input | `Float` | `0.2` (range `0.05...1`) | Filters detections from the incoming frame by confidence. |
 | `Maximum Bodies` | Input | `Int` | `48` (range `1...48`) | Stage-wide cap. Assigned tracks take priority, then confidence ranks people within each group. |
 | `Visible` | Input | `Bool` | `true` | Shows or hides the view in the scene. |
@@ -170,7 +170,7 @@ Frames the stage using the recorded CoMotion camera or the bounds of a BVH take.
 
 | Port | Direction | Fabric type | Default or requirement | Description |
 | --- | --- | --- | --- | --- |
-| `Framing` | Input | `String` | `Auto` | For BVH, choose **Frame All** or **Follow Character**. CoMotion uses capture framing. |
+| `Framing` | Input | `String` | `Auto` | For BVH, choose **Frame All** or **Follow Performer**. CoMotion uses capture framing. |
 | `Camera Lens` | Input | `Dictionary of Float` | Optional | Uses the stage’s authored CoMotion lens or BVH framing bounds. |
 | `Camera Transform` | Input | `Transform` | Optional | Sets the camera's world transform from Performer Stage. With CoMotion, an empty inlet uses the camera's local pose. BVH framing uses the bounds from Camera Lens. |
 | `Source Size` | Input | `Vector 2` | `(1920, 1080)` | Encoded source width and height used to calculate the field of view. |
@@ -184,25 +184,27 @@ Frames the stage using the recorded CoMotion camera or the bounds of a BVH take.
 
 The [FabricScenes](FabricScenes) folder includes all nine scene graphs, the shared Coup Aerobic recording, and the Otis and Estella2 models. The plug-in bundles Default Human.
 
+Some screenshots show the earlier “Character” labels.
+
 ### Scenes with all assets included
 
-#### Character sample
+#### Performer sample
 
-Play Default Human against the included CoMotion archive, then select another character.
+Play Default Human against the included CoMotion archive, then select another performer.
 
-![Default Human playing the included CoMotion recording beside the Performer and Performer Stage Camera nodes in Fabric Editor](Documentation/Screenshots/character-sample.png)
+![Default Human playing the included CoMotion recording beside the Performer and Performer Stage Camera nodes in Fabric Editor](Documentation/Screenshots/performer-sample.png)
 
-#### Character Switching sample
+#### Performer Switching sample
 
-Switch between Otis and Estella2 on the same recording. In **Published**, **Frames per Character** sets the switching interval and **Camera View** selects a following or fixed camera.
+Switch between Otis and Estella2 on the same recording. In **Published**, **Frames per Performer** sets the switching interval and **Camera View** selects a following or fixed camera.
 
-![Character Switching in Fabric Editor with Otis and Estella2 connected to Character Switch, Estella2 on stage, and Frames per Character set to 30](Documentation/Screenshots/character-switching.png)
+![Performer Switching in Fabric Editor with Estella2 on stage and the switch set to 30 frames](Documentation/Screenshots/performer-switching.png)
 
-#### Character Inspector sample
+#### Performer Inspector sample
 
-Set **Character Index** to `1` for the inspected Estella2 model. Toggle **Gun Visible** or change **Body Color**. Select `0` for the authored model.
+Set **Performer Index** to `1` for the inspected Estella2 model. Toggle **Gun Visible** or change **Body Color**. Select `0` for the authored model.
 
-![Character Inspector in Fabric Editor showing Estella2 with the body hidden and the skeleton and nerves visible](Documentation/Screenshots/character-inspector.png)
+![Performer Inspector in Fabric Editor showing Estella2 with the body hidden and the skeleton and nerves visible](Documentation/Screenshots/performer-inspector.png)
 
 #### Otis Region Map sample
 
@@ -244,9 +246,9 @@ Otis BVH Playback shows the take’s root travel through a fixed orthographic ca
 
 #### New Features sample
 
-New Features switches the whole group between Estella and the bundled Estella2 model every 600 rendered frames. Change **Frames per Character** to adjust that interval or **Face Color** to recolor Estella’s faces. Place `blackpink-how-you-like-that-mocap.bin`, `Estella.usdz`, and the camera USDZ in `New Features Assets/`.
+New Features switches the whole group between Estella and the bundled Estella2 model every 600 rendered frames. Change **Frames per Performer** to adjust that interval or **Face Color** to recolor Estella’s faces. Place `blackpink-how-you-like-that-mocap.bin`, `Estella.usdz`, and the camera USDZ in `New Features Assets/`.
 
-![Fabric Editor showing the Character Switch and Performer Stage graph over four dancers, with the published controls visible](Documentation/Screenshots/new-features.png)
+![Fabric Editor showing the Performer Switch and Performer Stage graph over four dancers, with the published controls visible](Documentation/Screenshots/new-features.png)
 
 ### Asset paths
 
@@ -256,9 +258,9 @@ Keep a scene and its asset folders together when moving them. With **Store Absol
 
 Apple’s Model I/O can import a USDZ skeleton and expose its joint paths, bind transforms, and rest transforms. Its public skeleton API lacks access to the USD `customData` dictionary where MessCharacterCreator stores the mapping from mocap data to those joints. `MessUSDZImportKit` uses Model I/O for geometry and OpenUSD to read that authored mapping directly. [Apple’s skeleton API](https://developer.apple.com/documentation/modelio/mdlskeleton) · [OpenUSD custom data](https://openusd.org/release/api/class_usd_object.html)
 
-Performer uses `MessUSDZImportKit` to read a character’s joint map, rest pose, and skin weights from its USDZ. The joint map tells Performer which bone to move for each joint in the mocap data. The skin weights tell it how the mesh follows those bones. That’s how Otis and Estella2 can play the same recording, each using its own rig.
+Performer uses `MessUSDZImportKit` to read a model’s joint map, rest pose, and skin weights from its USDZ. The joint map tells Performer which bone to move for each joint in the mocap data. The skin weights tell it how the mesh follows those bones. That’s how Otis and Estella2 can play the same recording, each using its own rig.
 
-Character Inspector uses the mesh, material, and region names from the USDZ, along with the triangles that belong to each region. For example, you can change Otis’s **Face** material and keep the rest of his body as authored. When you choose a Mocap Scene USDZ on Performer Stage, the kit also reads the source camera’s placement and lens so the stage can reproduce the recorded framing.
+Performer Inspector uses the mesh, material, and region names from the USDZ, along with the triangles that belong to each region. For example, you can change Otis’s **Face** material and keep the rest of his body as authored. When you choose a Mocap Scene USDZ on Performer Stage, the kit also reads the source camera’s placement and lens so the stage can reproduce the recorded framing.
 
 ## Build and install
 

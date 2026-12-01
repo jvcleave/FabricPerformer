@@ -432,8 +432,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/jvcleave/MessUSDZImportKIt.git";
 			requirement = {
-				kind = revision;
-				revision = db1a84a1b41a3e14f913656ad58a2ec694872091;
+				kind = exactVersion;
+				version = 1.1.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

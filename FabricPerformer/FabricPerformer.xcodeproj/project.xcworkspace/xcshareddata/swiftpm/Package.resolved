@@ -6,7 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jvcleave/MessUSDZImportKIt.git",
       "state" : {
-        "revision" : "db1a84a1b41a3e14f913656ad58a2ec694872091"
+        "revision" : "bd127665e1928682911cd8cde3ffe727cb906843",
+        "version" : "1.1.0"
       }
     },
     {

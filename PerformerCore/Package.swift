@@ -14,7 +14,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/jvcleave/MocapData.git", revision: "01de7a57b78f18eb4a9bd8c57ef5d9ea3e2fd5f0"),
+        .package(url: "https://github.com/jvcleave/MocapData.git", exact: "1.0.0"),
     ],
     targets: [
         .target(

@@ -211,7 +211,7 @@ Performer Inspector uses the mesh, material, and region names from the USDZ, alo
 
 ## Build and install
 
-The plug-in targets Apple silicon and macOS 15.6 or newer. Building requires Xcode with a Swift 6.2 or newer toolchain and read access to [MessUSDZImportKit](https://github.com/jvcleave/MessUSDZImportKIt) and [MocapData](https://github.com/jvcleave/MocapData). 
+The plug-in targets Apple silicon and macOS 15.6 or newer. Building requires Xcode with a Swift 6.2 or newer toolchain. Xcode fetches [MessUSDZImportKit](https://github.com/jvcleave/MessUSDZImportKIt) and [MocapData 1.0.0](https://github.com/jvcleave/MocapData/releases/tag/1.0.0) from their public repositories.
 
 For live playback, build the plug-in against the same Fabric revision as your Editor. Keep the `Fabric/` and `FabricPerformer/` checkouts beside each other, or pass the path to your Fabric checkout as `FABRIC_SOURCE_ROOT` to `xcodebuild`. Run this command from the plug-in repository root.
 

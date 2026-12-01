@@ -14,7 +14,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jvcleave/MocapData.git",
       "state" : {
-        "revision" : "01de7a57b78f18eb4a9bd8c57ef5d9ea3e2fd5f0"
+        "revision" : "091cc33bcfc46ac325124666f454a9ebf97919fd",
+        "version" : "1.0.0"
       }
     },
     {

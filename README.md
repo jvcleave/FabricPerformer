@@ -1,6 +1,8 @@
 # Fabric Performer
 
-Play MessCharacterCreator exports in Fabric 
+Play MessCharacterCreator exports in [Fabric](https://github.com/Fabric-Project/Fabric)
+
+[⬇️ MessCharacterCreator DMG](https://github.com/jvcleave/MessCharacterCreatorApp/releases/download/1.0-RC/MessCharacterCreator-1.0-6997671-arm64.dmg)
 
 ## Example scenes
 

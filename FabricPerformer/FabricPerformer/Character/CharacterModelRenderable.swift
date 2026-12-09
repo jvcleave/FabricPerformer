@@ -212,12 +212,14 @@ final class CharacterModelRenderable
     var captureBounds: Bounds?
     {
         guard object.visible, !pose.isEmpty else { return nil }
-        var bounds = createBounds()
+        var bounds: Bounds?
         for body in bodies.prefix(pose.count)
         {
             for surface in body.surfaces where surface.mesh.visible
             {
-                bounds = mergeBounds(bounds, transformBounds(surface.geometry.bounds, body.object.localMatrix))
+                guard let surfaceBounds = surface.geometry.bounds else { continue }
+                let transformed = transformBounds(surfaceBounds, body.object.localMatrix)
+                bounds = bounds.map { mergeBounds($0, transformed) } ?? transformed
             }
         }
         return bounds
@@ -296,13 +298,13 @@ final class CharacterModelRenderable
         {
             if bodyIndex == bodies.count
             {
-                bodies.append(makeBody(body))
+                bodies.append(try makeBody(body))
             }
             else
             {
                 for (surfaceIndex, surface) in bodies[bodyIndex].surfaces.enumerated()
                 {
-                    surface.geometry.apply(body.outputs[surfaceIndex], bounds: body.bounds[surfaceIndex])
+                    try surface.geometry.apply(body.outputs[surfaceIndex], bounds: body.bounds[surfaceIndex])
                 }
             }
             let instance = bodies[bodyIndex]
@@ -313,12 +315,12 @@ final class CharacterModelRenderable
         object.visible = true
     }
 
-    private func makeBody(_ body: PreparedBody) -> Body
+    private func makeBody(_ body: PreparedBody) throws -> Body
     {
         let instance = Object(context: context, label: "Performer")
-        let instances = surfaces.enumerated().map { surfaceIndex, surface in
-            let geometry = CharacterModelGeometry(context: context, topology: surface.topology)
-            geometry.apply(body.outputs[surfaceIndex], bounds: body.bounds[surfaceIndex])
+        let instances = try surfaces.enumerated().map { surfaceIndex, surface in
+            let geometry = try CharacterModelGeometry(context: context, topology: surface.topology)
+            try geometry.apply(body.outputs[surfaceIndex], bounds: body.bounds[surfaceIndex])
             let mesh = makeMesh(surface, geometry: geometry)
             instance.add(mesh)
             return SurfaceInstance(mesh: mesh, geometry: geometry)

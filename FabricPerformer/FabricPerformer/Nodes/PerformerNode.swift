@@ -10,7 +10,7 @@ import simd
 public final class PerformerNode: ObjectNode<Object>
 {
     public override class var name: String { "Performer" }
-    public override class var nodeType: Node.NodeType { .Object(objectType: .Loader) }
+    public override class var nodeType: Node.NodeType { .Object(objectType: .Mesh) }
     public override class var nodeTimeMode: Node.TimeMode { .TimeBase }
     public override class var nodeDescription: String { "Animate a rigged model with mocap and share it with Performer Inspector or Performer Stage." }
 

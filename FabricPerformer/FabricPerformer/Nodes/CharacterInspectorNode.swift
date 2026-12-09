@@ -8,7 +8,7 @@ import os
 public final class CharacterInspectorNode: Node
 {
     public override class var name: String { "Performer Inspector" }
-    public override class var nodeType: Node.NodeType { .Utility }
+    public override class var nodeType: Node.NodeType { .GraphUtility }
     // Inspect a connected source while authoring a branch with no view yet.
     public override class var nodeExecutionMode: Node.ExecutionMode { .Consumer }
     public override class var nodeDescription: String { "Expose visibility and material inputs for a mapped USDZ model." }

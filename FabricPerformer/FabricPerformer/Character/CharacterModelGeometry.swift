@@ -32,24 +32,21 @@ final class CharacterModelGeometry: Geometry
     }
 
     private let count: Int
-    private var posedBounds = createBounds()
 
-    init(context: Context, topology: Topology)
+    init(context: Context, topology: Topology) throws
     {
         count = topology.vertexCount
         super.init(context: context)
-        if let texcoords = topology.texcoords { addAttribute(texcoords, for: .Texcoord) }
+        if let texcoords = topology.texcoords { try addAttribute(texcoords, named: .texcoord) }
         setElements(topology.elements)
     }
 
-    func apply(_ output: CharacterModelSkinning.Output, bounds: Bounds)
+    func apply(_ output: CharacterModelSkinning.Output, bounds: Bounds) throws
     {
-        posedBounds = bounds
-        addAttribute(CharacterOutputAttribute(buffer: output.positions, count: count), for: .Position)
-        addAttribute(CharacterOutputAttribute(buffer: output.normals, count: count), for: .Normal)
+        try addAttribute(CharacterOutputAttribute(buffer: output.positions, count: count), named: .position)
+        try addAttribute(CharacterOutputAttribute(buffer: output.normals, count: count), named: .normal)
+        suppliedBounds = bounds
     }
-
-    override func computeBounds() -> Bounds { posedBounds }
 }
 
 private final class CharacterOutputAttribute: BufferAttribute

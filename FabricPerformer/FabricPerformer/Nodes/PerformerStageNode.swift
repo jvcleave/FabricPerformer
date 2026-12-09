@@ -524,7 +524,8 @@ public final class PerformerStageNode: ObjectNode<Object>
         ]
         let indices = [0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6, 6, 7, 7, 4, 0, 4, 1, 5, 2, 6, 3, 7]
         let geometry = Geometry(context: context, primitiveType: .line)
-        geometry.addAttribute(Float3BufferAttribute(defaultValue: .zero, data: indices.map { corners[$0] }), for: .Position)
+        // Satin reserves a fixed slot for the canonical position attribute.
+        try! geometry.addAttribute(Float3BufferAttribute(defaultValue: .zero, data: indices.map { corners[$0] }), named: .position)
         let material = BasicColorMaterial(context: context, color: [0.2, 0.9, 1, 1])
         material.depthWriteEnabled = false
         let mesh = Mesh(context: context, label: "Performer Bounding Box", geometry: geometry, material: material)

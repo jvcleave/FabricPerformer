@@ -9,7 +9,7 @@ import os
 public final class MocapDataNode: Node
 {
     public override class var name: String { "Motion Data" }
-    public override class var nodeType: Node.NodeType { .Utility }
+    public override class var nodeType: Node.NodeType { .Parameter(parameterType: .IO) }
     public override class var nodeExecutionMode: Node.ExecutionMode { .Provider }
     public override class var nodeTimeMode: Node.TimeMode { .TimeBase }
     public override class var nodeDescription: String { "Play a CoMotion recording or a Creator BVH take as shared motion frames." }

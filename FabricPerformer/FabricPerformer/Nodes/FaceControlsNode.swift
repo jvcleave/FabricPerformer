@@ -6,7 +6,7 @@ import simd
 public final class FaceControlsNode: Node
 {
     public override class var name: String { "Face Controls" }
-    public override class var nodeType: Node.NodeType { .Utility }
+    public override class var nodeType: Node.NodeType { .GraphUtility }
     public override class var nodeExecutionMode: Node.ExecutionMode { .Processor }
     public override class var nodeTimeMode: Node.TimeMode { .None }
     public override class var nodeDescription: String { "Adjust the recorded performer's jaw opening and blink strength." }

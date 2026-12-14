@@ -23,7 +23,6 @@ final class CharacterModelGeometry: Geometry
         {
             let indexData = indices.withUnsafeBytes { NSMutableData(data: Data($0)) }
             return ElementBuffer(
-                type: .uint32,
                 data: indexData.mutableBytes,
                 count: indices.count,
                 source: indexData

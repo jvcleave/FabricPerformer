@@ -205,9 +205,9 @@ public final class PerformerStageNode: ObjectNode<Object>
         }
     }
 
-    public override class func registerPorts(context: Context) -> [(name: String, port: Fabric.Port)]
+    public override class func registerPorts() -> [(name: String, port: Fabric.Port)]
     {
-        let objectPorts = super.registerPorts(context: context)
+        let objectPorts = super.registerPorts()
         for (name, port) in objectPorts where name == "inputOrientation"
         {
             (port.parameter as? Float4Parameter)?.value = PerformerStageCameraNode.defaultOrientation

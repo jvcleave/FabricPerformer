@@ -55,9 +55,9 @@ public final class CharacterInspectorNode: Node
         reconcilePorts(settings)
     }
 
-    public override class func registerPorts(context: Context) -> [(name: String, port: Fabric.Port)]
+    public override class func registerPorts() -> [(name: String, port: Fabric.Port)]
     {
-        super.registerPorts(context: context) + [
+        super.registerPorts() + [
             ("inputCharacter", NodePort<PortValue>(name: "Performer", kind: .Inlet, description: "Model reference or inspector output")),
             ("outputCharacter", NodePort<PortValue>(name: "Performer", kind: .Outlet, description: "Performer with its visibility and material overrides")),
         ]

@@ -45,9 +45,9 @@ public final class PerformerStageCameraNode: ObjectNode<PerspectiveCamera>
         if framing.value == Self.previousFollowPerformer { framing.value = Self.followPerformer }
     }
 
-    public override class func registerPorts(context: Context) -> [(name: String, port: Fabric.Port)]
+    public override class func registerPorts() -> [(name: String, port: Fabric.Port)]
     {
-        let objectPorts = super.registerPorts(context: context).filter
+        let objectPorts = super.registerPorts().filter
         {
             ["inputPosition", "inputScale", "inputOrientation"].contains($0.name) == false
         }

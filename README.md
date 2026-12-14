@@ -6,7 +6,7 @@ Play MessCharacterCreator exports in [Fabric](https://github.com/Fabric-Project/
 
 ## Example scenes
 
-The [FabricScenes](FabricScenes) folder includes 
+The [FabricScenes](FabricScenes) folder contains all nine examples and their assets. When packaging the examples, copy the entire folder. Scenes use relative paths, and Performer looks for track and face data beside each motion recording.
 
 #### Performer sample
 

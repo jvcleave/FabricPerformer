@@ -56,9 +56,9 @@ public final class MocapDataNode: Node
         sourceRequest.withLock { $0.settings }.savingArchive(relativeTo: graph?.fileReferenceBaseURL)
     }
 
-    public override class func registerPorts(context: Context) -> [(name: String, port: Fabric.Port)]
+    public override class func registerPorts() -> [(name: String, port: Fabric.Port)]
     {
-        super.registerPorts(context: context) + MocapPlaybackPorts.timingInputs() + [
+        super.registerPorts() + MocapPlaybackPorts.timingInputs() + [
             (
                 "outputMocapFrame",
                 NodePort<MocapFramePayload.Values>(

@@ -49,9 +49,9 @@ public final class PerformerNode: ObjectNode<Object>
         sourceRequest.withLock { $0.settings }.savingSources(relativeTo: graph?.fileReferenceBaseURL)
     }
 
-    public override class func registerPorts(context: Context) -> [(name: String, port: Fabric.Port)]
+    public override class func registerPorts() -> [(name: String, port: Fabric.Port)]
     {
-        let ports = super.registerPorts(context: context)
+        let ports = super.registerPorts()
         for (name, port) in ports where name == "inputOrientation"
         {
             if let orientation = port.parameter as? Float4Parameter

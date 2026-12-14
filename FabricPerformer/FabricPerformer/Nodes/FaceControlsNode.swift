@@ -11,9 +11,9 @@ public final class FaceControlsNode: Node
     public override class var nodeTimeMode: Node.TimeMode { .None }
     public override class var nodeDescription: String { "Adjust the recorded performer's jaw opening and blink strength." }
 
-    public override class func registerPorts(context: Context) -> [(name: String, port: Fabric.Port)]
+    public override class func registerPorts() -> [(name: String, port: Fabric.Port)]
     {
-        super.registerPorts(context: context) + [
+        super.registerPorts() + [
             ("inputMotionFrame", NodePort<MocapFramePayload.Values>(name: "Motion Frame", kind: .Inlet, description: "Frame from Motion Data")),
             ("inputJawStrength", ParameterPort(parameter: FloatParameter("Jaw Strength", 1, 0, 3, .slider, "Multiplier for recorded jaw opening"))),
             ("inputBlinkStrength", ParameterPort(parameter: FloatParameter("Blink Strength", 1, 0, 3, .slider, "Multiplier for both independent eyelids"))),

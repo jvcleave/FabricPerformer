@@ -11,6 +11,7 @@ public final class CharacterInspectorNode: Node
     public override class var nodeType: Node.NodeType { .GraphUtility }
     // Inspect a connected source while authoring a branch with no view yet.
     public override class var nodeExecutionMode: Node.ExecutionMode { .Consumer }
+    public override class var nodeTimeMode: Node.TimeMode { .None }
     public override class var nodeDescription: String { "Expose visibility and material inputs for a mapped USDZ model." }
 
     private struct Control

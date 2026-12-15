@@ -103,6 +103,7 @@ public final class MocapDataNode: Node
             }
             request.settings = settings
         }
+        invalidatePresentation()
     }
 
     public override func providesSettingsView() -> Bool { true }

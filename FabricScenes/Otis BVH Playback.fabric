@@ -2650,34 +2650,6 @@
                   },
                   {
                     "payload": {
-                      "isParameterPort": true,
-                      "isProxyPort": false,
-                      "type": "Float",
-                      "base": {
-                        "portDescription": "Point Size",
-                        "published": false,
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "min": 0.5,
-                            "controlType": "slider",
-                            "description": "Point Size",
-                            "defaultValue": 1,
-                            "max": 64,
-                            "id": "EFEE0793-D55F-454C-82E2-B53932D145CD",
-                            "label": "Point Size",
-                            "value": 1
-                          }
-                        },
-                        "name": "Point Size",
-                        "id": "EFEE0793-D55F-454C-82E2-B53932D145CD",
-                        "kind": "Inlet"
-                      }
-                    },
-                    "name": "inputPointSize"
-                  },
-                  {
-                    "payload": {
                       "base": {
                         "id": "692D349B-8CD3-4EDC-9C18-44CC8022263E",
                         "parameter": {
@@ -2886,34 +2858,6 @@
                         "kind": "Inlet"
                       },
                       "isProxyPort": false
-                    }
-                  },
-                  {
-                    "name": "inputPointSize",
-                    "payload": {
-                      "isProxyPort": false,
-                      "type": "Float",
-                      "isParameterPort": true,
-                      "base": {
-                        "kind": "Inlet",
-                        "published": false,
-                        "portDescription": "Point Size",
-                        "id": "411AA2D4-71D9-4DBF-9966-F64FD3C71124",
-                        "name": "Point Size",
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "min": 0.5,
-                            "controlType": "slider",
-                            "description": "Point Size",
-                            "defaultValue": 1,
-                            "max": 64,
-                            "id": "411AA2D4-71D9-4DBF-9966-F64FD3C71124",
-                            "label": "Point Size",
-                            "value": 1
-                          }
-                        }
-                      }
                     }
                   },
                   {
@@ -3139,34 +3083,6 @@
                   {
                     "payload": {
                       "isParameterPort": true,
-                      "base": {
-                        "kind": "Inlet",
-                        "name": "Point Size",
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "max": 64,
-                            "id": "C0F11181-015F-4C79-BA10-79CDD37E4E27",
-                            "controlType": "slider",
-                            "description": "Point Size",
-                            "min": 0.5,
-                            "value": 1,
-                            "defaultValue": 1,
-                            "label": "Point Size"
-                          }
-                        },
-                        "id": "C0F11181-015F-4C79-BA10-79CDD37E4E27",
-                        "published": false,
-                        "portDescription": "Point Size"
-                      },
-                      "type": "Float",
-                      "isProxyPort": false
-                    },
-                    "name": "inputPointSize"
-                  },
-                  {
-                    "payload": {
-                      "isParameterPort": true,
                       "type": "Bool",
                       "base": {
                         "published": false,
@@ -3372,34 +3288,6 @@
                       },
                       "isParameterPort": true,
                       "type": "Color"
-                    }
-                  },
-                  {
-                    "name": "inputPointSize",
-                    "payload": {
-                      "isProxyPort": false,
-                      "base": {
-                        "portDescription": "Point Size",
-                        "published": false,
-                        "id": "84A27583-C409-4C04-A4FE-D897097DA01A",
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "max": 64,
-                            "controlType": "slider",
-                            "id": "84A27583-C409-4C04-A4FE-D897097DA01A",
-                            "description": "Point Size",
-                            "min": 0.5,
-                            "value": 1,
-                            "defaultValue": 1,
-                            "label": "Point Size"
-                          }
-                        },
-                        "name": "Point Size",
-                        "kind": "Inlet"
-                      },
-                      "isParameterPort": true,
-                      "type": "Float"
                     }
                   },
                   {
@@ -3620,34 +3508,6 @@
                     }
                   },
                   {
-                    "name": "inputPointSize",
-                    "payload": {
-                      "isParameterPort": true,
-                      "type": "Float",
-                      "isProxyPort": false,
-                      "base": {
-                        "kind": "Inlet",
-                        "published": false,
-                        "portDescription": "Point Size",
-                        "name": "Point Size",
-                        "id": "375F1E5E-76C0-4324-8E1C-E6DBF9D1FBD1",
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "max": 64,
-                            "id": "375F1E5E-76C0-4324-8E1C-E6DBF9D1FBD1",
-                            "controlType": "slider",
-                            "description": "Point Size",
-                            "min": 0.5,
-                            "value": 1,
-                            "defaultValue": 1,
-                            "label": "Point Size"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
                     "name": "inputReceivesLighting",
                     "payload": {
                       "isProxyPort": false,
@@ -3855,34 +3715,6 @@
                       "type": "Color",
                       "isParameterPort": true,
                       "isProxyPort": false
-                    }
-                  },
-                  {
-                    "name": "inputPointSize",
-                    "payload": {
-                      "type": "Float",
-                      "isParameterPort": true,
-                      "isProxyPort": false,
-                      "base": {
-                        "kind": "Inlet",
-                        "published": false,
-                        "parameter": {
-                          "base": {
-                            "max": 64,
-                            "id": "78DC590F-8BB9-45FD-A458-99A80627EA4E",
-                            "controlType": "slider",
-                            "description": "Point Size",
-                            "min": 0.5,
-                            "value": 1,
-                            "defaultValue": 1,
-                            "label": "Point Size"
-                          },
-                          "type": "float"
-                        },
-                        "portDescription": "Point Size",
-                        "id": "78DC590F-8BB9-45FD-A458-99A80627EA4E",
-                        "name": "Point Size"
-                      }
                     }
                   },
                   {
@@ -4105,34 +3937,6 @@
                     }
                   },
                   {
-                    "name": "inputPointSize",
-                    "payload": {
-                      "isParameterPort": true,
-                      "type": "Float",
-                      "isProxyPort": false,
-                      "base": {
-                        "portDescription": "Point Size",
-                        "name": "Point Size",
-                        "id": "FB809D48-9EBE-4501-879D-BEDE9690FA16",
-                        "kind": "Inlet",
-                        "published": false,
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "max": 64,
-                            "controlType": "slider",
-                            "id": "FB809D48-9EBE-4501-879D-BEDE9690FA16",
-                            "description": "Point Size",
-                            "min": 0.5,
-                            "value": 1,
-                            "defaultValue": 1,
-                            "label": "Point Size"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
                     "name": "inputReceivesLighting",
                     "payload": {
                       "isParameterPort": true,
@@ -4349,34 +4153,6 @@
                   },
                   {
                     "payload": {
-                      "type": "Float",
-                      "isParameterPort": true,
-                      "isProxyPort": false,
-                      "base": {
-                        "name": "Point Size",
-                        "published": false,
-                        "parameter": {
-                          "base": {
-                            "id": "3E3A67F6-F97E-4E21-9C1B-78D70FB47230",
-                            "description": "Point Size",
-                            "max": 64,
-                            "label": "Point Size",
-                            "defaultValue": 1,
-                            "value": 1,
-                            "min": 0.5,
-                            "controlType": "slider"
-                          },
-                          "type": "float"
-                        },
-                        "portDescription": "Point Size",
-                        "id": "3E3A67F6-F97E-4E21-9C1B-78D70FB47230",
-                        "kind": "Inlet"
-                      }
-                    },
-                    "name": "inputPointSize"
-                  },
-                  {
-                    "payload": {
                       "type": "Bool",
                       "isParameterPort": true,
                       "base": {
@@ -4587,34 +4363,6 @@
                       "isProxyPort": false
                     },
                     "name": "inputColor"
-                  },
-                  {
-                    "payload": {
-                      "isParameterPort": true,
-                      "type": "Float",
-                      "isProxyPort": false,
-                      "base": {
-                        "portDescription": "Point Size",
-                        "name": "Point Size",
-                        "kind": "Inlet",
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "description": "Point Size",
-                            "id": "7B12653A-3396-4AB2-A44A-D6FAF6D1747F",
-                            "max": 64,
-                            "label": "Point Size",
-                            "defaultValue": 1,
-                            "value": 1,
-                            "min": 0.5,
-                            "controlType": "slider"
-                          }
-                        },
-                        "published": false,
-                        "id": "7B12653A-3396-4AB2-A44A-D6FAF6D1747F"
-                      }
-                    },
-                    "name": "inputPointSize"
                   },
                   {
                     "payload": {
@@ -4832,34 +4580,6 @@
                     }
                   },
                   {
-                    "name": "inputPointSize",
-                    "payload": {
-                      "isParameterPort": true,
-                      "isProxyPort": false,
-                      "type": "Float",
-                      "base": {
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "id": "D6F935C7-0C77-4930-B2D1-5C7A31192036",
-                            "description": "Point Size",
-                            "max": 64,
-                            "label": "Point Size",
-                            "defaultValue": 1,
-                            "value": 1,
-                            "min": 0.5,
-                            "controlType": "slider"
-                          }
-                        },
-                        "kind": "Inlet",
-                        "name": "Point Size",
-                        "published": false,
-                        "portDescription": "Point Size",
-                        "id": "D6F935C7-0C77-4930-B2D1-5C7A31192036"
-                      }
-                    }
-                  },
-                  {
                     "name": "inputReceivesLighting",
                     "payload": {
                       "base": {
@@ -5065,34 +4785,6 @@
                           "type": "float4"
                         }
                       }
-                    }
-                  },
-                  {
-                    "name": "inputPointSize",
-                    "payload": {
-                      "isProxyPort": false,
-                      "base": {
-                        "published": false,
-                        "parameter": {
-                          "base": {
-                            "description": "Point Size",
-                            "id": "FAAF4CF8-4FCF-407C-98B1-D6B066E64F5D",
-                            "max": 64,
-                            "label": "Point Size",
-                            "defaultValue": 1,
-                            "value": 1,
-                            "min": 0.5,
-                            "controlType": "slider"
-                          },
-                          "type": "float"
-                        },
-                        "id": "FAAF4CF8-4FCF-407C-98B1-D6B066E64F5D",
-                        "name": "Point Size",
-                        "kind": "Inlet",
-                        "portDescription": "Point Size"
-                      },
-                      "isParameterPort": true,
-                      "type": "Float"
                     }
                   },
                   {
@@ -5317,34 +5009,6 @@
                   {
                     "payload": {
                       "isParameterPort": true,
-                      "type": "Float",
-                      "isProxyPort": false,
-                      "base": {
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "id": "28E2F1F6-94B2-4B1F-AC21-67DDCFD9D224",
-                            "description": "Point Size",
-                            "max": 64,
-                            "label": "Point Size",
-                            "defaultValue": 1,
-                            "value": 1,
-                            "min": 0.5,
-                            "controlType": "slider"
-                          }
-                        },
-                        "name": "Point Size",
-                        "kind": "Inlet",
-                        "published": false,
-                        "id": "28E2F1F6-94B2-4B1F-AC21-67DDCFD9D224",
-                        "portDescription": "Point Size"
-                      }
-                    },
-                    "name": "inputPointSize"
-                  },
-                  {
-                    "payload": {
-                      "isParameterPort": true,
                       "type": "Bool",
                       "isProxyPort": false,
                       "base": {
@@ -5550,34 +5214,6 @@
                       "isParameterPort": true
                     },
                     "name": "inputColor"
-                  },
-                  {
-                    "payload": {
-                      "type": "Float",
-                      "isProxyPort": false,
-                      "isParameterPort": true,
-                      "base": {
-                        "kind": "Inlet",
-                        "portDescription": "Point Size",
-                        "published": false,
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "description": "Point Size",
-                            "id": "66B94A2D-4460-42C4-BA5A-50BC74D651EF",
-                            "max": 64,
-                            "label": "Point Size",
-                            "defaultValue": 1,
-                            "value": 1,
-                            "min": 0.5,
-                            "controlType": "slider"
-                          }
-                        },
-                        "id": "66B94A2D-4460-42C4-BA5A-50BC74D651EF",
-                        "name": "Point Size"
-                      }
-                    },
-                    "name": "inputPointSize"
                   },
                   {
                     "payload": {
@@ -5800,34 +5436,6 @@
                   },
                   {
                     "payload": {
-                      "isParameterPort": true,
-                      "type": "Float",
-                      "isProxyPort": false,
-                      "base": {
-                        "kind": "Inlet",
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "min": 0.5,
-                            "max": 64,
-                            "description": "Point Size",
-                            "defaultValue": 1,
-                            "controlType": "slider",
-                            "value": 1,
-                            "id": "6852E888-3E78-4DA7-9AA8-B3F419A82247",
-                            "label": "Point Size"
-                          }
-                        },
-                        "name": "Point Size",
-                        "published": false,
-                        "id": "6852E888-3E78-4DA7-9AA8-B3F419A82247",
-                        "portDescription": "Point Size"
-                      }
-                    },
-                    "name": "inputPointSize"
-                  },
-                  {
-                    "payload": {
                       "type": "Bool",
                       "isParameterPort": true,
                       "isProxyPort": false,
@@ -6039,34 +5647,6 @@
                       "isProxyPort": false
                     },
                     "name": "inputColor"
-                  },
-                  {
-                    "payload": {
-                      "base": {
-                        "kind": "Inlet",
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "min": 0.5,
-                            "max": 64,
-                            "description": "Point Size",
-                            "defaultValue": 1,
-                            "id": "92439AC8-90C9-4B46-B221-D4F071280F38",
-                            "controlType": "slider",
-                            "value": 1,
-                            "label": "Point Size"
-                          }
-                        },
-                        "id": "92439AC8-90C9-4B46-B221-D4F071280F38",
-                        "portDescription": "Point Size",
-                        "published": false,
-                        "name": "Point Size"
-                      },
-                      "isProxyPort": false,
-                      "type": "Float",
-                      "isParameterPort": true
-                    },
-                    "name": "inputPointSize"
                   },
                   {
                     "payload": {
@@ -6284,34 +5864,6 @@
                   {
                     "payload": {
                       "isParameterPort": true,
-                      "base": {
-                        "name": "Point Size",
-                        "parameter": {
-                          "base": {
-                            "min": 0.5,
-                            "max": 64,
-                            "description": "Point Size",
-                            "defaultValue": 1,
-                            "id": "EA043FCF-0B4E-4E33-A52F-FE7EED9AF299",
-                            "value": 1,
-                            "controlType": "slider",
-                            "label": "Point Size"
-                          },
-                          "type": "float"
-                        },
-                        "kind": "Inlet",
-                        "published": false,
-                        "portDescription": "Point Size",
-                        "id": "EA043FCF-0B4E-4E33-A52F-FE7EED9AF299"
-                      },
-                      "type": "Float",
-                      "isProxyPort": false
-                    },
-                    "name": "inputPointSize"
-                  },
-                  {
-                    "payload": {
-                      "isParameterPort": true,
                       "isProxyPort": false,
                       "base": {
                         "portDescription": "When enabled, the material responds to scene lighting",
@@ -6516,34 +6068,6 @@
                       "type": "Color",
                       "isParameterPort": true,
                       "isProxyPort": false
-                    }
-                  },
-                  {
-                    "name": "inputPointSize",
-                    "payload": {
-                      "isProxyPort": false,
-                      "base": {
-                        "name": "Point Size",
-                        "kind": "Inlet",
-                        "portDescription": "Point Size",
-                        "published": false,
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "min": 0.5,
-                            "max": 64,
-                            "description": "Point Size",
-                            "defaultValue": 1,
-                            "controlType": "slider",
-                            "id": "F75FEB62-E0DA-41CE-AA2F-7BF4A30E7465",
-                            "value": 1,
-                            "label": "Point Size"
-                          }
-                        },
-                        "id": "F75FEB62-E0DA-41CE-AA2F-7BF4A30E7465"
-                      },
-                      "type": "Float",
-                      "isParameterPort": true
                     }
                   },
                   {
@@ -6767,34 +6291,6 @@
                   },
                   {
                     "payload": {
-                      "isProxyPort": false,
-                      "base": {
-                        "portDescription": "Point Size",
-                        "published": false,
-                        "parameter": {
-                          "base": {
-                            "min": 0.5,
-                            "max": 64,
-                            "description": "Point Size",
-                            "defaultValue": 1,
-                            "id": "B750BC87-309D-4E8A-9E24-271448F1D6A8",
-                            "value": 1,
-                            "controlType": "slider",
-                            "label": "Point Size"
-                          },
-                          "type": "float"
-                        },
-                        "kind": "Inlet",
-                        "id": "B750BC87-309D-4E8A-9E24-271448F1D6A8",
-                        "name": "Point Size"
-                      },
-                      "type": "Float",
-                      "isParameterPort": true
-                    },
-                    "name": "inputPointSize"
-                  },
-                  {
-                    "payload": {
                       "base": {
                         "parameter": {
                           "base": {
@@ -7002,34 +6498,6 @@
                         "id": "86164B5C-8322-4557-90D7-C9FE783B24C2"
                       },
                       "type": "Color",
-                      "isParameterPort": true
-                    }
-                  },
-                  {
-                    "name": "inputPointSize",
-                    "payload": {
-                      "type": "Float",
-                      "isProxyPort": false,
-                      "base": {
-                        "portDescription": "Point Size",
-                        "name": "Point Size",
-                        "published": false,
-                        "parameter": {
-                          "base": {
-                            "defaultValue": 1,
-                            "description": "Point Size",
-                            "id": "1404C904-5631-42BD-A914-07AF6164C988",
-                            "min": 0.5,
-                            "value": 1,
-                            "label": "Point Size",
-                            "controlType": "slider",
-                            "max": 64
-                          },
-                          "type": "float"
-                        },
-                        "id": "1404C904-5631-42BD-A914-07AF6164C988",
-                        "kind": "Inlet"
-                      },
                       "isParameterPort": true
                     }
                   },
@@ -7247,34 +6715,6 @@
                     }
                   },
                   {
-                    "name": "inputPointSize",
-                    "payload": {
-                      "base": {
-                        "kind": "Inlet",
-                        "name": "Point Size",
-                        "id": "DFBCDC98-D775-4427-AB62-69C03DC43C3A",
-                        "parameter": {
-                          "type": "float",
-                          "base": {
-                            "defaultValue": 1,
-                            "description": "Point Size",
-                            "id": "DFBCDC98-D775-4427-AB62-69C03DC43C3A",
-                            "min": 0.5,
-                            "value": 1,
-                            "label": "Point Size",
-                            "controlType": "slider",
-                            "max": 64
-                          }
-                        },
-                        "published": false,
-                        "portDescription": "Point Size"
-                      },
-                      "isParameterPort": true,
-                      "isProxyPort": false,
-                      "type": "Float"
-                    }
-                  },
-                  {
                     "name": "inputReceivesLighting",
                     "payload": {
                       "base": {
@@ -7485,34 +6925,6 @@
                       "isParameterPort": true
                     },
                     "name": "inputColor"
-                  },
-                  {
-                    "payload": {
-                      "isParameterPort": true,
-                      "isProxyPort": false,
-                      "type": "Float",
-                      "base": {
-                        "kind": "Inlet",
-                        "parameter": {
-                          "base": {
-                            "defaultValue": 1,
-                            "id": "9383A5D1-BA79-4736-A394-2AE0B34CC8B7",
-                            "description": "Point Size",
-                            "min": 0.5,
-                            "value": 1,
-                            "label": "Point Size",
-                            "controlType": "slider",
-                            "max": 64
-                          },
-                          "type": "float"
-                        },
-                        "portDescription": "Point Size",
-                        "id": "9383A5D1-BA79-4736-A394-2AE0B34CC8B7",
-                        "published": false,
-                        "name": "Point Size"
-                      }
-                    },
-                    "name": "inputPointSize"
                   },
                   {
                     "payload": {
@@ -7731,34 +7143,6 @@
                       "isParameterPort": true,
                       "isProxyPort": false,
                       "type": "Color"
-                    }
-                  },
-                  {
-                    "name": "inputPointSize",
-                    "payload": {
-                      "base": {
-                        "name": "Point Size",
-                        "parameter": {
-                          "base": {
-                            "defaultValue": 1,
-                            "description": "Point Size",
-                            "id": "31832706-7FE8-483A-97BF-606A8D3700D0",
-                            "min": 0.5,
-                            "value": 1,
-                            "label": "Point Size",
-                            "controlType": "slider",
-                            "max": 64
-                          },
-                          "type": "float"
-                        },
-                        "id": "31832706-7FE8-483A-97BF-606A8D3700D0",
-                        "kind": "Inlet",
-                        "published": false,
-                        "portDescription": "Point Size"
-                      },
-                      "type": "Float",
-                      "isParameterPort": true,
-                      "isProxyPort": false
                     }
                   },
                   {
